@@ -1,0 +1,102 @@
+---
+title: "behav_search_preproc"
+output: html_document
+date created: "2026-07-09"
+authors: Krystian Loetscher, Elizabeth Goldfarb
+description: Code for preprocessing Search task behavioral data
+---
+
+## Setup: Environment
+```{r, message=FALSE, warning=FALSE}
+# Clear environment
+rm(list=ls())
+
+# Load necessary packages
+library(tidyverse)
+```
+
+## Setup: Set directories
+```{r}
+# ---- Set raw behavioral data home directory ---- #
+proj_dir <- '~/Projects/NEST_search/'
+raw_behav_dir <- file.path(proj_dir, 'data/raw/behavioral/NEST/')
+save_processed_data_dir <- file.path(proj_dir, 'data/processed/behavioral/')
+
+# ---- Set processed self-report data directory ---- #
+self_report_dir <- '~/Projects/NEST_search/data/processed/self_report'
+```
+
+## Setup: Set Subjects
+```{r}
+nest_sublist <- list.files(raw_behav_dir)
+nest_sublist <- nest_sublist[nest_sublist<9000]
+
+nest_sublist_num <- as.numeric(nest_sublist)
+n_tc   <- sum(nest_sublist_num >= 7000 & nest_sublist_num < 8000)
+n_ptsd <- sum(nest_sublist_num >= 8000 & nest_sublist_num < 9000)
+```
+
+## Setup: Load self report data
+```{r}
+self_report_data <-  read.csv(file.path(self_report_dir, "NEST_self_report_data_with_scanners_processed.csv"))
+```
+## Preproc: Read in and concatenate data
+```{r}
+for (sub in nest_sublist) {
+
+fName <- paste0('search_sr_cc_fmri.', sub, 'dat.txt')
+
+searchdat <- read.delim(paste0(raw_behav_dir, sub, '/', fName))
+
+# add cue rep
+searchdat$trialPres = 0
+searchdat[searchdat$trialType=='baseline',]$trialPres = c(1:length(searchdat[searchdat$trialType=='baseline',]$trialPres))
+
+searchdat[searchdat$trialType=='baseline',]$trialPres = c(1:length(searchdat[searchdat$trialType=='baseline',]$trialPres))
+
+
+ if (sub == nest_sublist[1]){
+    search_merge <- searchdat 
+ } else {
+   search_merge <- rbind(search_merge, searchdat)
+ }
+}
+
+# add Group column
+search_merge$Group <- ifelse(search_merge$Subject < 8000, 'TC', 'PTSD')
+
+# convert Block to Epoch (every 4 blocks = 1 epoch, so 6 total)
+search_merge$Epoch <- ifelse(search_merge$Block > 0 & search_merge$Block < 5, 1,
+                              ifelse(search_merge$Block > 4 & search_merge$Block < 9, 2, 
+                              ifelse(search_merge$Block > 8 & search_merge$Block < 13, 3, 
+                              ifelse(search_merge$Block > 12 & search_merge$Block < 17, 4,     
+                              ifelse(search_merge$Block > 16 & search_merge$Block < 21, 5, 
+                              ifelse(search_merge$Block > 20 & search_merge$Block < 25, 6, 'NA'))))))
+
+# convert to numeric
+search_merge$Epoch <- as.numeric(search_merge$Epoch)
+```
+
+# Preproc: Add Age and Sex to behavioral df
+```{r}
+# ---- Add Sex and Age to main df ---- #
+search_merge <- search_merge %>%
+  left_join(self_report_data %>% select(Subject, demo_age, demo_sex), 
+            by = "Subject") %>%
+  rename(Sex = demo_sex) %>%
+  rename(Age = demo_age)
+```
+
+# Preproc: View Data (used to derive incomplete data reported in 'Setup: Set Subjects')
+```{r}
+trial_counts <- search_merge %>%
+  group_by(Subject) %>%
+  summarise(n_trials = n()) %>%
+  filter(n_trials < 664)
+print(trial_counts)
+```
+
+# Save
+```{r}
+#write.csv(search_merge, file.path(save_processed_data_dir, "search_behavioral_data_processed.csv"), row.names = FALSE)
+```
