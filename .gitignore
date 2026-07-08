@@ -3,6 +3,11 @@ data/raw/**
 !data/raw/**/
 !data/raw/**/.gitkeep
 
+# Neuroimaging intermediate files
+data/neuroimaging/**
+!data/neuroimaging/**/
+!data/neuroimaging/**/.gitkeep
+
 # MATLAB
 *.asv
 *.m~
