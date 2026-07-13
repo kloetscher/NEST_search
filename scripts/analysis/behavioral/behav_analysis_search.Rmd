@@ -181,7 +181,7 @@ search_merge.test <- merge(search_merge, search_merge_persubj, by = c("Subject",
 ```{r}
 test_subj <- search_merge %>%
   filter(Subject == 7004) %>%
-  filter(Phase == "MultTs")
+  filter(Phase == "Test")
 
 test_subj %>%
   count(trialType)
