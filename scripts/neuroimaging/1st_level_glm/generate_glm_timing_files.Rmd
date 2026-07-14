@@ -121,10 +121,12 @@ conditions <- c("cc", "s-r", "baseline", "invalidcue")
 # ---- write 3-column timing files, one per subject × run × condition ---- #
 for (subject in subjects) {
   for (run in runs) {
-    for (cond in conditions) {
 
+    # ---- the 4 task condition regressors: CORRECT trials only ---- #
+    for (cond in conditions) {
       subj_run_df <- search_merge.clean %>%
-        filter(Subject == subject, Epoch == run, trialType == cond) %>%
+        filter(Subject == subject, Epoch == run,
+               trialType == cond, Accuracy == 1) %>%   # exclude Accuracy == 0
         arrange(stimOn)
 
       if (nrow(subj_run_df) == 0) next    # not all subjects have all 6 runs
@@ -135,13 +137,29 @@ for (subject in subjects) {
 
       subj_dir <- file.path(save_timing_files_dir, subject)
       dir.create(subj_dir, showWarnings = FALSE, recursive = TRUE)
-
       file_name <- paste0(subject, "_", run, "_", cond, ".txt")
       save_path <- file.path(subj_dir, file_name)
-
       write.table(run_timing, save_path,
                   row.names = FALSE, col.names = FALSE, quote = FALSE)
     }
+
+    # ---- 5th regressor: incorrect/skipped trials, ALL trial types ---- #
+    incorrect_df <- search_merge.clean %>%
+      filter(Subject == subject, Epoch == run, Accuracy == 0) %>%
+      arrange(stimOn)
+
+    if (nrow(incorrect_df) == 0) next   # nothing to write for this run
+
+    onsets    <- round(incorrect_df$stimOn - incorrect_df$runStart)
+    durations <- pmax(round(incorrect_df$searchRT / 1000), 1)   # see note below
+    run_timing <- cbind(onsets, durations, rep(int, length(onsets)))
+
+    subj_dir <- file.path(save_timing_files_dir, subject)
+    dir.create(subj_dir, showWarnings = FALSE, recursive = TRUE)
+    file_name <- paste0(subject, "_", run, "_", "incorrect", ".txt")
+    save_path <- file.path(subj_dir, file_name)
+    write.table(run_timing, save_path,
+                row.names = FALSE, col.names = FALSE, quote = FALSE)
   }
 }
 
