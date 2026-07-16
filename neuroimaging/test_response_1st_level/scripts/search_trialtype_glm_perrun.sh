@@ -52,9 +52,17 @@ nuis_dir="/gpfs/milgram/project/goldfarb/shared/NEST/subjects/$sub/analysis/nuis
 timing_dir="/gpfs/milgram/home/kbl26/NEST_search/neuroimaging/test_response_1st_level/timing_files/${sub}"
 
 for ((r=0;r<${#run_list[@]};r++)) ; do
+#for run_label in 1 2 3 4 5 6; do
+	run_label=$((r+1))
+
+	indat="$BOLD_DIR/sub_${sub}_search_${run_label}_filtered_func_data_aligned.nii.gz"
+
+    	if [[ ! -f "$indat" ]]; then
+	echo "[$sub] run $run_label missing ($indat) — skipping"
+		continue
+	fi
 
 	run=${run_list[r]}
-
 	run_info="${run%.*}" #chop off '.feat'
 	#run_info=${run_info#*per_run/*}
 
@@ -62,11 +70,9 @@ for ((r=0;r<${#run_list[@]};r++)) ; do
 	run_base="${run_feat%.feat}"
 	#run_label=${run_base#*doors_}"
 	#run_label="${run_base#*search_}"
-	run_label=$((r+1))
 
 	outdir="$N_GLM/$run_info"
 	#indat=$BOLD_DIR/sub_${sub}_doors_${run_label}_filtered_func_data_aligned.nii.gz"
-	indat="$BOLD_DIR/sub_${sub}_search_${run_label}_filtered_func_data_aligned.nii.gz"
 
 	nvols=$(fslval $indat dim4)
 
@@ -93,6 +99,13 @@ for ((r=0;r<${#run_list[@]};r++)) ; do
 	ev_3_file="${timing_dir}/${sub}_${run_label}_baseline.txt"
 	ev_4_file="${timing_dir}/${sub}_${run_label}_invalidcue.txt"
 	ev_5_file="${timing_dir}/${sub}_${run_label}_incorrect.txt"
+
+	# skip runs excluded during timing-file generation (motion, etc.)
+        if [[ ! -f "$ev_1_file" ]]; then
+                echo "[$sub] run $run_label excluded — no timing files ($ev_1_file) — skipping"
+                continue
+        fi
+
 
 	if [ ! -d $outdir.feat ] ; then
 		echo "creating design file for $run_info"

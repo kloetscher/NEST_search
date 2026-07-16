@@ -1,0 +1,24 @@
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+concatenating nuissance regs for sub_7012_search_1
+creating design file for sub_7012_search_1
+[2026-07-15 23:07:27] running test response glm for sub_7012_search_1
+[2026-07-15 23:12:18] test_response glm complete for sub_7012_search_1
+concatenating nuissance regs for sub_7012_search_2
+creating design file for sub_7012_search_2
+[2026-07-15 23:12:18] running test response glm for sub_7012_search_2
+[2026-07-15 23:16:56] test_response glm complete for sub_7012_search_2
+concatenating nuissance regs for sub_7012_search_3
+creating design file for sub_7012_search_3
+[2026-07-15 23:16:57] running test response glm for sub_7012_search_3
+[2026-07-15 23:21:45] test_response glm complete for sub_7012_search_3
+concatenating nuissance regs for sub_7012_search_4
+creating design file for sub_7012_search_4
+[2026-07-15 23:21:45] running test response glm for sub_7012_search_4
+[2026-07-15 23:26:56] test_response glm complete for sub_7012_search_4
+concatenating nuissance regs for sub_7012_search_5
+creating design file for sub_7012_search_5
+[2026-07-15 23:26:57] running test response glm for sub_7012_search_5
+[2026-07-15 23:31:39] test_response glm complete for sub_7012_search_5
+concatenating nuissance regs for sub_7012_search_6
+[7012] run 6 excluded — no timing files (/gpfs/milgram/home/kbl26/NEST_search/neuroimaging/test_response_1st_level/timing_files/7012/7012_6_cc.txt) — skipping

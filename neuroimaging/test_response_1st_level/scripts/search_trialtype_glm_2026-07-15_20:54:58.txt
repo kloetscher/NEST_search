@@ -1,0 +1,26 @@
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+concatenating nuissance regs for sub_7021_search_1
+creating design file for sub_7021_search_1
+[2026-07-15 20:54:59] running test response glm for sub_7021_search_1
+[2026-07-15 21:00:11] test_response glm complete for sub_7021_search_1
+concatenating nuissance regs for sub_7021_search_2
+creating design file for sub_7021_search_2
+[2026-07-15 21:00:11] running test response glm for sub_7021_search_2
+[2026-07-15 21:04:49] test_response glm complete for sub_7021_search_2
+concatenating nuissance regs for sub_7021_search_3
+creating design file for sub_7021_search_3
+[2026-07-15 21:04:49] running test response glm for sub_7021_search_3
+[2026-07-15 21:09:45] test_response glm complete for sub_7021_search_3
+concatenating nuissance regs for sub_7021_search_4
+creating design file for sub_7021_search_4
+[2026-07-15 21:09:45] running test response glm for sub_7021_search_4
+[2026-07-15 21:14:06] test_response glm complete for sub_7021_search_4
+concatenating nuissance regs for sub_7021_search_5
+creating design file for sub_7021_search_5
+[2026-07-15 21:14:06] running test response glm for sub_7021_search_5
+[2026-07-15 21:18:22] test_response glm complete for sub_7021_search_5
+concatenating nuissance regs for sub_7021_search_6
+creating design file for sub_7021_search_6
+[2026-07-15 21:18:22] running test response glm for sub_7021_search_6
+[2026-07-15 21:22:15] test_response glm complete for sub_7021_search_6

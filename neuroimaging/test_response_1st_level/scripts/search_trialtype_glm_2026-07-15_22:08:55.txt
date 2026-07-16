@@ -1,0 +1,18 @@
+
+usage: search_trialtype_glm_perrun.sh subj ID
+
+Final preparation for analyses. 
+
+Runs GLM to remove artifacts
+
+Regressors:
+
+- cc trials
+- sr trials
+- baseline trials
+- invalid trials
+- incorrect trials
+- Motion (6 DOF) from mcflirt
+
+Note: Each scan is processed separately
+

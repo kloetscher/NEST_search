@@ -1,0 +1,52 @@
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+concatenating nuissance regs for sub_7046_search_1
+creating design file for sub_7046_search_1
+concatenating nuissance regs for sub_7049_search_1
+[2026-07-15 21:10:33] running test response glm for sub_7046_search_1
+creating design file for sub_7049_search_1
+[2026-07-15 21:10:33] running test response glm for sub_7049_search_1
+[2026-07-15 21:15:35] test_response glm complete for sub_7046_search_1
+concatenating nuissance regs for sub_7046_search_2
+creating design file for sub_7046_search_2
+[2026-07-15 21:15:36] running test response glm for sub_7046_search_2
+[2026-07-15 21:16:11] test_response glm complete for sub_7049_search_1
+concatenating nuissance regs for sub_7049_search_2
+creating design file for sub_7049_search_2
+[2026-07-15 21:16:11] running test response glm for sub_7049_search_2
+[2026-07-15 21:21:28] test_response glm complete for sub_7049_search_2
+concatenating nuissance regs for sub_7049_search_3
+creating design file for sub_7049_search_3
+[2026-07-15 21:21:29] running test response glm for sub_7049_search_3
+[2026-07-15 21:21:49] test_response glm complete for sub_7046_search_2
+concatenating nuissance regs for sub_7046_search_3
+creating design file for sub_7046_search_3
+[2026-07-15 21:21:49] running test response glm for sub_7046_search_3
+[2026-07-15 21:25:47] test_response glm complete for sub_7049_search_3
+concatenating nuissance regs for sub_7049_search_4
+creating design file for sub_7049_search_4
+[2026-07-15 21:25:47] running test response glm for sub_7049_search_4
+[2026-07-15 21:26:28] test_response glm complete for sub_7046_search_3
+concatenating nuissance regs for sub_7046_search_4
+creating design file for sub_7046_search_4
+[2026-07-15 21:26:28] running test response glm for sub_7046_search_4
+[2026-07-15 21:30:53] test_response glm complete for sub_7049_search_4
+concatenating nuissance regs for sub_7049_search_5
+creating design file for sub_7049_search_5
+[2026-07-15 21:30:54] running test response glm for sub_7049_search_5
+[2026-07-15 21:31:26] test_response glm complete for sub_7046_search_4
+concatenating nuissance regs for sub_7046_search_5
+creating design file for sub_7046_search_5
+[2026-07-15 21:31:27] running test response glm for sub_7046_search_5
+[2026-07-15 21:36:24] test_response glm complete for sub_7046_search_5
+concatenating nuissance regs for sub_7046_search_6
+creating design file for sub_7046_search_6
+[2026-07-15 21:36:25] running test response glm for sub_7046_search_6
+[2026-07-15 21:37:06] test_response glm complete for sub_7049_search_5
+concatenating nuissance regs for sub_7049_search_6
+creating design file for sub_7049_search_6
+[2026-07-15 21:37:06] running test response glm for sub_7049_search_6
+[2026-07-15 21:40:23] test_response glm complete for sub_7046_search_6
+[2026-07-15 21:41:42] test_response glm complete for sub_7049_search_6
