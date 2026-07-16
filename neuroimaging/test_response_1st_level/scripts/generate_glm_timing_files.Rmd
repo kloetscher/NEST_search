@@ -18,7 +18,7 @@ library(tidyverse)
 # ---- Set raw behavioral data home directory ----
 proj_dir <- '~/Projects/NEST_search/'
 processed_behavioral_dir <- file.path(proj_dir, 'data/processed/behavioral/')
-save_timing_files_dir <- file.path(proj_dir, 'data/neuroimaging/glm_timing_files')
+save_timing_files_dir <- file.path(proj_dir, 'neuroimaging/test_response_1st_level/timing_files')
 ```
 
 ## Setup: Load processed behavioral and self report data
@@ -116,7 +116,7 @@ search_merge.test <- search_merge.test %>% arrange(Subject,Epoch,Block,Trial)
 int   <- 1
 subjects   <- unique(search_merge.clean$Subject)
 runs       <- 1:6
-conditions <- c("cc", "s-r", "baseline", "invalidcue")
+conditions <- c("cc", "s-r", "baseline", "invalidcue") # incorrect is included in the loop below as a conditional
 
 # ---- write 3-column timing files, one per subject × run × condition ---- #
 for (subject in subjects) {
