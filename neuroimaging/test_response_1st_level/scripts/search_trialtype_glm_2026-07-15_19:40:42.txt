@@ -1,0 +1,224 @@
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+concatenating nuissance regs for sub_7026_search_1
+creating design file for sub_7026_search_1
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+[2026-07-15 19:40:43] running test response glm for sub_7026_search_1
+concatenating nuissance regs for sub_7013_search_1
+concatenating nuissance regs for sub_7017_search_1
+concatenating nuissance regs for sub_7016_search_1
+creating design file for sub_7017_search_1
+creating design file for sub_7016_search_1
+creating design file for sub_7013_search_1
+[2026-07-15 19:40:43] running test response glm for sub_7017_search_1
+[2026-07-15 19:40:43] running test response glm for sub_7016_search_1
+[2026-07-15 19:40:44] running test response glm for sub_7013_search_1
+[2026-07-15 19:45:12] test_response glm complete for sub_7026_search_1
+concatenating nuissance regs for sub_7026_search_2
+creating design file for sub_7026_search_2
+[2026-07-15 19:45:12] running test response glm for sub_7026_search_2
+[2026-07-15 19:45:12] test_response glm complete for sub_7016_search_1
+concatenating nuissance regs for sub_7016_search_2
+child process exited abnormally
+    while executing
+"fsl:exec "${FSLDIR}/bin/feat_model design" $fmri(featModelOpts) -N feat0_model -l logs "
+    (procedure "firstLevelMaster" line 43)
+    invoked from within
+"firstLevelMaster $session"
+    invoked from within
+"if { $done_something == 0 } {
+
+    if { ! $fmri(inmelodic) } {
+       if { $fmri(level) == 1 } {
+	      for { set session 1 } { $session <= $fmri(mult..."
+    (file "/gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/bin/feat" line 390)
+creating design file for sub_7016_search_2
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:45:13] running test response glm for sub_7016_search_2
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:45:35] test_response glm complete for sub_7013_search_1
+concatenating nuissance regs for sub_7013_search_2
+creating design file for sub_7013_search_2
+[2026-07-15 19:45:35] running test response glm for sub_7013_search_2
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:46:26] test_response glm complete for sub_7017_search_1
+concatenating nuissance regs for sub_7017_search_2
+creating design file for sub_7017_search_2
+[2026-07-15 19:46:27] running test response glm for sub_7017_search_2
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:49:45] test_response glm complete for sub_7016_search_2
+concatenating nuissance regs for sub_7016_search_3
+creating design file for sub_7016_search_3
+[2026-07-15 19:49:46] running test response glm for sub_7016_search_3
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:50:31] test_response glm complete for sub_7013_search_2
+concatenating nuissance regs for sub_7013_search_3
+creating design file for sub_7013_search_3
+[2026-07-15 19:50:31] running test response glm for sub_7013_search_3
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:51:08] test_response glm complete for sub_7017_search_2
+concatenating nuissance regs for sub_7017_search_3
+creating design file for sub_7017_search_3
+[2026-07-15 19:51:08] running test response glm for sub_7017_search_3
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:53:52] test_response glm complete for sub_7016_search_3
+concatenating nuissance regs for sub_7016_search_4
+creating design file for sub_7016_search_4
+[2026-07-15 19:53:52] running test response glm for sub_7016_search_4
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:55:18] test_response glm complete for sub_7017_search_3
+concatenating nuissance regs for sub_7017_search_4
+creating design file for sub_7017_search_4
+[2026-07-15 19:55:18] running test response glm for sub_7017_search_4
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:55:29] test_response glm complete for sub_7013_search_3
+concatenating nuissance regs for sub_7013_search_4
+creating design file for sub_7013_search_4
+[2026-07-15 19:55:30] running test response glm for sub_7013_search_4
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:58:04] test_response glm complete for sub_7016_search_4
+concatenating nuissance regs for sub_7016_search_5
+creating design file for sub_7016_search_5
+[2026-07-15 19:58:04] running test response glm for sub_7016_search_5
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 19:59:55] test_response glm complete for sub_7017_search_4
+concatenating nuissance regs for sub_7017_search_5
+creating design file for sub_7017_search_5
+[2026-07-15 19:59:55] running test response glm for sub_7017_search_5
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 20:00:13] test_response glm complete for sub_7013_search_4
+concatenating nuissance regs for sub_7013_search_5
+creating design file for sub_7013_search_5
+[2026-07-15 20:00:13] running test response glm for sub_7013_search_5
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 20:01:47] test_response glm complete for sub_7016_search_5
+concatenating nuissance regs for sub_7016_search_6
+creating design file for sub_7016_search_6
+[2026-07-15 20:01:47] running test response glm for sub_7016_search_6
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+[2026-07-15 20:04:15] test_response glm complete for sub_7017_search_5
+concatenating nuissance regs for sub_7017_search_6
+creating design file for sub_7017_search_6
+[2026-07-15 20:04:15] running test response glm for sub_7017_search_6
+child process exited abnormally
+    while executing
+"fsl:exec "${FSLDIR}/bin/feat_model design" $fmri(featModelOpts) -N feat0_model -l logs "
+    (procedure "firstLevelMaster" line 43)
+    invoked from within
+"firstLevelMaster $session"
+    invoked from within
+"if { $done_something == 0 } {
+
+    if { ! $fmri(inmelodic) } {
+       if { $fmri(level) == 1 } {
+	      for { set session 1 } { $session <= $fmri(mult..."
+    (file "/gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/bin/feat" line 390)
+grep: /home/kbl26/scratch60/search_test_response_glm/7017/sub_7017_search_6.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory
+grep: /home/kbl26/scratch60/search_test_response_glm/7026/sub_7026_search_2.feat/report.html: No such file or directory

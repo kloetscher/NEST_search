@@ -1,0 +1,42 @@
+#!/bin/bash
+#Author: Elizabeth Goldfarb
+#SBATCH --job-name=3dLMEr_doors_learn
+#SBATCH --ntasks=2 --nodes=2
+#SBATCH --partition=scavenge
+#SBATCH --mem-per-cpu=30000
+#SBATCH --time=24:00:00
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=krystian.loetscher@yale.edu
+
+module purge
+module load GCC/10.2.0
+module load CMake
+
+# load modules
+#module load R/4.0.3-foss-2020b 
+module load R/4.4.1-foss-2022b
+#module load R
+
+#module load AFNI/2020.1.01
+module load AFNI/2023.1.07-foss-2020b
+
+# evg note 1/3/26 - can update below to your directory which might help (or just modify ~/.Renviron)
+#export R_LIBS_USER=/gpfs/milgram/home/kbl26/R/library
+#export R_LIBS=$R_LIBS_USER
+
+# evg note 1/3/26 - this command just keeps having issues, better to do it using install-packages below
+#rPkgsInstall -pkgs ALL
+#rPkgsInstall -pkgs 'lmerTest,phia,snow'
+
+export AFNI_DIR="/gpfs/milgram/project/goldfarb/shared/NEST/group_stats"
+
+# make sure R packages are installed
+R --slave -f $AFNI_DIR/scripts/install-packages.R
+
+export now=`date +%Y-%m-%d_%H:%M:%S`
+
+# define afni code
+export AFNI_MODEL="3dLMEr_doors_learn_motionexcl" 
+
+# run AFNI code
+bash $AFNI_DIR/scripts/${AFNI_MODEL}.sh >& ${AFNI_DIR}/logs/${AFNI_MODEL}_${now}.txt

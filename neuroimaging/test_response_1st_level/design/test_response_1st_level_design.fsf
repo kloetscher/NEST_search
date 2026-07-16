@@ -30,13 +30,13 @@ set fmri(featwatcher_yn) 1
 set fmri(sscleanup_yn) 0
 
 # Output directory
-set fmri(outputdir) "/gpfs/milgram/home/kbl26/scratch60/search_trialtype_glm"
+set fmri(outputdir) "outdir"
 
 # TR(s)
 set fmri(tr) 1.000000 
 
 # Total volumes
-set fmri(npts) 426
+set fmri(npts) vols
 
 # Delete volumes
 set fmri(ndelete) 0
@@ -153,8 +153,8 @@ set fmri(mixed_yn) 2
 set fmri(randomisePermutations) 5000
 
 # Number of EVs
-set fmri(evs_orig) 4
-set fmri(evs_real) 4
+set fmri(evs_orig) 5
+set fmri(evs_real) 5
 set fmri(evs_vox) 0
 
 # Number of contrasts
@@ -273,10 +273,13 @@ set fmri(totalVoxels) 386595000
 set fmri(ncopeinputs) 0
 
 # 4D AVW data or FEAT directory (1)
-set feat_files(1) "/gpfs/milgram/project/goldfarb/shared/NEST/subjects/7001/analysis/analysis_inputs/sub_7001_search_1_filtered_func_data_aligned"
+set feat_files(1) "preproc_4d"
 
 # Add confound EVs text file
-set fmri(confoundevs) 0
+set fmri(confoundevs) 1
+
+# Confound EVs text file for analysis 1
+set confoundev_files(1) "motion_regs"
 
 # EV 1 title
 set fmri(evtitle1) "cc"
@@ -311,7 +314,7 @@ set fmri(tempfilt_yn1) 0
 set fmri(deriv_yn1) 0
 
 # Custom EV file (EV 1)
-set fmri(custom1) "/gpfs/milgram/home/kbl26/NEST_search/data/neuroimaging/glm_timing_files/7001/7001_1_cc.txt"
+set fmri(custom1) "ev_1_cc"
 
 # Orthogonalise EV 1 wrt EV 0
 set fmri(ortho1.0) 0
@@ -327,6 +330,9 @@ set fmri(ortho1.3) 0
 
 # Orthogonalise EV 1 wrt EV 4
 set fmri(ortho1.4) 0
+
+# Orthogonalise EV 1 wrt EV 5
+set fmri(ortho1.5) 0
 
 # EV 2 title
 set fmri(evtitle2) "sr"
@@ -361,7 +367,7 @@ set fmri(tempfilt_yn2) 0
 set fmri(deriv_yn2) 0
 
 # Custom EV file (EV 2)
-set fmri(custom2) "/gpfs/milgram/home/kbl26/NEST_search/data/neuroimaging/glm_timing_files/7001/7001_1_s-r.txt"
+set fmri(custom2) "ev_2_sr"
 
 # Orthogonalise EV 2 wrt EV 0
 set fmri(ortho2.0) 0
@@ -377,6 +383,9 @@ set fmri(ortho2.3) 0
 
 # Orthogonalise EV 2 wrt EV 4
 set fmri(ortho2.4) 0
+
+# Orthogonalise EV 2 wrt EV 5
+set fmri(ortho2.5) 0
 
 # EV 3 title
 set fmri(evtitle3) "baseline"
@@ -411,7 +420,7 @@ set fmri(tempfilt_yn3) 0
 set fmri(deriv_yn3) 0
 
 # Custom EV file (EV 3)
-set fmri(custom3) "/gpfs/milgram/home/kbl26/NEST_search/data/neuroimaging/glm_timing_files/7001/7001_1_baseline.txt"
+set fmri(custom3) "ev_3_baseline"
 
 # Orthogonalise EV 3 wrt EV 0
 set fmri(ortho3.0) 0
@@ -427,6 +436,9 @@ set fmri(ortho3.3) 0
 
 # Orthogonalise EV 3 wrt EV 4
 set fmri(ortho3.4) 0
+
+# Orthogonalise EV 3 wrt EV 5
+set fmri(ortho3.5) 0
 
 # EV 4 title
 set fmri(evtitle4) "invalid"
@@ -461,7 +473,7 @@ set fmri(tempfilt_yn4) 0
 set fmri(deriv_yn4) 0
 
 # Custom EV file (EV 4)
-set fmri(custom4) "/gpfs/milgram/home/kbl26/NEST_search/data/neuroimaging/glm_timing_files/7001/7001_1_invalidcue.txt"
+set fmri(custom4) "ev_4_invalid"
 
 # Orthogonalise EV 4 wrt EV 0
 set fmri(ortho4.0) 0
@@ -477,6 +489,62 @@ set fmri(ortho4.3) 0
 
 # Orthogonalise EV 4 wrt EV 4
 set fmri(ortho4.4) 0
+
+# Orthogonalise EV 4 wrt EV 5
+set fmri(ortho4.5) 0
+
+# EV 5 title
+set fmri(evtitle5) "incorrect"
+
+# Basic waveform shape (EV 5)
+# 0 : Square
+# 1 : Sinusoid
+# 2 : Custom (1 entry per volume)
+# 3 : Custom (3 column format)
+# 4 : Interaction
+# 10 : Empty (all zeros)
+set fmri(shape5) 3
+
+# Convolution (EV 5)
+# 0 : None
+# 1 : Gaussian
+# 2 : Gamma
+# 3 : Double-Gamma HRF
+# 4 : Gamma basis functions
+# 5 : Sine basis functions
+# 6 : FIR basis functions
+# 8 : Alternate Double-Gamma
+set fmri(convolve5) 3
+
+# Convolve phase (EV 5)
+set fmri(convolve_phase5) 0
+
+# Apply temporal filtering (EV 5)
+set fmri(tempfilt_yn5) 0
+
+# Add temporal derivative (EV 5)
+set fmri(deriv_yn5) 0
+
+# Custom EV file (EV 5)
+set fmri(custom5) "ev_5_incorrect"
+
+# Orthogonalise EV 5 wrt EV 0
+set fmri(ortho5.0) 0
+
+# Orthogonalise EV 5 wrt EV 1
+set fmri(ortho5.1) 0
+
+# Orthogonalise EV 5 wrt EV 2
+set fmri(ortho5.2) 0
+
+# Orthogonalise EV 5 wrt EV 3
+set fmri(ortho5.3) 0
+
+# Orthogonalise EV 5 wrt EV 4
+set fmri(ortho5.4) 0
+
+# Orthogonalise EV 5 wrt EV 5
+set fmri(ortho5.5) 0
 
 # Contrast & F-tests mode
 # real : control real EVs
@@ -502,6 +570,9 @@ set fmri(con_real1.3) 0
 # Real contrast_real vector 1 element 4
 set fmri(con_real1.4) 0
 
+# Real contrast_real vector 1 element 5
+set fmri(con_real1.5) 0
+
 # Display images for contrast_orig 1
 set fmri(conpic_orig.1) 1
 
@@ -519,6 +590,9 @@ set fmri(con_orig1.3) 0
 
 # Real contrast_orig vector 1 element 4
 set fmri(con_orig1.4) 0
+
+# Real contrast_orig vector 1 element 5
+set fmri(con_orig1.5) 0
 
 # Contrast masking - use >0 instead of thresholding?
 set fmri(conmask_zerothresh_yn) 0

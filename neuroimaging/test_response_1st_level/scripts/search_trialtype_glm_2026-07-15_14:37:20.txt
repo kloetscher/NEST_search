@@ -1,0 +1,103 @@
+search_trialtype_glm_perrun.sh: line 32: globals.sh: No such file or directory
+search_trialtype_glm_perrun.sh: line 71: fslval: command not found
+concatenating nuissance regs for sub_7001_search_1
+creating design file for sub_7001_search_1
+cp: cannot create regular file '/7001/design/test_response_sub_7001_search_1.fsf': No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_1.fsf: No such file or directory
+[2026-07-15 14:37:20] running test response glm for sub_7001_search_1
+search_trialtype_glm_perrun.sh: line 117: feat: command not found
+bash: run_scripts/wait-for-feat.sh: No such file or directory
+[2026-07-15 14:37:20] test_response glm complete for sub_7001_search_1
+search_trialtype_glm_perrun.sh: line 71: fslval: command not found
+concatenating nuissance regs for sub_7001_search_2
+creating design file for sub_7001_search_2
+cp: cannot create regular file '/7001/design/test_response_sub_7001_search_2.fsf': No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_2.fsf: No such file or directory
+[2026-07-15 14:37:20] running test response glm for sub_7001_search_2
+search_trialtype_glm_perrun.sh: line 117: feat: command not found
+bash: run_scripts/wait-for-feat.sh: No such file or directory
+[2026-07-15 14:37:20] test_response glm complete for sub_7001_search_2
+search_trialtype_glm_perrun.sh: line 71: fslval: command not found
+concatenating nuissance regs for sub_7001_search_3
+creating design file for sub_7001_search_3
+cp: cannot create regular file '/7001/design/test_response_sub_7001_search_3.fsf': No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_3.fsf: No such file or directory
+[2026-07-15 14:37:20] running test response glm for sub_7001_search_3
+search_trialtype_glm_perrun.sh: line 117: feat: command not found
+bash: run_scripts/wait-for-feat.sh: No such file or directory
+[2026-07-15 14:37:20] test_response glm complete for sub_7001_search_3
+search_trialtype_glm_perrun.sh: line 71: fslval: command not found
+concatenating nuissance regs for sub_7001_search_4
+creating design file for sub_7001_search_4
+cp: cannot create regular file '/7001/design/test_response_sub_7001_search_4.fsf': No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_4.fsf: No such file or directory
+[2026-07-15 14:37:20] running test response glm for sub_7001_search_4
+search_trialtype_glm_perrun.sh: line 117: feat: command not found
+bash: run_scripts/wait-for-feat.sh: No such file or directory
+[2026-07-15 14:37:20] test_response glm complete for sub_7001_search_4
+search_trialtype_glm_perrun.sh: line 71: fslval: command not found
+concatenating nuissance regs for sub_7001_search_5
+creating design file for sub_7001_search_5
+cp: cannot create regular file '/7001/design/test_response_sub_7001_search_5.fsf': No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_5.fsf: No such file or directory
+[2026-07-15 14:37:20] running test response glm for sub_7001_search_5
+search_trialtype_glm_perrun.sh: line 117: feat: command not found
+bash: run_scripts/wait-for-feat.sh: No such file or directory
+[2026-07-15 14:37:20] test_response glm complete for sub_7001_search_5
+search_trialtype_glm_perrun.sh: line 71: fslval: command not found
+concatenating nuissance regs for sub_7001_search_6
+creating design file for sub_7001_search_6
+cp: cannot create regular file '/7001/design/test_response_sub_7001_search_6.fsf': No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+sed: can't read /7001/design/test_response_sub_7001_search_6.fsf: No such file or directory
+[2026-07-15 14:37:20] running test response glm for sub_7001_search_6
+search_trialtype_glm_perrun.sh: line 117: feat: command not found
+bash: run_scripts/wait-for-feat.sh: No such file or directory
+[2026-07-15 14:37:20] test_response glm complete for sub_7001_search_6
