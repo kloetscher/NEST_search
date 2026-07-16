@@ -147,17 +147,21 @@ for (subject in subjects) {
     incorrect_df <- search_merge.clean %>%
       filter(Subject == subject, Epoch == run, Accuracy == 0) %>%
       arrange(stimOn)
-
-    if (nrow(incorrect_df) == 0) next   # nothing to write for this run
-
-    onsets    <- round(incorrect_df$stimOn - incorrect_df$runStart)
-    durations <- pmax(round(incorrect_df$searchRT / 1000), 1)   # see note below
-    run_timing <- cbind(onsets, durations, rep(int, length(onsets)))
-
+    
     subj_dir <- file.path(save_timing_files_dir, subject)
     dir.create(subj_dir, showWarnings = FALSE, recursive = TRUE)
-    file_name <- paste0(subject, "_", run, "_", "incorrect", ".txt")
+    file_name <- paste0(subject, "_", run, "_incorrect.txt")
     save_path <- file.path(subj_dir, file_name)
+
+    if (nrow(incorrect_df) == 0) {
+      # no error trials this run: write an 0s placeholder EV so FEAT still runs
+      run_timing <- matrix(c(0, 0, 0), nrow = 1)
+    } else {
+      onsets    <- round(incorrect_df$stimOn - incorrect_df$runStart)
+      durations <- pmax(round(incorrect_df$searchRT / 1000), 1)
+      run_timing <- cbind(onsets, durations, rep(int, length(onsets)))
+    }
+    
     write.table(run_timing, save_path,
                 row.names = FALSE, col.names = FALSE, quote = FALSE)
   }
