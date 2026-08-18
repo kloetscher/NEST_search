@@ -1,9 +1,11 @@
 #!/bin/bash
-#Author: Elizabeth Goldfarb
-#SBATCH --job-name=3dLMEr_doors_learn
-#SBATCH --ntasks=2 --nodes=2
+#Author: Liz & Krystian
+#SBATCH --job-name=3dLMEr_test_response_search
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=75G
 #SBATCH --partition=scavenge
-#SBATCH --mem-per-cpu=30000
 #SBATCH --time=24:00:00
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=krystian.loetscher@yale.edu
@@ -28,7 +30,8 @@ module load AFNI/2023.1.07-foss-2020b
 #rPkgsInstall -pkgs ALL
 #rPkgsInstall -pkgs 'lmerTest,phia,snow'
 
-export AFNI_DIR="/gpfs/milgram/project/goldfarb/shared/NEST/group_stats"
+#export AFNI_DIR='/gpfs/milgram/project/goldfarb/shared/NEST/group_stats"
+export AFNI_DIR="/home/kbl26/NEST_search/neuroimaging/test_response_1st_level/group_stats"
 
 # make sure R packages are installed
 R --slave -f $AFNI_DIR/scripts/install-packages.R
@@ -36,7 +39,8 @@ R --slave -f $AFNI_DIR/scripts/install-packages.R
 export now=`date +%Y-%m-%d_%H:%M:%S`
 
 # define afni code
-export AFNI_MODEL="3dLMEr_doors_learn_motionexcl" 
+#export AFNI_MODEL='3dLMEr_doors_learn_motionexcl" 
+export AFNI_MODEL="3dLMEr_search_test_updated"
 
 # run AFNI code
 bash $AFNI_DIR/scripts/${AFNI_MODEL}.sh >& ${AFNI_DIR}/logs/${AFNI_MODEL}_${now}.txt

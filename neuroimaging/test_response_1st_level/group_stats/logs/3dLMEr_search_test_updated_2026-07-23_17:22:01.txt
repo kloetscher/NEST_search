@@ -1,0 +1,50 @@
+
+Dimensions: 
+rows: 1276 | columns: 5
+
++* Warning: Each "Subj" does not have the same number of "InputFiles"!
+Most Subj have 24 InputFiles. The following Subj differ:
+ Subj  NumInputFiles
+ s7012 20           
+ s7027 20           
+ s7051 16           
+ s8003 20           
+ s8005  4           
+ s8014 20           
+ s8029 16           
+ s8045 12           
+ s8046 20           
+
+Data summary: 
+ Variable  Detected_Type Details                   
+ Subj      Subjects      Num Subjects=56           
+ Group     Categorical   Counts: PTSD=668 | TC=608 
+ Run       Categorical   Unique levels=6           
+ RespType  Categorical   Unique levels=4           
+ InputFile Data          Number of InputFiles=1276 
+
+++ Good: All InputFiles exist.
+
+++ Good: All InputFiles have exactly 1 volume.
+
+++ Good: All InputFiles are on the same grid.
+
++* Warning: Log file: group_stats/afni_models/search_testResp_LME/3dLMEr_search_testResp_log.txt exists! NOT OVERWRITING!!
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+1276 response values
+6 levels for factor Run : search1 search2 search3 search4 search5 search6 
+4 levels for factor RespType : baseline cc invalid sr 
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+Killed

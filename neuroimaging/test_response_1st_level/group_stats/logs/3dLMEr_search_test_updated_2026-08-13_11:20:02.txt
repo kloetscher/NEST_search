@@ -1,0 +1,114 @@
+
+Dimensions: 
+rows: 1276 | columns: 5
+
++* Warning: Each "Subj" does not have the same number of "InputFiles"!
+Most Subj have 24 InputFiles. The following Subj differ:
+ Subj  NumInputFiles
+ s7012 20           
+ s7027 20           
+ s7051 16           
+ s8003 20           
+ s8005  4           
+ s8014 20           
+ s8029 16           
+ s8045 12           
+ s8046 20           
+
+Data summary: 
+ Variable  Detected_Type Details                   
+ Subj      Subjects      Num Subjects=56           
+ Group     Categorical   Counts: PTSD=668 | TC=608 
+ Run       Categorical   Unique levels=6           
+ RespType  Categorical   Unique levels=4           
+ InputFile Data          Number of InputFiles=1276 
+
+++ Good: All InputFiles exist.
+
+++ Good: All InputFiles have exactly 1 volume.
+
+++ Good: All InputFiles are on the same grid.
+
++* Warning: Log file: group_stats/afni_models/search_testResp_LME/3dLMEr_search_testResp_log.txt exists! NOT OVERWRITING!!
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+1276 response values
+6 levels for factor Run : search1 search2 search3 search4 search5 search6 
+4 levels for factor RespType : baseline cc invalid sr 
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-21231.111, 40748.320]
+
+If the program hangs here for more than, for example, half an hour,
+kill the process because the model specification or something else
+is likely inappropriate.
+
+Loading required package: lme4
+Loading required package: Matrix
+Package lme4 loaded successfully!
+
+Loading required package: lmerTest
+
+Attaching package: ‘lmerTest’
+
+The following object is masked from ‘package:lme4’:
+
+    lmer
+
+The following object is masked from ‘package:stats’:
+
+    step
+
+Package lmerTest loaded successfully!
+
+Loading required package: phia
+Loading required package: car
+Loading required package: carData
+Registered S3 method overwritten by 'car':
+  method           from
+  na.action.merMod lme4
+Package phia loaded successfully!
+
+[1] "Great, test run passed at voxel (33, 33, 42)!"
+[1] "Start to compute 91 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "08/13/26 11:22:02.369"
+Loading required package: snow
+Package snow loaded successfully!
+
+Z slice # 1 done:  08/13/26 11:22:21.188 
+Z slice # 2 done:  08/13/26 11:22:35.929 
+Z slice # 3 done:  08/13/26 11:23:01.815 
+Z slice # 4 done:  08/13/26 11:23:34.209 
+Z slice # 5 done:  08/13/26 11:24:41.424 
+Z slice # 6 done:  08/13/26 11:27:07.687 
+Z slice # 7 done:  08/13/26 11:34:21.826 
+Z slice # 8 done:  08/13/26 11:45:20.888 
+Z slice # 9 done:  08/13/26 12:00:28.221 
+Z slice # 10 done:  08/13/26 12:18:52.927 
+Z slice # 11 done:  08/13/26 12:39:50.536 
+Z slice # 12 done:  08/13/26 13:06:44.803 
+Z slice # 13 done:  08/13/26 13:48:14.544 
+Z slice # 14 done:  08/13/26 14:41:23.688 
+Z slice # 15 done:  08/13/26 15:46:02.523 
+Z slice # 16 done:  08/13/26 16:59:50.989 
+Z slice # 17 done:  08/13/26 18:21:27.982 
+Z slice # 18 done:  08/13/26 19:49:46.151 
+Z slice # 19 done:  08/13/26 21:25:42.150 
+Z slice # 20 done:  08/13/26 23:07:46.600 
+Z slice # 21 done:  08/14/26 00:55:07.873 
+Z slice # 22 done:  08/14/26 02:51:05.170 
+Z slice # 23 done:  08/14/26 05:00:11.048 
+Z slice # 24 done:  08/14/26 07:17:51.509 
+Z slice # 25 done:  08/14/26 09:43:30.453 

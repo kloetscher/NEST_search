@@ -1,8 +1,0 @@
-Source the FSL configuration script using:
-     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
-[7029] run  missing (/gpfs/milgram/project/goldfarb/shared/NEST/subjects/7029/analysis/analysis_inputs/sub_7029_search__filtered_func_data_aligned.nii.gz) — skipping
-[7029] run  missing (/gpfs/milgram/project/goldfarb/shared/NEST/subjects/7029/analysis/analysis_inputs/sub_7029_search__filtered_func_data_aligned.nii.gz) — skipping
-[7029] run  missing (/gpfs/milgram/project/goldfarb/shared/NEST/subjects/7029/analysis/analysis_inputs/sub_7029_search__filtered_func_data_aligned.nii.gz) — skipping
-[7029] run  missing (/gpfs/milgram/project/goldfarb/shared/NEST/subjects/7029/analysis/analysis_inputs/sub_7029_search__filtered_func_data_aligned.nii.gz) — skipping
-[7029] run  missing (/gpfs/milgram/project/goldfarb/shared/NEST/subjects/7029/analysis/analysis_inputs/sub_7029_search__filtered_func_data_aligned.nii.gz) — skipping
-[7029] run  missing (/gpfs/milgram/project/goldfarb/shared/NEST/subjects/7029/analysis/analysis_inputs/sub_7029_search__filtered_func_data_aligned.nii.gz) — skipping
