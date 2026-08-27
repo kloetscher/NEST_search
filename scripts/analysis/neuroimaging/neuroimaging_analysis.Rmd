@@ -33,6 +33,7 @@ library(broom)
 proj_dir <- '~/Projects/NEST_search/'
 processed_behavioral_dir <- file.path(proj_dir, 'data/processed/behavioral/')
 processed_selfreport_dir <- file.path(proj_dir, 'data/processed/self_report/')
+processed_neuroimaging_data_dir <- '/Users/kbl26/Desktop/tmp_neuroimaging/'
 save_figs_path <- file.path(proj_dir, 'figs/')
 ```
 
@@ -40,6 +41,7 @@ save_figs_path <- file.path(proj_dir, 'figs/')
 ```{r}
 search_merge <- read.csv(file.path(processed_behavioral_dir, "search_behavioral_data_processed.csv"))
 self_report_data <- read.csv(file.path(processed_selfreport_dir, "NEST_self_report_data_with_scanners_processed.csv"))
+neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_standard_long.csv"))
 ```
 
 ## Setup: Set Subjects
@@ -130,7 +132,6 @@ cat("N TC:  ", n_tc, "\nN PTSD:", n_ptsd, "\n")
 #----------> 576+48+40 = 664 Total trials for experiment
 ```
 
-
 ## Setup: Set plotting colors 
 ```{r}
 # ---- Plotting colors ---- #
@@ -177,1430 +178,386 @@ search_merge.test <- merge(search_merge, search_merge_persubj, by = c("Subject",
 #table(search_merge.test$Subject, search_merge.test$excl_trial)
 ```
 
-# Task parameter sanity checks
+## Add gorup columns
 ```{r}
-test_subj <- search_merge %>%
-  filter(Subject == 7004) %>%
-  filter(Phase == "Test")
+## ---- Add Group to source data ----------------------------------------------
+search_merge.test <- search_merge.test %>%
+  mutate(Group = ifelse(substr(as.character(Subject), 1, 1) == "8", "PTSD", "TC"))
 
-test_subj %>%
-  count(trialType)
-
-test_subj %>%
-  count(trialType, TargQuad)
-
-test_subj %>%
-  count(trialType, TargQuad, TargOrient)
-
+neuroimaging_data <- neuroimaging_data %>%
+  mutate(Group = ifelse(substr(as.character(subject), 1, 1) == "8", "PTSD", "TC"))
 ```
 
-# TEST: Accuracy x Block by trialType Plot
+## ---- Derive model-matched trial labels -------------------------------------
 ```{r}
-# ---- Plot both groups ---- #
-acc_both <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = Block, y = Accuracy, color = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5) +
-  stat_summary(data = . %>% filter(Group == "TC"),
-               fun = mean, geom = "point", size = 2, shape = 21, fill = "white") +
-  stat_summary(data = . %>% filter(Group == "PTSD"),
-               aes(fill = trialType),
-               fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  stat_summary(aes(group = 1), fun = mean, geom = "line",
-               size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_y_continuous(labels = scales::percent) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Accuracy")
+search_merge.test <- search_merge.test %>%
+  mutate(trialType_model = case_when(
+    Accuracy == 0        ~ "incorrect",
+    trialType == "invalidcue" ~ "invalid",
+    TRUE                 ~ trialType
+  ))
 
-# ---- Separate plots for each Group ---- #
-y_range <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  group_by(Block, trialType, Group) %>%
-  summarise(m = mean(Accuracy), se = sd(Accuracy)/sqrt(n()), .groups = "drop") %>%
-  summarise(lo = min(m - se), hi = max(m + se)) %>%
-  as.list()
-
-# ---- TC ---- #
-acc_tc <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(Group == "TC") %>%
-  ggplot(aes(x = Block, y = Accuracy,
-             color = trialType, fill = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 1) +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 21, fill = "white") +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range$lo, y_range$hi)) +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Accuracy", title = "TC")
-
-# ---- PTSD ---- #
-acc_ptsd <-search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(Group == "PTSD") %>%
-  ggplot(aes(x = Block, y = Accuracy,
-             color = trialType, fill = trialType,
-             group = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range$lo, y_range$hi)) +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Accuracy", title = "PTSD")
-
-acc_both; #ggsave(file.path(save_figs_path,"acc_both.png"), acc_both, width = 12, height = 7, units = "cm", dpi = 300)
-acc_tc; #ggsave(file.path(save_figs_path,"acc_tc.png"), acc_tc, width = 12, height = 7, units = "cm", dpi = 300)
-acc_ptsd; #ggsave(file.path(save_figs_path,"acc_ptsd.png"), acc_ptsd, width = 12, height = 7, units = "cm", dpi = 300)
-  
-# ---- Stats ---- #
-acc_data <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  #filter(Block < 12) %>%
-  #filter(Block > 11) %>
-  group_by(Group,Subject,trialType,Block) %>%
-  summarise(mean_acc = mean(Accuracy))
-
-acc_data_model_lmer <- lmerTest::lmer(mean_acc ~ Group * trialType * Block + (1 | Subject), data = acc_data)
-anova(acc_data_model_lmer)
-#emtrends(acc_data_model_lmer, pairwise ~ Group, var = "Block")
-
-# ---- Stats TC ---- #
-tc_acc_data <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(Group == "TC") %>%
-  filter(trialType != "invalidcue") %>%
-  #filter(Block < 12) %>%
-  #filter(Block > 11) %>%
-  group_by(Subject,trialType,Block) %>%
-  summarise(mean_acc = mean(Accuracy))
-
-tc_acc_data_model_lmer <- lmerTest::lmer(mean_acc ~ trialType * Block + (1 | Subject), data = tc_acc_data)
-anova(tc_acc_data_model_lmer)
-
-# ---- Stats PTSD ---- #
-ptsd_acc_data <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(Group == "PTSD") %>%
-  filter(trialType != "invalidcue") %>%
-  #filter(Block < 12) %>%
-  filter(Block > 11) %>%
-  group_by(Group,Subject,trialType,Block) %>%
-  summarise(mean_acc = mean(Accuracy))
-
-ptsd_acc_data_model_lmer <- lmerTest::lmer(mean_acc ~ trialType * Block + (1 | Subject), data = ptsd_acc_data)
-anova(ptsd_acc_data_model_lmer)
+search_merge.test %>% count(trialType_model)
 ```
 
-## TEST: Accuracy by trialType
 ```{r}
-# ---- All of TEST ---- #
-acc_bar <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  group_by(Group, Subject, trialType) %>%
-  summarise(mean_acc = mean(Accuracy), .groups = "drop") %>%
-  group_by(Group, trialType) %>%
-  summarise(m = mean(mean_acc), se = sd(mean_acc) / sqrt(n()), .groups = "drop") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = trialType, y = m, color = trialType)) +
-  geom_bar(data = . %>% filter(Group == "TC"),
-           aes(fill = trialType), stat = "identity", fill = "white") +
-  geom_bar(data = . %>% filter(Group == "PTSD"),
-           aes(fill = trialType), stat = "identity", alpha = 0.7) +
-  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0.2) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(0.75, 1)) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  guides(fill = "none") +
-  labs(x = NULL, y = "Accuracy", color = "Trial type")
+## ---- 0. CONFIG — edit these to match your actual column names -------------
+beta_col     <- "mean_beta"   # numeric column in neuroimaging_data with the ROI-masked mean
+roi_col      <- "roi"         # column in neuroimaging_data identifying the ROI
+neuro_tt_col <- "pe"          # trial-type column in neuroimaging_data, e.g. "cc_6mm"
 
-acc_bar; #ggsave(file.path(save_figs_path,"acc_bar.png"), acc_bar , width = 10, height = 6, units = "cm", dpi = 300)
+# 'pe' values carry the smoothing suffix. Strip it, then remap any stem that
+# doesn't already match the behavioral labels in search_merge.test$trialType.
+pe_suffix_regex <- "_[0-9]+mm$"
+pe_recode <- c(               # left = stem in 'pe', right = trialType in search_merge.test
+  invalidcue = "invalid",
+  sr         = "s-r",
+  s_r        = "s-r"
+)
 
-# stats entire TEST
-acc_bar_stats_df <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  group_by(Group,Subject,trialType) %>%
-  summarise(mean_acc = mean(Accuracy))
+rois        <- c("caudate", "putamen", "hippocampus")
+trial_types <- c("cc", "s-r", "baseline", "invalid", "incorrect")  # as they appear in search_merge.test$trialType
+runs        <- paste0("search_", 1:6)
 
-acc_bar_model <- lmerTest::lmer(mean_acc ~ Group * trialType + (1|Subject), data = acc_bar_stats_df)
-anova(acc_bar_model)
-
-# ---- Last 2 Epochs of TEST ---- #
-acc_bar_last2epoch <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(Epoch > 4) %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  group_by(Group, Subject, trialType) %>%
-  summarise(mean_acc = mean(Accuracy), .groups = "drop") %>%
-  group_by(Group, trialType) %>%
-  summarise(m = mean(mean_acc), se = sd(mean_acc) / sqrt(n()), .groups = "drop") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = trialType, y = m, color = trialType)) +
-  geom_bar(data = . %>% filter(Group == "TC"),
-           aes(fill = trialType), stat = "identity", fill = "white") +
-  geom_bar(data = . %>% filter(Group == "PTSD"),
-           aes(fill = trialType), stat = "identity", alpha = 0.7) +
-  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0.2) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(0.75, 1)) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  guides(fill = "none") +
-  labs(x = NULL, y = "Accuracy", color = "Trial type")
-
-#acc_bar_last2epoch; ggsave(file.path(save_figs_path,"acc_bar_last2epochs.png"), acc_bar_last2epoch , width = 10, height = 6, units = "cm", dpi = 300)
-
-# stats last 2 epochs TEST
-# stats
-acc_bar_stats_last2epochs_df <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(Epoch > 4) %>%
-  group_by(Group,Subject,trialType) %>%
-  summarise(mean_acc = mean(Accuracy))
-
-acc_bar_model_last2epochs <- lmerTest::lmer(mean_acc ~ Group * trialType + (1|Subject), data = acc_bar_stats_last2epochs_df)
-anova(acc_bar_model_last2epochs)
-
+split_by_group <- FALSE       # TRUE -> color/shape by PTSD vs TC (7xxx = TC, 8xxx = PTSD)
+out_dir        <- "rt_beta_plots"
+dir.create(out_dir, showWarnings = FALSE)
 ```
 
-# TEST: Accuracy of 5 worst performers in each group
 ```{r}
-worst_subs <- search_merge %>%
-  filter(Phase == "Test", trialType != "invalidcue") %>%
-  group_by(Group, Subject) %>%
-  summarise(mean_acc = mean(Accuracy), .groups = "drop") %>%
-  group_by(Group) %>%
-  slice_min(mean_acc, n = 5) %>%
-  ungroup()
+## ---- 1. Subject-level behavioral means ---------------------------
+beh <- search_merge.test %>%
+  filter(trialType_model %in% trial_types, excl_trial == 0, !is.na(searchRT)) %>%
+  mutate(Subject   = as.character(Subject),
+         run       = paste0("search_", Epoch),
+         trialType = trialType_model) %>%
+  group_by(Subject, Group, run, trialType) %>%
+  summarise(meanRT   = mean(searchRT, na.rm = TRUE),
+            n_trials = dplyr::n(),
+            .groups  = "drop")
 
-worst_tc   <- worst_subs %>% filter(Group == "TC") %>% pull(Subject)
-worst_ptsd <- worst_subs %>% filter(Group == "PTSD") %>% pull(Subject)
-
-# ---- Worst TC ---- #
-worst_acc_tc <- search_merge %>%
-  filter(Phase == "Test", trialType != "invalidcue", Subject %in% worst_tc) %>%
-  ggplot(aes(x = Block, y = Accuracy, group = Subject, color = factor(Subject))) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "dashed") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 21) +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Accuracy", title = "Worst 5 TC")
-
-# ---- Worst PTSD ---- #
-worst_acc_ptsd <- search_merge %>%
-  filter(Phase == "Test", trialType != "invalidcue", Subject %in% worst_ptsd) %>%
-  ggplot(aes(x = Block, y = Accuracy, group = Subject, color = factor(Subject))) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Accuracy", title = "Worst 5 PTSD")
-
-worst_acc_tc
-worst_acc_ptsd
-#ggsave("/Users/kbl26/Desktop/prelim_search_figs/worst_acc_tc.png", worst_acc_tc, width = 10, height = 6, units = "cm", dpi = 300)
-#ggsave("/Users/kbl26/Desktop/prelim_search_figs/worst_acc_ptsd_8006.png", worst_acc_ptsd, width = 10, height = 6, units = "cm", dpi = 300)
-
-# look at 8006:
-search_merge %>%
-  filter(Phase == "Test", trialType != "invalidcue", Subject %in% worst_ptsd) %>%
-  filter(Subject == 8006) %>% #8039
-  ggplot(aes(x = Block, y = searchRT, group = Subject, color = factor(Subject))) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "RT", title = "Worst 5 PTSD")
-
-# look at 8039:
-search_merge %>%
-  filter(Phase == "Test", trialType != "invalidcue", Subject %in% worst_ptsd) %>%
-  filter(Subject == 8039) %>%
-  ggplot(aes(x = Block, y = searchRT, group = Subject, color = factor(Subject))) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "RT", title = "Worst 5 PTSD")
-
-# look at 8015:
-acc_8015 <- search_merge %>%
-  filter(Phase == "Test", trialType != "invalidcue", Subject %in% worst_ptsd) %>%
-  filter(Subject == 8015) %>%
-  filter(trialType == 'baseline') %>%
-  ggplot(aes(x = Block, y = Accuracy, group = Subject, color = factor(Subject))) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Accuracy", title = "Worst 5 PTSD")
-#ggsave(file.path(save_figs_path,"8015_acc.png"), acc_8015 , width = 10, height = 6, units = "cm", dpi = 300)
-```                        
-
-# TEST: RT x Block by trialType Plot
-```{r}
-# ---- Plot both groups ---- #
-rt_both <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  #filter(Block < 12) %>%
-  #filter(Block > 11) %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = Block, y = searchRT, color = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5) +
-  stat_summary(data = . %>% filter(Group == "TC"),
-               fun = mean, geom = "point", size = 2, shape = 21, fill = "white") +
-  stat_summary(data = . %>% filter(Group == "PTSD"),
-               aes(fill = trialType),
-               fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "RT")
-
-# ---- Separate plots for each Group ---- #
-y_range_rt <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  group_by(Block, trialType, Group) %>%
-  summarise(m = mean(searchRT), se = sd(searchRT)/sqrt(n()), .groups = "drop") %>%
-  summarise(lo = min(m - se), hi = max(m + se)) %>%
-  as.list()
-
-# ---- TC ---- #
-rt_tc <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "TC") %>%
-  ggplot(aes(x = Block, y = searchRT,
-             color = trialType, fill = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 1) +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 21, fill = "white") +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range_rt$lo, y_range_rt$hi)) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "RT", title = "TC")
-
-# ---- PTSD ---- #
-rt_ptsd <-search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "PTSD") %>%
-  ggplot(aes(x = Block, y = searchRT,
-             color = trialType, fill = trialType,
-             group = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range_rt$lo, y_range_rt$hi)) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "RT", title = "PTSD")
-
-
-rt_both; #ggsave(file.path(save_figs_path,"rt_both.png"), rt_both, width = 12, height = 7, units = "cm", dpi = 300)
-rt_tc; #ggsave(file.path(save_figs_path,"rt_tc.png"), rt_tc, width = 12, height = 7, units = "cm", dpi = 300)
-rt_ptsd; #ggsave(file.path(save_figs_path,"rt_ptsd.png"), rt_ptsd, width = 12, height = 7, units = "cm", dpi = 300)
-
-# ---- Stats ---- #
-rt_data <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(trialType %in% c('cc','baseline')) %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  #filter(Block < 12) %>%
-  #filter(Block > 11) %>%
-  #group_by(Group,Subject,trialType,Block) %>%
-  group_by(Group,Subject,trialType,Block) %>%
-  summarise(meant_rt = mean(searchRT))
-
-rt_data_model_lmer <- lmerTest::lmer(meant_rt ~ Group * trialType * Block + (1 | Subject), data = rt_data)
-anova(rt_data_model_lmer)
-emmeans(rt_data_model_lmer, pairwise ~ trialType, adjust = "bonferroni")
-emtrends(rt_data_model_lmer, pairwise ~ trialType, var = "Block")
-# For late Test
-emtrends(rt_data_model_lmer, pairwise ~ Group, var = "Block")
-
-# ---- Stats TC ---- #
-rt_data_tc <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "TC") %>%
-  group_by(Subject,trialType,Block) %>%
-  summarise(mean_rt = mean(searchRT))
-
-tc_rt_data_model_lmer <- lmerTest::lmer(mean_rt ~ trialType * Block + (1 | Subject), data = rt_data_tc)
-anova(tc_rt_data_model_lmer)
-
-# ---- Stats PTSD ---- #
-rt_data_ptsd <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "PTSD") %>%
-  group_by(Subject,trialType,Block) %>%
-  summarise(mean_rt = mean(searchRT))
-
-ptsd_rt_data_model_lmer <- lmerTest::lmer(mean_rt ~ trialType * Block + (1 | Subject), data = rt_data_ptsd)
-anova(ptsd_rt_data_model_lmer)
-emmeans(ptsd_rt_data_model_lmer, pairwise ~ trialType, adjust = "bonferroni")
+sort(unique(beh$trialType)) 
 ```
 
-## TEST: RT by trialType
 ```{r}
-# ---- All Test ---- #
-rt_bar <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  group_by(Group, Subject, trialType) %>%
-  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
-  group_by(Group, trialType) %>%
-  summarise(m = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), .groups = "drop") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = trialType, y = m, color = trialType)) +
-  geom_bar(data = . %>% filter(Group == "TC"),
-           aes(fill = trialType), stat = "identity", fill = "white") +
-  geom_bar(data = . %>% filter(Group == "PTSD"),
-           aes(fill = trialType), stat = "identity", alpha = 0.7) +
-  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0.2) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = NULL, y = "RT", color = "Trial type") +
-  guides(fill = "none")
+## ---- 2. Subject-level beta means -------------------------------------------
+neuro <- neuroimaging_data %>%
+  mutate(Subject = as.character(subject),
+         roi     = .data[[roi_col]],
+         Group   = ifelse(substr(as.character(subject), 1, 1) == "8", "PTSD", "TC")) %>%
+  filter(roi %in% rois)
 
-rt_bar; #ggsave(file.path(save_figs_path,"rt_bar.png"), rt_bar , width = 10, height = 6, units = "cm", dpi = 300)
+if (!is.na(neuro_tt_col)) {
+  neuro <- neuro %>%
+    mutate(tt_stem   = sub(pe_suffix_regex, "", .data[[neuro_tt_col]]),
+           trialType = dplyr::coalesce(unname(pe_recode[tt_stem]), tt_stem))
 
-# ---- Last 2 Epochs Test ---- #
-rt_bar_last2epochs <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Epoch > 4) %>%
-  group_by(Group, Subject, trialType) %>%
-  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
-  group_by(Group, trialType) %>%
-  summarise(m = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), .groups = "drop") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = trialType, y = m, color = trialType)) +
-  geom_bar(data = . %>% filter(Group == "TC"),
-           aes(fill = trialType), stat = "identity", fill = "white") +
-  geom_bar(data = . %>% filter(Group == "PTSD"),
-           aes(fill = trialType), stat = "identity", alpha = 0.7) +
-  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0.2) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = NULL, y = "RT", color = "Trial type") +
-  guides(fill = "none")
-
-#rt_bar_last2epochs; ggsave(file.path(save_figs_path,"rt_bar_last2epochs.png"), rt_bar_last2epochs , width = 10, height = 6, units = "cm", dpi = 300)
-
-
-rt_bar_stats_last2epochs_df <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Epoch > 4) %>%
-  group_by(Group,Subject,trialType) %>%
-  summarise(mean_rt = mean(searchRT))
-
-rt_bar_model_last2epochs <- lmerTest::lmer(mean_rt ~ Group * trialType + (1|Subject), data = rt_bar_stats_last2epochs_df)
-anova(rt_bar_model_last2epochs)
-
-emmeans(rt_bar_model_last2epochs, pairwise ~ trialType)
-```
-
-## TEST: S-R RTs valid vs invalid
-```{r}
-# Collapse across blocks - subject level means
-rt_sr_collapsed <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(excl_trial == 0) %>%
-  #filter(Block > 11) %>%
-  filter(trialType %in% c("s-r", "invalidcue")) %>%
-  group_by(Group, Subject, trialType) %>%
-  summarise(mean_rt = mean(searchRT))
-
-# Split by group
-rt_data_ptsd <- rt_sr_collapsed %>% filter(Group == "PTSD")
-rt_data_tc   <- rt_sr_collapsed %>% filter(Group == "TC")
-
-# Summary for plotting
-rt_plot <- rt_sr_collapsed %>%
-  group_by(Group, trialType) %>%
-  summarise(
-    mean = mean(mean_rt),
-    se = sd(mean_rt) / sqrt(n())
-  )
-
-# Plot TC
-p_tc <- rt_plot %>% filter(Group == "TC") %>%
-  ggplot(aes(x = trialType, y = mean, fill = trialType)) +
-  geom_bar(stat = "identity", width = 0.6) +
-  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
-  labs(title = "TC", y = "Mean RT (ms)", x = "") +
-  theme_classic() +
-  theme(legend.position = "none")
-
-# Plot PTSD
-p_ptsd <- rt_plot %>% filter(Group == "PTSD") %>%
-  ggplot(aes(x = trialType, y = mean, fill = trialType)) +
-  geom_bar(stat = "identity", width = 0.6) +
-  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
-  labs(title = "PTSD", y = "Mean RT (ms)", x = "") +
-  theme_classic() +
-  theme(legend.position = "none")
-
-p_sr_supp <- gridExtra::grid.arrange(p_tc, p_ptsd, ncol = 2)
-#ggsave(file.path(save_figs_path,"sr_vs_invalid_Test.png"), p_sr_supp, width = 12, height = 7, units = "cm", dpi = 300)
-
-# Stats 
-groups_sr_model <- lmerTest::lmer(mean_rt ~ Group * trialType + (1 | Subject), data = rt_sr_collapsed) 
-#ptsd_rt_model <- lmerTest::lmer(mean_rt ~ trialType + (1 | Subject), data = rt_data_ptsd)
-#tc_rt_model   <- lmerTest::lmer(mean_rt ~ trialType + (1 | Subject), data = rt_data_tc)
-
-anova(groups_sr_model)
-emmeans(groups_sr_model, pairwise ~ trialType, adjust = "bonferroni")
-#anova(ptsd_rt_model)
-#anova(tc_rt_model)
-
-```
-
-# TEST: RT w/ median split
-```{r}
-# Compute median RT per subject and split within group
-rt_median_split <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  group_by(Group, Subject) %>%
-  summarise(median_rt = median(searchRT), .groups = "drop") %>%
-  group_by(Group) %>%
-  mutate(rt_split = ifelse(median_rt < median(median_rt), "fast", "slow")) %>%
-  ungroup()
-
-# Join into rt_data
-rt_data <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  group_by(Group, Subject, trialType, Block) %>%
-  summarise(meant_rt = mean(searchRT), .groups = "drop") %>%
-  left_join(rt_median_split %>% select(Subject, rt_split), by = "Subject")
-
-rt_median_split_plot <- rt_data %>%
-  ggplot(aes(x = Block, y = meant_rt, color = trialType, fill = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5) +
-  stat_summary(fun = mean, geom = "point", size = 2) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  facet_grid(rt_split ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "RT")
-
-rt_median_split_plot
-
-acc_median_split_plot <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  left_join(rt_median_split %>% select(Subject, rt_split), by = "Subject") %>%
-  group_by(Group, Subject, trialType, Block, rt_split) %>%
-  summarise(mean_acc = mean(Accuracy), .groups = "drop") %>%
-  ggplot(aes(x = Block, y = mean_acc, color = trialType, fill = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5) +
-  stat_summary(fun = mean, geom = "point", size = 2) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  facet_grid(rt_split ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Accuracy")
-
-acc_median_split_plot
-```
-
-## TEST: RT CC vs baseline only
-```{r}
-cue_diff_subj <- search_merge.test %>%
-  filter(Phase == "Test",
-         trialType %in% c("baseline", "cc"),
-         excl_trial == 0,
-         Accuracy == 1) %>%
-  group_by(Group, Subject, Block, trialType) %>%
-  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
-  pivot_wider(names_from = trialType, values_from = mean_rt) %>%
-  mutate(cue_diff = baseline - cc)          # per-subject cueing benefit per block
-
-cue_benefit <- cue_diff_subj %>%
-  group_by(Group, Block) %>%
-  summarise(m  = mean(cue_diff, na.rm = TRUE),
-            se = sd(cue_diff, na.rm = TRUE) / sqrt(sum(!is.na(cue_diff))),
-            n  = sum(!is.na(cue_diff)),
-            .groups = "drop") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD")))
-
-
-p_cue <- ggplot(cue_benefit, aes(x = Block, y = m, color = Group)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "grey70") +
-  geom_line(size = 0.5) +
-  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0) +
-  geom_point(data = . %>% filter(Group == "TC"),
-             size = 2, shape = 21, fill = "white") +
-  geom_point(data = . %>% filter(Group == "PTSD"),
-             size = 2, shape = 19) +
-  scale_color_manual(values = c(TC = cc_col, PTSD = "grey40")) +   # swap to your group palette
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "Cueing benefit (baseline − CC RT)", color = "Group")
-
-p_cue; #ggsave(file.path(save_figs_path,"p_cue_ccvsbaseline.png"), p_cue, width = 12, height = 7, units = "cm", dpi = 300)
-```
-
-# TEST: Speed x Accuracy
-```{r}
-speed_acc_data <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  group_by(Group, Subject, trialType) %>%
-  summarise(
-    mean_acc = mean(Accuracy),
-    mean_rt = mean(searchRT),
-    .groups = "drop"
-  )
-
-cor_labels <- speed_acc_data %>%
-  group_by(Group, trialType) %>%
-  summarise(
-    r = cor(mean_rt, mean_acc),
-    p = cor.test(mean_rt, mean_acc)$p.value,
-    .groups = "drop"
-  ) %>%
-  mutate(
-    label = paste0("r=", round(r, 2), ", p=", round(p, 4)),
-    mean_rt = 1900,
-    mean_acc = case_when(
-      trialType == "baseline" ~ .89,
-      trialType == "cc"       ~ .88,
-      trialType == "s-r"      ~ .87
-    )
-  )
-
-p_speed_acc <- ggplot(speed_acc_data, aes(x = mean_rt, y = mean_acc, color = trialType)) +
-  geom_point(size = 2, alpha = 0.7) +
-  geom_smooth(method = "lm", se = FALSE, size = 0.5) +
-  geom_text(data = cor_labels, aes(label = label), size = 2.5, hjust = 1, vjust = 1, show.legend = FALSE) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Mean RT", y = "Mean accuracy", color = "Trial type")
-
-p_speed_acc; #ggsave(file.path(save_figs_path,"p_speed_acc.png"), p_speed_acc, width = 12, height = 7, units = "cm", dpi = 300)
-```
-
-
-```{r}
-speed_acc_group <- speed_acc_data %>%
-  group_by(Group, trialType) %>%
-  summarise(
-    mean_acc = mean(mean_acc),
-    mean_rt = mean(mean_rt),
-    .groups = "drop"
-  )
-
-p_speed_acc_classic <- ggplot(speed_acc_group, aes(x = mean_rt, y = mean_acc, color = trialType, shape = Group)) +
-  geom_point(size = 4) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_shape_manual(values = c(TC = 1, PTSD = 16)) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Mean RT", y = "Mean accuracy", color = "Trial type", shape = "Group")
-
-p_speed_acc_classic; #ggsave(file.path(save_figs_path,"p_speed_acc_classic.png"), p_speed_acc_classic, width = 12, height = 7, units = "cm", dpi = 300)
-```
-
-# TEST: power function
-```{r}
-# Get subject-level mean RT per block per trialType
-rt_power_data <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  group_by(Group, Subject, trialType, Block) %>%
-  summarise(mean_rt = mean(searchRT), .groups = "drop")
-
-rt_group_avg <- rt_power_data %>%
-  group_by(Group, trialType, Block) %>%
-  summarise(mean_rt = mean(mean_rt), .groups = "drop")
-
-fit_power <- function(dat) {
-  fn <- function(par) {
-    a <- par[1]; b <- par[2]; c <- par[3]
-    pred <- a + b * dat$Block^c
-    sum((dat$mean_rt - pred)^2)
+  print(dplyr::distinct(neuro, .data[[neuro_tt_col]], trialType))
+  unmatched <- setdiff(unique(neuro$trialType), trial_types)
+  if (length(unmatched)) {
+    warning("pe stems with no matching trialType (these rows will be dropped): ",
+            paste(unmatched, collapse = ", "))
   }
-  
-  result <- optim(
-    par = c(a = 1400, b = 400, c = -0.3),
-    fn = fn,
-    method = "L-BFGS-B",
-    lower = c(a = 0, b = 0, c = -2),
-    upper = c(a = 3000, b = 2000, c = -0.01),
-    control = list(maxit = 10000)
-  )
-  
-  data.frame(
-    term = c("a", "b", "c"),
-    estimate = result$par
-  )
+
+  neuro <- neuro %>%
+    filter(trialType %in% trial_types) %>%
+    group_by(Subject, Group, run, roi, trialType)
+} else {
+  neuro <- neuro %>% group_by(Subject, Group, run, roi)
 }
 
-power_params_group <- rt_group_avg %>%
-  group_by(Group, trialType) %>%
-  group_modify(~ fit_power(.x)) %>%
-  ungroup() %>%
-  pivot_wider(names_from = term, values_from = estimate) %>%
-  mutate(initial_perf = a + b)
-
-power_params_group
-
-```
-## TEST: power function: view fits
-```{r}
-# Generate predicted values from power function parameters
-power_pred <- power_params_group %>%
-  rowwise() %>%
-  mutate(Block = list(1:24)) %>%
-  unnest(Block) %>%
-  mutate(pred_rt = a + b * Block^c)
-
-# Plot
-rt_power_plot <- rt_group_avg %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = Block, y = mean_rt, color = trialType)) +
-  geom_line(size = 0.5, alpha = 0.4) +
-  geom_point(data = . %>% filter(Group == "TC"),
-             size = 2, shape = 21, fill = "white") +
-  geom_point(data = . %>% filter(Group == "PTSD"),
-             aes(fill = trialType), size = 2, shape = 19) +
-  geom_line(data = power_pred %>% mutate(Group = factor(Group, levels = c("TC", "PTSD"))),
-            aes(y = pred_rt, color = trialType),
-            size = 0.8, linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Block", y = "RT", color = "Trial type") +
-  guides(fill = "none")
-
-rt_power_plot
+neuro <- neuro %>%
+  summarise(meanBeta = mean(.data[[beta_col]], na.rm = TRUE), .groups = "drop")
 ```
 
-# TEST: visualize subject level RT traces
 ```{r}
-plot_subject_traces <- function(group_name) {
-  subjects <- rt_power_data %>%
-    filter(Group == group_name) %>%
-    distinct(Subject) %>%
-    pull(Subject)
-  
-  for (subj in subjects) {
-    p <- rt_power_data %>%
-      filter(Subject == subj) %>%
-      ggplot(aes(x = Block, y = mean_rt, color = trialType)) +
-      geom_line() +
-      geom_point(size = 1.5) +
-      scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-      theme_classic() +
-      labs(title = paste0(group_name, " - Subject ", subj),
-           x = "Block", y = "Mean RT")
-    print(p)
-  }
+## ---- 3. Join -----------------------------------------------------
+join_keys <- if (!is.na(neuro_tt_col)) {
+  c("Subject", "Group", "run", "trialType")
+} else {
+  c("Subject", "Group", "run")
 }
 
-plot_subject_traces("TC")
-plot_subject_traces("PTSD")
+dat <- inner_join(beh, neuro, by = join_keys, relationship = "many-to-many") %>%
+  mutate(trialType = factor(trialType, levels = trial_types),
+         roi       = factor(roi,       levels = rois),
+         Group     = factor(Group, levels = c("TC", "PTSD")))
+
+dat %>% count(run, Group, roi, trialType, name = "n_subjects") %>% print(n = 60)
+```
+```{r}
+## ---- 4. Plot function (generalized) ----------------------------------------
+make_run_panel <- function(this_run, this_group,
+                           d = dat, facet_col = "trialType",
+                           x_lab = "Mean search RT (ms)",
+                           y_lab = "Mean ROI beta",
+                           tag = NULL, save = TRUE) {
+
+  dr <- filter(d, run == this_run, Group == this_group)
+  if (nrow(dr) == 0) {
+    warning("No rows for ", this_run, " / ", this_group, " — skipping.")
+    return(NULL)
+  }
+
+  lab_df <- dr %>%
+    group_by(roi, .facet = .data[[facet_col]]) %>%
+    summarise(
+      n  = dplyr::n(),
+      ok = n >= 4 && sd(meanRT, na.rm = TRUE) > 0 && sd(meanBeta, na.rm = TRUE) > 0,
+      r  = if (ok) cor(meanRT, meanBeta, use = "complete.obs") else NA_real_,
+      p  = if (ok) cor.test(meanRT, meanBeta)$p.value          else NA_real_,
+      .groups = "drop"
+    ) %>%
+    mutate(label = ifelse(
+      is.na(r), paste0("n = ", n),
+      sprintf("r = %.2f, p = %s\nn = %d", r,
+              ifelse(p < .001, "< .001", sub("^0", "", sprintf("%.3f", p))), n)))
+  names(lab_df)[names(lab_df) == ".facet"] <- facet_col
+
+  is_diff <- facet_col != "trialType"
+
+  p <- ggplot(dr, aes(x = meanRT, y = meanBeta)) +
+    { if (is_diff) geom_hline(yintercept = 0, linetype = "dotted",
+                              color = "grey50", size = 0.4) } +
+    { if (is_diff && rt_mode == "contrast")
+        geom_vline(xintercept = 0, linetype = "dotted",
+                   color = "grey50", size = 0.4) } +
+    geom_point(size = 2, alpha = 0.8, shape = 21,
+               fill = if (this_group == "PTSD") "grey30" else "white") +
+    geom_smooth(method = "lm", formula = y ~ x, se = TRUE,
+                color = "black", size = 0.7) +
+    geom_text(data = lab_df, aes(x = -Inf, y = Inf, label = label),
+              hjust = -0.08, vjust = 1.15, size = 2.8, lineheight = 0.95,
+              inherit.aes = FALSE) +
+    facet_grid(rows = vars(roi), cols = vars(.data[[facet_col]]), scales = "free") +
+    labs(title    = paste0("RT x beta — ", this_run, ", ", this_group,
+                           if (is_diff) " (contrasts)" else ""),
+         subtitle = "Each point = one subject; line = OLS fit with 95% CI; p uncorrected",
+         x = x_lab, y = y_lab) +
+    theme_bw(base_size = 11) +
+    theme(strip.background = element_rect(fill = "grey92", color = NA),
+          panel.grid.minor = element_blank())
+
+  if (save) {
+    fname <- paste0("rt_beta_", if (!is.null(tag)) paste0(tag, "_") else "",
+                    this_run, "_", this_group, ".png")
+    ggsave(file.path(out_dir, fname), p,
+           width = if (is_diff) 9 else 14, height = 8.5, dpi = 300)
+  }
+  p
+}
 ```
 
-## RECOG: ACC
 ```{r}
-# ---- Count number for each trial type for a given subject ---- #
-search_merge %>%
-  filter(Phase == "Recog", Block == 25, Subject == 7001) %>%
-  count(trialType)
+## ---- 5. All runs x groups --------------------------------------------------
+runs_present <- intersect(runs, unique(dat$run))
+setdiff(runs, runs_present)
 
-# ---- Accuracy for Block 25 (Quadrant; chance = 25%) ---- #
-# NOTE: don't filter out invalid cues because this is a memory test so 'invalid' is meaningless
-  # NOTE: recode 'invalidcue' as 's-r' for the above reason
-p_recog_quad <- search_merge %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  mutate(trialType = if_else(trialType == "invalidcue", "s-r", trialType)) %>%
-  filter(Phase == "Recog") %>%
-  filter(Block == 25) %>%
-  ggplot(aes(x = Group, y = Accuracy, fill = trialType)) +
-  stat_summary(fun = mean, geom = "bar", position = position_dodge(0.9), width = 0.8) +
-  stat_summary(fun.data = mean_se, geom = "errorbar",
-               position = position_dodge(0.9), width = 0.25) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  geom_hline(yintercept = 0.25, linetype = "dashed", color = "grey60") +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Group", y = "Accuracy")
+grid <- expand.grid(run   = runs_present,
+                    Group = c("TC", "PTSD"),
+                    stringsAsFactors = FALSE)
 
-p_recog_quad; #ggsave(file.path(save_figs_path,"recog_quad.png"), p_recog_quad, width = 12, height = 7, units = "cm", dpi = 300)
+plots <- setNames(Map(make_run_panel, grid$run, grid$Group),
+                  paste(grid$run, grid$Group, sep = "_"))
+```
 
-# Stats - Group model
-recog_stats_quad <- search_merge %>%
-  filter(Phase == "Recog") %>%
-  filter(Block == 25) %>%
-  mutate(trialType = if_else(trialType == "invalidcue", "s-r", trialType)) %>%
-  group_by(Subject, Group, trialType) %>%
-  summarise(mean_acc = mean(Accuracy, na.rm = TRUE), .groups = "drop")
 
-recog_model_quad <- lmerTest::lmer(mean_acc ~ Group * trialType + (1 | Subject), data = recog_stats_quad)
-anova(recog_model_quad)
-emmeans(recog_model_quad, pairwise ~ Group | trialType, adjust = "bonferroni")
+# TC ONLY: Split by group
+```{r}
+plots[["search_1_TC"]]
+plots[["search_2_TC"]]
+plots[["search_3_TC"]]
+plots[["search_4_TC"]]
+plots[["search_5_TC"]]
+plots[["search_6_TC"]]
+```
 
-# Stats Quad: - Above chance?
-for (g in c("TC", "PTSD")) {
-  for (tt in c("baseline", "cc", "s-r")) {
-    cat(g, tt, "\n")
-    print(t.test(recog_stats_quad$mean_acc[recog_stats_quad$Group == g & recog_stats_quad$trialType == tt], mu = 0.25))
-  }
+# PTSD ONLY: Split by group
+```{r}
+plots[["search_1_PTSD"]]
+plots[["search_2_PTSD"]]
+plots[["search_3_PTSD"]]
+plots[["search_4_PTSD"]]
+plots[["search_5_PTSD"]]
+plots[["search_6_PTSD"]]
+```
+
+## setup differences:
+```{r}
+## ---- 6. CONFIG: contrasts --------------------------------------------------
+contrast_defs <- list(
+  "cc - baseline"  = c("cc",  "baseline"),
+  "s-r - baseline" = c("s-r", "baseline"),
+  "s-r - invalid"  = c("s-r", "invalid")
+)
+
+# Should the x-axis also be an RT difference, or stay as raw RT?
+#   "contrast" -> meanRT is the same difference (cc RT minus baseline RT)
+#   "minuend"  -> meanRT is the raw RT of the first term only (cc RT)
+rt_mode <- "contrast"
+```
+
+# contrasts
+```{r}
+## ---- 7. Build contrast data ------------------------------------------------
+make_contrast_dat <- function(d = dat, defs = contrast_defs, rt = rt_mode) {
+
+  wide <- d %>%
+    select(Subject, Group, run, roi, trialType, meanRT, meanBeta) %>%
+    tidyr::pivot_wider(names_from  = trialType,
+                       values_from = c(meanRT, meanBeta))
+
+  out <- purrr::imap_dfr(defs, function(terms, cname) {
+    a <- terms[1]; b <- terms[2]
+    ba <- paste0("meanBeta_", a); bb <- paste0("meanBeta_", b)
+    ra <- paste0("meanRT_",   a); rb <- paste0("meanRT_",   b)
+
+    if (!all(c(ba, bb, ra, rb) %in% names(wide))) {
+      warning("Missing columns for contrast '", cname, "' — skipping.")
+      return(NULL)
+    }
+
+    wide %>%
+      transmute(
+        Subject, Group, run, roi,
+        contrast = cname,
+        meanBeta = .data[[ba]] - .data[[bb]],
+        meanRT   = if (rt == "contrast") .data[[ra]] - .data[[rb]] else .data[[ra]]
+      )
+  })
+
+  out %>%
+    filter(!is.na(meanBeta), !is.na(meanRT)) %>%
+    mutate(contrast = factor(contrast, levels = names(defs)),
+           roi      = factor(roi, levels = rois),
+           Group    = factor(Group, levels = c("TC", "PTSD")))
 }
 
-# ---- Accuracy for Block 26 (Direction; chance = 50%) ---- #
-p_recog_dir <- search_merge %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  mutate(trialType = if_else(trialType == "invalidcue", "s-r", trialType)) %>%
-  filter(Phase == "Recog") %>%
-  filter(Block == 26) %>%
-  ggplot(aes(x = Group, y = Accuracy, fill = trialType)) +
-  stat_summary(fun = mean, geom = "bar", position = position_dodge(0.9), width = 0.8) +
-  stat_summary(fun.data = mean_se, geom = "errorbar",
-               position = position_dodge(0.9), width = 0.25) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  geom_hline(yintercept = 0.5, linetype = "dashed", color = "grey60") +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Group", y = "Accuracy")
+dat_diff <- make_contrast_dat()
 
-p_recog_dir; #ggsave(file.path(save_figs_path,"recog_dir.png"), p_recog_dir, width = 12, height = 7, units = "cm", dpi = 300)
+dat_diff %>% count(run, Group, roi, contrast, name = "n_subjects") %>% print(n = 60)
+```
 
-recog_stats_dir <- search_merge %>%
-  filter(Phase == "Recog") %>%
-  filter(Block == 26) %>%
-  mutate(trialType = if_else(trialType == "invalidcue", "s-r", trialType)) %>%
-  group_by(Subject, Group, trialType) %>%
-  summarise(mean_acc = mean(Accuracy, na.rm = TRUE), .groups = "drop")
+```{r}
+## ---- 8. Run both versions --------------------------------------------------
+grid <- expand.grid(run   = intersect(runs, unique(dat$run)),
+                    Group = c("TC", "PTSD"),
+                    stringsAsFactors = FALSE)
 
-recog_model_dir <- lmerTest::lmer(mean_acc ~ Group * trialType + (1 | Subject), data = recog_stats_dir)
-anova(recog_model_dir)
-emmeans(recog_model_dir, pairwise ~ Group | trialType, adjust = "bonferroni")
+# by trialType (unchanged)
+plots <- setNames(Map(make_run_panel, grid$run, grid$Group),
+                  paste(grid$run, grid$Group, sep = "_"))
 
-# Stats Quad: - Above chance?
-for (g in c("TC", "PTSD")) {
-  for (tt in c("baseline", "cc", "s-r")) {
-    cat(g, tt, "\n")
-    print(t.test(recog_stats_dir$mean_acc[recog_stats_dir$Group == g & recog_stats_dir$trialType == tt], mu = 0.5))
-  }
-}
+# by contrast
+plots_diff <- setNames(
+  Map(function(r, g) make_run_panel(
+        r, g, d = dat_diff, facet_col = "contrast",
+        x_lab = if (rt_mode == "contrast") "\u0394 Mean search RT (ms)" else "Mean search RT (ms)",
+        y_lab = "\u0394 Mean ROI beta", tag = "diff"),
+      grid$run, grid$Group),
+  paste("diff", grid$run, grid$Group, sep = "_"))
+```
+
+# plot tc diffs
+```{r}
+plots_diff[["diff_search_1_TC"]]
+plots_diff[["diff_search_2_TC"]]
+plots_diff[["diff_search_3_TC"]]
+plots_diff[["diff_search_4_TC"]]
+plots_diff[["diff_search_5_TC"]]
+plots_diff[["diff_search_6_TC"]]
+```
+
+# plot ptsd diffs
+```{r}
+plots_diff[["diff_search_1_PTSD"]]
+plots_diff[["diff_search_2_PTSD"]]
+plots_diff[["diff_search_3_PTSD"]]
+plots_diff[["diff_search_4_PTSD"]]
+plots_diff[["diff_search_5_PTSD"]]
+plots_diff[["diff_search_6_PTSD"]]
+```
+```{r}
+## ---- 9. Early/Late collapse ------------------------------------------------
+phase_map <- c(search_1 = "Early", search_2 = "Early", search_3 = "Early",
+               search_4 = "Late",  search_5 = "Late",  search_6 = "Late")
+
+dat_ep <- dat %>%
+  mutate(run = unname(phase_map[as.character(run)])) %>%
+  filter(!is.na(run)) %>%
+  group_by(Subject, Group, roi, trialType, run) %>%
+  summarise(
+    meanRT   = weighted.mean(meanRT, n_trials, na.rm = TRUE),
+    n_trials = sum(n_trials, na.rm = TRUE),
+    meanBeta = mean(meanBeta, na.rm = TRUE),
+    n_runs   = dplyr::n(),
+    .groups  = "drop"
+  ) %>%
+  mutate(run = factor(run, levels = c("Early", "Late")))
+
+dat_ep %>% count(run, Group, roi, trialType, name = "n_subjects") %>% print(n = 60)
+```
+
+```{r}
+## ---- 10. Plot: Early/Late by trialType -------------------------------------
+grid_ep <- expand.grid(run = c("Early", "Late"), Group = c("TC", "PTSD"),
+                       stringsAsFactors = FALSE)
+
+plots_ep <- setNames(
+  Map(function(r, g) make_run_panel(r, g, d = dat_ep, tag = "phase"),
+      grid_ep$run, grid_ep$Group),
+  paste("phase", grid_ep$run, grid_ep$Group, sep = "_"))
 
 ```
 
-
-## Mult-Ts: competing SR vs CC
 ```{r}
-# ---- Plot MultTs: proportion of responses ---- #
+plots_ep[["phase_Early_TC"]]
+plots_ep[["phase_Late_TC"]]
+plots_ep[["phase_Early_PTSD"]]
+plots_ep[["phase_Late_PTSD"]]
+```
 
-# Set jitter
-position = position_jitter(width = 0.06, height = 0, seed = 42)
+```{r}
+## ---- 11. Plot: Early/Late by contrast --------------------------------------
+dat_ep_diff <- make_contrast_dat(d = dat_ep)
 
-# Derive proportions
-prop_multTs <- search_merge %>%
-  filter(Phase == "MultTs") %>%
-  filter(trialType == "CC vs SR") %>%
-  #filter(Accuracy != 0) %>%
-  group_by(Group, Subject) %>%
+plots_ep_diff <- setNames(
+  Map(function(r, g) make_run_panel(
+        r, g, d = dat_ep_diff, facet_col = "contrast",
+        x_lab = if (rt_mode == "contrast") "\u0394 Mean search RT (ms)" else "Mean search RT (ms)",
+        y_lab = "\u0394 Mean ROI beta", tag = "phase_diff"),
+      grid_ep$run, grid_ep$Group),
+  paste("phasediff", grid_ep$run, grid_ep$Group, sep = "_"))
+```
+
+```{r}
+plots_ep_diff[["phasediff_Early_TC"]]
+plots_ep_diff[["phasediff_Late_TC"]]
+plots_ep_diff[["phasediff_Early_PTSD"]]
+plots_ep_diff[["phasediff_Late_PTSD"]]
+```
+
+### archive
+```{r}
+## ---- 7. correlation table for all 90 cells -----------------------
+cor_tbl <- dat %>%
+  group_by(run, roi, trialType) %>%
+  filter(dplyr::n() >= 4) %>%
   summarise(
-    prop_CC = mean(Accuracy == 4),
-    prop_SR = mean(Accuracy == 5),
-    prop_incorrect = mean(Accuracy == 0),
+    n = dplyr::n(),
+    r = cor(meanRT, meanBeta, use = "complete.obs"),
+    p = cor.test(meanRT, meanBeta)$p.value,
     .groups = "drop"
   ) %>%
-  pivot_longer(cols = c(prop_CC, prop_SR, prop_incorrect),
-  #pivot_longer(cols = c(prop_CC, prop_SR), 
-              names_to = "response_type",
-               values_to = "proportion") %>%
-  mutate(
-    response_type = factor(response_type,
-                           levels = c("prop_CC", "prop_SR", "prop_incorrect"),
-                           #levels = c("prop_CC", "prop_SR"),
-                           labels = c("CC", "SR", "Incorrect")),
-                           #labels = c("CC", "SR")),
-    Group = factor(Group, levels = c("TC", "PTSD"))
-  )
+  mutate(p_fdr = p.adjust(p, method = "fdr")) %>%
+  arrange(p)
 
-group_means <- prop_multTs %>%
-  group_by(Group, response_type) %>%
-  summarise(mean_prop = mean(proportion), se = sd(proportion) / sqrt(n()), .groups = "drop")
-
-p_multTs <- ggplot(prop_multTs, aes(y = proportion, color = response_type)) +
-  # TC individual points - open circles
-  geom_point(data = filter(prop_multTs, Group == "TC") %>% mutate(response_type_n = as.numeric(response_type) - 0.15),
-             aes(x = response_type_n),
-             position = position_jitter(width = 0.06, height = 0, seed = 42),
-             shape = 1, size = 1, alpha = 0.6) +
-  # PTSD individual points - filled circles  
-  geom_point(data = filter(prop_multTs, Group == "PTSD") %>% mutate(response_type_n = as.numeric(response_type) + 0.15),
-             aes(x = response_type_n),
-             position = position_jitter(width = 0.06, height = 0, seed = 42),
-             shape = 16, size = 1, alpha = 0.6) +
-  # TC mean - open circle
-  geom_point(data = filter(group_means, Group == "TC") %>% mutate(response_type_n = as.numeric(response_type) - 0.15),
-             aes(x = response_type_n, y = mean_prop),
-             shape = 1, size = 1, stroke = 1.2) +
-  geom_errorbar(data = filter(group_means, Group == "TC") %>% mutate(response_type_n = as.numeric(response_type) - 0.15),
-                aes(x = response_type_n, y = mean_prop, ymin = mean_prop - se, ymax = mean_prop + se),
-                width = 0.05) +
-  # PTSD mean - filled circle
-  geom_point(data = filter(group_means, Group == "PTSD") %>% mutate(response_type_n = as.numeric(response_type) + 0.15),
-             aes(x = response_type_n, y = mean_prop),
-             shape = 16, size = 1) +
-  geom_errorbar(data = filter(group_means, Group == "PTSD") %>% mutate(response_type_n = as.numeric(response_type) + 0.15),
-                aes(x = response_type_n, y = mean_prop, ymin = mean_prop - se, ymax = mean_prop + se),
-                width = 0.05) +
-  scale_color_manual(values = c("CC" = cc_col, "SR" = sr_col, "Incorrect" = incorrect_col)) +
-  scale_y_continuous(limits = c(0, 1), labels = scales::percent_format()) +
-  scale_x_continuous(breaks = 1:3, labels = c("CC", "SR", "Incorrect")) +
-  labs(x = NULL, y = "Proportion of responses", color = "Response type") +
-  theme_classic()
-
-# ---- Stacked plot version ---- #
-prop_multTs_stack <- search_merge %>%
-  filter(Phase == "MultTs") %>%
-  filter(trialType == "CC vs SR") %>%
-  filter(Accuracy != 0) %>%
-  group_by(Group, Subject) %>%
-  summarise(
-    prop_CC = mean(Accuracy == 4),
-    prop_SR = mean(Accuracy == 5),
-    .groups = "drop"
-  ) %>%
-  group_by(Group) %>%                      # need to summarize twice (don't collapse over trials, because overweights subjects w/ more trials)
-  summarise(
-    prop_CC = mean(prop_CC),
-    prop_SR = mean(prop_SR),
-    .groups = "drop"
-  ) %>%
-  pivot_longer(cols = c(prop_CC, prop_SR),
-               names_to = "response_type",
-               values_to = "proportion") %>%
-  mutate(
-    response_type = factor(response_type,
-                           levels = c("prop_SR", "prop_CC"),
-                           labels = c("SR", "CC")),
-    Group = factor(Group, levels = c("TC", "PTSD"))
-  )
-
-p_multTs_stack <- ggplot(prop_multTs_stack, aes(x = Group, y = proportion, fill = response_type)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("CC" = cc_col, "SR" = sr_col)) +
-  scale_y_continuous(labels = scales::percent_format()) +
-  labs(x = NULL, y = "Proportion of responses", fill = "Response type") +
-  theme_classic()
-
-# print
-#p_multTs; ggsave(file.path(save_figs_path,"p_multTs_scatter.png"), p_multTs, width = 10, height = 7, units = "cm", dpi = 300)
-#p_multTs_stack; ggsave(file.path(save_figs_path,"p_multTs_stacked.png"), p_multTs_stack, width = 10, height = 7, units = "cm", dpi = 300)
-
-
-# stats
-stats_multTs <- search_merge %>%
-  filter(Phase == "MultTs") %>%
-  filter(trialType == "CC vs SR") %>%
-  group_by(Group, Subject) %>%
-  summarise(prop_CC = mean(Accuracy == 4), .groups = "drop") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD")))
-
-model_multTs <- lm(prop_CC ~ Group, data = stats_multTs)
-anova(model_multTs)
-
+head(cor_tbl, 20)
 ```
 
-## Mult-Ts: first response propotion of people (CC vs SR competition trials)
-```{r}
-# ---- Plot MultTs: proportion of people (first response) ---- #
-prop_ppl_multTs <- search_merge %>% 
-  filter(Phase == "MultTs") %>%
-  filter(trialType == "CC vs SR") %>%
-  filter(Accuracy != 0) %>%
-  group_by(Group, Subject) %>%
-  arrange(Block,Trial, .by_group = TRUE) %>%
-  slice_head(n = 1) %>%
-  ungroup() %>%
-  select(Group, Subject, first_acc = Accuracy)
-
-# View table
-prop_tab <- table(prop_ppl_multTs$Group, prop_ppl_multTs$first_acc)
-prop_tab
-chisq.test(prop_tab) 
-
-# Plot proportions
-prop_plot_df <- prop_ppl_multTs %>%
-  count(Group, first_acc) %>%
-  group_by(Group) %>%
-  mutate(prop = n / sum(n), se   = sqrt(prop * (1 - prop) / sum(n))) %>%   
-  ungroup() %>%
-  mutate(Group     = factor(Group, levels = c("TC", "PTSD")),
-         first_acc = factor(first_acc, levels = c(4, 5)))
-
-ggplot(prop_plot_df, aes(x = first_acc, y = prop, color = first_acc)) +
-  geom_bar(data = . %>% filter(Group == "TC"),
-           stat = "identity", fill = "white") +
-  geom_bar(data = . %>% filter(Group == "PTSD"),
-           aes(fill = first_acc), stat = "identity", alpha = 0.7) +
-  geom_errorbar(aes(ymin = prop - se, ymax = prop + se), width = 0.2) +
-  scale_color_manual(values = c(`4` = cc_col, `5` = sr_col)) +
-  scale_fill_manual(values  = c(`4` = cc_col, `5` = sr_col)) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  guides(fill = "none") +
-  labs(x = "First response", y = "Proportion of subjects", color = "Response")
-
-prop_plot_count_df <- prop_ppl_multTs %>%
-  count(Group, first_acc) %>%
-  group_by(Group) %>%
-  mutate(prop = n / sum(n)) %>%
-  ungroup() %>%
-  mutate(Group     = factor(Group, levels = c("TC", "PTSD")),
-         first_acc = factor(first_acc, levels = c(4, 5)))
-
-prop_plot_count <- ggplot(prop_plot_count_df, aes(x = Group, y = prop, fill = first_acc)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c(`4` = cc_col, `5` = sr_col)) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = NULL, y = "Proportion of subjects", fill = "First response")
-
-prop_plot_count; ggsave(file.path(save_figs_path,"mTs_prop_plot_count.png"), prop_plot_count, width = 12, height = 7, units = "cm", dpi = 300)
-
-```
-
-## Mult-Ts: RT across trialTypes
-```{r}
-rt_multTs <- search_merge %>%
-  filter(Phase == "MultTs") %>%
-  filter(Accuracy != 0) %>%
-  group_by(Group, Subject, trialType) %>%
-  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
-  group_by(Group, trialType) %>%
-  summarise(m = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), .groups = "drop") %>%
-  mutate(
-    Group = factor(Group, levels = c("TC", "PTSD")),
-    trialType = factor(trialType, levels = c("baseline_samequad", "baseline_diffquad", "CC + SR", "CC vs SR"))
-  )
-
-p_rt_multTs <- ggplot(rt_multTs, aes(x = trialType, y = m, fill = Group, color = Group)) +
-  geom_bar(stat = "identity", position = position_dodge(0.7), width = 0.6) +
-  geom_errorbar(aes(ymin = m - se, ymax = m + se),
-                position = position_dodge(0.7), width = 0.2, color = "black") +
-  scale_fill_manual(values = c(TC = "white", PTSD = "grey40")) +
-  scale_color_manual(values = c(TC = "grey40", PTSD = "grey40")) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size),
-        axis.text.x = element_text(angle = 30, hjust = 1)) +
-  labs(x = NULL, y = "RT", fill = "Group")
-
-p_rt_multTs; #ggsave(file.path(save_figs_path,"mTs_RTs_all.png"), p_rt_multTs, width = 12, height = 7, units = "cm", dpi = 300)
-```
-
-## Mult-Ts: RT for 'CC vs SR'
-```{r}
-rt_ccvssr <- search_merge %>%
-  filter(Phase == "MultTs",
-         trialType == "CC vs SR",
-         Accuracy %in% c(4, 5)) %>%          # 4/5 are the responses; drops non-responses (0)
-  group_by(Group, Subject, Accuracy) %>%
-  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
-  group_by(Group, Accuracy) %>%
-  summarise(m = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), n = n(), .groups = "drop") %>%
-  mutate(
-    Group    = factor(Group, levels = c("TC", "PTSD")),
-    response = factor(Accuracy, levels = c(4, 5))
-  )
-
-p_rt_ccvssr <- ggplot(rt_ccvssr, aes(x = Group, y = m, fill = response, color = response)) +
-  geom_bar(stat = "identity", position = position_dodge(0.7), width = 0.6) +
-  geom_errorbar(aes(ymin = m - se, ymax = m + se),
-                position = position_dodge(0.7), width = 0.2, color = "black") +
-  scale_fill_manual(values = c(`4` = cc_col, `5` = sr_col)) +
-  scale_color_manual(values = c(`4` = cc_col, `5` = sr_col)) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = NULL, y = "RT", fill = "Response", color = "Response")
-
-p_rt_ccvssr; ggsave(file.path(save_figs_path,"mTs_RTs_ccvssr.png"), p_rt_ccvssr, width = 12, height = 7, units = "cm", dpi = 300)
-```
-
-### ---- ARCHIVE ----
-
-### Accuracy x Epoch by trialType
-```{r}
-# ---- Plot both groups ---- #
-acc_both_epoch <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = Epoch, y = Accuracy, color = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5) +
-  stat_summary(data = . %>% filter(Group == "TC"),
-               fun = mean, geom = "point", size = 2, shape = 21, fill = "white") +
-  stat_summary(data = . %>% filter(Group == "PTSD"),
-               aes(fill = trialType),
-               fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_y_continuous(labels = scales::percent) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Epoch", y = "Accuracy")
-
-# ---- Separate plots for each Group ---- #
-y_range <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  group_by(Epoch, trialType, Group) %>%
-  summarise(m = mean(Accuracy), se = sd(Accuracy)/sqrt(n()), .groups = "drop") %>%
-  summarise(lo = min(m - se), hi = max(m + se)) %>%
-  as.list()
-
-# ---- TC ---- #
-acc_tc_epoch <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(Group == "TC") %>%
-  ggplot(aes(x = Epoch, y = Accuracy,
-             color = trialType, fill = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 1) +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 21, fill = "white") +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range$lo, y_range$hi)) +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Epoch", y = "Accuracy", title = "TC")
-
-# ---- PTSD ---- #
-acc_ptsd_epoch <-search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(Group == "PTSD") %>%
-  ggplot(aes(x = Epoch, y = Accuracy,
-             color = trialType, fill = trialType,
-             group = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range$lo, y_range$hi)) +
-  scale_y_continuous(labels = scales::percent) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Epoch", y = "Accuracy", title = "PTSD")
-
-acc_both_epoch; #ggsave(file.path(save_figs_path,"acc_both_epoch.png"), acc_both_epoch, width = 12, height = 7, units = "cm", dpi = 300)
-acc_tc_epoch; #ggsave(file.path(save_figs_path,"acc_tc_epoch.png"), acc_tc_epoch, width = 12, height = 7, units = "cm", dpi = 300)
-acc_ptsd_epoch; #ggsave(file.path(save_figs_path,"acc_ptsd_epoch.png"), acc_ptsd_epoch, width = 12, height = 7, units = "cm", dpi = 300)
-  
-# ---- Stats ---- #
-acc_data <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  #filter(Block < 12) %>%
-  filter(Block > 11) %>%
-  group_by(Group,Subject,trialType,Epoch) %>%
-  summarise(mean_acc = mean(Accuracy))
-
-acc_data_model_lmer <- lmerTest::lmer(mean_acc ~ Group * trialType * Epoch + (1 | Subject), data = acc_data)
-anova(acc_data_model_lmer)
-emtrends(acc_data_model_lmer, pairwise ~ Group, var = "Epoch")
-
-# ---- Stats TC ---- #
-tc_acc_data <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(Group == "TC") %>%
-  filter(trialType != "invalidcue") %>%
-  group_by(Subject,trialType,Epoch) %>%
-  summarise(mean_acc = mean(Accuracy))
-
-tc_acc_data_model_lmer <- lmerTest::lmer(mean_acc ~ trialType * Epoch + (1 | Subject), data = tc_acc_data)
-anova(tc_acc_data_model_lmer)
-
-# ---- Stats PTSD ---- #
-ptsd_acc_data <- search_merge %>%
-  filter(Phase == "Test") %>%
-  filter(Group == "PTSD") %>%
-  filter(trialType != "invalidcue") %>%
-  group_by(Group,Subject,trialType,Epoch) %>%
-  summarise(mean_acc = mean(Accuracy))
-
-ptsd_acc_data_model_lmer <- lmerTest::lmer(mean_acc ~ trialType * Epoch + (1 | Subject), data = ptsd_acc_data)
-anova(ptsd_acc_data_model_lmer)
-```
-
-### RT x Epoch by trialType
-```{r}
-# ---- Plot both groups ---- #
-rt_both_epoch <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  mutate(Group = factor(Group, levels = c("TC", "PTSD"))) %>%
-  ggplot(aes(x = Epoch, y = searchRT, color = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5) +
-  stat_summary(data = . %>% filter(Group == "TC"),
-               fun = mean, geom = "point", size = 2, shape = 21, fill = "white") +
-  stat_summary(data = . %>% filter(Group == "PTSD"),
-               aes(fill = trialType),
-               fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  facet_grid(. ~ Group) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text = element_text(size = axes_tick_size)) +
-  labs(x = "Epoch", y = "RT")
-
-# ---- Separate plots for each Group ---- #
-y_range_rt <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  group_by(Epoch, trialType, Group) %>%
-  summarise(m = mean(searchRT), se = sd(searchRT)/sqrt(n()), .groups = "drop") %>%
-  summarise(lo = min(m - se), hi = max(m + se)) %>%
-  as.list()
-
-# ---- TC ---- #
-rt_tc_epoch <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "TC") %>%
-  ggplot(aes(x = Epoch, y = searchRT,
-             color = trialType, fill = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 1, linetype = "dashed") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 21) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range_rt$lo, y_range_rt$hi)) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Epoch", y = "RT", title = "TC")
-
-# ---- PTSD ---- #
-rt_ptsd_epoch <-search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "PTSD") %>%
-  ggplot(aes(x = Epoch, y = searchRT,
-             color = trialType, fill = trialType,
-             group = trialType)) +
-  stat_summary(fun = mean, geom = "line", size = 0.5, linetype = "solid") +
-  stat_summary(fun = mean, geom = "point", size = 2, shape = 19) +
-  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0) +
-  #stat_summary(aes(group = 1), fun = mean, geom = "line",
-  #             size = .5, color = "black", linetype = "solid") +
-  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  scale_fill_manual(values  = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
-  coord_cartesian(ylim = c(y_range_rt$lo, y_range_rt$hi)) +
-  theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
-        axis.text  = element_text(size = axes_tick_size)) +
-  labs(x = "Epoch", y = "RT", title = "PTSD")
 
 
-rt_both_epoch; ggsave(file.path(save_figs_path,"rt_both_epoch.png"), rt_both_epoch, width = 12, height = 7, units = "cm", dpi = 300)
-rt_tc_epoch; #ggsave(file.path(save_figs_path,"rt_tc.png"), rt_tc, width = 12, height = 7, units = "cm", dpi = 300)
-rt_ptsd_epoch; #ggsave(file.path(save_figs_path,"rt_ptsd.png"), rt_ptsd, width = 12, height = 7, units = "cm", dpi = 300)
 
-# ---- Stats ---- #
-rt_data <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Block < 12) %>%
-  #filter(Block > 11) %>%
-  group_by(Group,Subject,trialType,Epoch) %>%
-  summarise(meant_rt = mean(searchRT))
 
-rt_data_model_lmer <- lmerTest::lmer(meant_rt ~ Group * trialType * Epoch + (1 | Subject), data = rt_data)
-anova(rt_data_model_lmer)
-emmeans(rt_data_model_lmer, pairwise ~ trialType, adjust = "bonferroni")
-emtrends(rt_data_model_lmer, pairwise ~ trialType, var = "Epoch")
-# For late Test
-emtrends(rt_data_model_lmer, pairwise ~ Group, var = "Epoch")
 
-# ---- Stats TC ---- #
-rt_data_tc <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "TC") %>%
-  group_by(Subject,trialType,Epoch) %>%
-  summarise(mean_rt = mean(searchRT))
-
-tc_rt_data_model_lmer <- lmerTest::lmer(mean_rt ~ trialType * Epoch + (1 | Subject), data = rt_data_tc)
-anova(tc_rt_data_model_lmer)
-
-# ---- Stats PTSD ---- #
-rt_data_ptsd <- search_merge.test %>%
-  filter(Phase == "Test") %>%
-  filter(trialType != "invalidcue") %>%
-  filter(excl_trial == 0) %>%
-  filter(Accuracy == 1) %>%
-  filter(Group == "PTSD") %>%
-  group_by(Subject,trialType,Epoch) %>%
-  summarise(mean_rt = mean(searchRT))
-
-ptsd_rt_data_model_lmer <- lmerTest::lmer(mean_rt ~ trialType * Epoch + (1 | Subject), data = rt_data_ptsd)
-anova(ptsd_rt_data_model_lmer)
-emmeans(ptsd_rt_data_model_lmer, pairwise ~ trialType, adjust = "bonferroni")
-```
 
