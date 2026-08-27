@@ -1,0 +1,36 @@
+3dLMEr_search_testResp
+Thu Aug 20 08:40:47 2026
+
+Dimensions: 
+rows: 1424 | columns: 5
+
++* Warning: Each "Subj" does not have the same number of "InputFiles"!
+Most Subj have 24 InputFiles. The following Subj differ:
+Subj  NumInputFiles 
+s7012 20            
+s7026 8             
+s7027 20            
+s7028 20            
+s7051 16            
+s8003 20            
+s8005 4             
+s8014 20            
+s8029 16            
+s8045 12            
+s8046 20            
+
+
+Data summary: 
+Variable  Detected_Type Details                    
+Subj      Subjects      Num Subjects=63            
+Group     Categorical   Counts: PTSD=692 | TC=732  
+Run       Categorical   Unique levels=6            
+RespType  Categorical   Unique levels=4            
+InputFile Data          Number of InputFiles=1424  
+
+++ Good: All InputFiles exist.
+
+++ Good: All InputFiles have exactly 1 volume.
+
+++ Good: All InputFiles are on the same grid.
+

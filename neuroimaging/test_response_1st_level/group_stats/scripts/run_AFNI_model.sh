@@ -3,10 +3,10 @@
 #SBATCH --job-name=3dLMEr_test_response_search
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=75G
-#SBATCH --partition=scavenge
-#SBATCH --time=24:00:00
+#SBATCH --partition=week
+#SBATCH --time=5-00:00:00
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=100G
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=krystian.loetscher@yale.edu
 

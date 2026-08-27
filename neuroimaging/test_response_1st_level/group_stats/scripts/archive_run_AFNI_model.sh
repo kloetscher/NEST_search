@@ -1,9 +1,11 @@
 #!/bin/bash
 #Author: Liz & Krystian
 #SBATCH --job-name=3dLMEr_test_response_search
-#SBATCH --ntasks=2 --nodes=2
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=100G
 #SBATCH --partition=scavenge
-#SBATCH --mem-per-cpu=30000
 #SBATCH --time=24:00:00
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=krystian.loetscher@yale.edu

@@ -1,0 +1,885 @@
+
+type = string-attribute
+name = IDCODE_STRING
+count = 27
+'XYZ_-tUCtQc28hQRk2xq0qcSLQ~
+
+type  = float-attribute
+name  = ORIGIN
+count = 3
+            -90            126            -72
+
+type  = float-attribute
+name  = DELTA
+count = 3
+              2             -2              2
+
+type = integer-attribute
+name = ORIENT_SPECIFIC
+count = 3
+ 0 2 4
+
+type = integer-attribute
+name = DATASET_DIMENSIONS
+count = 5
+ 91 109 91 0 0
+
+type = integer-attribute
+name = DATASET_RANK
+count = 8
+ 3 43 0 0 0
+ 0 0 0
+
+type = string-attribute
+name = TYPESTRING
+count = 14
+'3DIM_GEN_FUNC~
+
+type = integer-attribute
+name = SCENE_DATA
+count = 8
+ 2 11 3 -999 -999
+ -999 -999 -999
+
+type  = float-attribute
+name  = IJK_TO_DICOM_REAL
+count = 12
+              2              0              0            -90              0
+             -2              0            126              0              0
+              2            -72
+
+type = string-attribute
+name = BRICK_LABS
+count = 603
+'Run Chi-sq~RespType Chi-sq~Group Chi-sq~Run:RespType Chi-sq~Run:Group Chi-sq~RespType:Group Chi-sq~Run:RespType:Group Chi-sq~PTSD-TC~PTSD-TC Z~cc-baseline~cc-baseline Z~sr-baseline~sr-baseline Z~cc-sr~cc-sr Z~sr-invalid~sr-invalid Z~cc-baseline_PTSD~cc-baseline_PTSD Z~cc-baseline_TC~cc-baseline_TC Z~sr-baseline_PTSD~sr-baseline_PTSD Z~sr-baseline_TC~sr-baseline_TC Z~cc-sr_PTSD~cc-sr_PTSD Z~cc-sr_TC~cc-sr_TC Z~sr-inv_PTSD~sr-inv_PTSD Z~sr-inv_TC~sr-inv_TC Z~PTSD-TC_early~PTSD-TC_early Z~PTSD-TC_late~PTSD-TC_late Z~PTSD-TC_cc~PTSD-TC_cc Z~PTSD-TC_baseline~PTSD-TC_baseline Z~PTSD-TC_sr~PTSD-TC_sr Z~
+
+type = string-attribute
+name = TEMPLATE_SPACE
+count = 4
+'MNI~
+
+type = integer-attribute
+name = BRICK_TYPES
+count = 43
+ 3 3 3 3 3
+ 3 3 3 3 3
+ 3 3 3 3 3
+ 3 3 3 3 3
+ 3 3 3 3 3
+ 3 3 3 3 3
+ 3 3 3 3 3
+ 3 3 3 3 3
+ 3 3 3
+
+type = string-attribute
+name = BRICK_STATSYM
+count = 315
+'Chisq(2);Chisq(2);Chisq(2);Chisq(2);Chisq(2);Chisq(2);Chisq(2);none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore();none;Zscore()~
+
+type = string-attribute
+name = HISTORY_NOTE
+count = 124643
+'[evg5@r811u13n03.milgram.ycrc.yale.edu: Tue Aug 25 00:32:47 2026] [evg5@r811u13n03.milgram.ycrc.yale.edu: Thu Aug 20 08:40:14 2026] 3dLMEr -prefix group_stats/afni_models/search_testResp_LME/3dLMEr_search_testResp -jobs 16 -mask group_stats/MNI152_T1_2mm_brain_mask.nii.gz -model 'Run*RespType*Group+(1|Subj)' -gltCode PTSD-TC Group : '1*PTSD' '-1*TC' -gltCode cc-baseline RespType : '1*cc' '-1*baseline' -gltCode sr-baseline RespType : '1*sr' '-1*baseline' -gltCode cc-sr RespType : '1*cc' '-1*sr' -gltCode sr-invalid RespType : '1*sr' '-1*invalid' -gltCode cc-baseline_PTSD Group : '1*PTSD' RespType : '1*cc' '-1*baseline' -gltCode cc-baseline_TC Group : '1*TC' RespType : '1*cc' '-1*baseline' -gltCode sr-baseline_PTSD Group : '1*PTSD' RespType : '1*sr' '-1*baseline' -gltCode sr-baseline_TC Group : '1*TC' RespType : '1*sr' '-1*baseline' -gltCode cc-sr_PTSD Group : '1*PTSD' RespType : '1*cc' '-1*sr' -gltCode cc-sr_TC Group : '1*TC' RespType : '1*cc' '-1*sr' -gltCode sr-inv_PTSD Group : '1*PTSD' RespType : '1*sr' '-1*invalid' -gltCode sr-inv_TC Group : '1*TC' RespType : '1*sr' '-1*invalid' -gltCode PTSD-TC_early Group : '1*PTSD' '-1*TC' Run : '0.5*search1' '0.5*search2' -gltCode PTSD-TC_late Group : '1*PTSD' '-1*TC' Run : '0.5*search5' '0.5*search6' -gltCode PTSD-TC_cc Group : '1*PTSD' '-1*TC' RespType : '1*cc' -gltCode PTSD-TC_baseline Group : '1*PTSD' '-1*TC' RespType : '1*baseline' -gltCode PTSD-TC_sr Group : '1*PTSD' '-1*TC' RespType : '1*sr' -dataTable Subj Group Run RespType InputFile s7001 TC search1 baseline group_stats/model_inputs/smooth/7001_search_1_baseline_6mm.nii.gz s7001 TC search1 cc group_stats/model_inputs/smooth/7001_search_1_cc_6mm.nii.gz s7001 TC search1 sr group_stats/model_inputs/smooth/7001_search_1_sr_6mm.nii.gz s7001 TC search1 invalid group_stats/model_inputs/smooth/7001_search_1_invalid_6mm.nii.gz s7001 TC search2 baseline group_stats/model_inputs/smooth/7001_search_2_baseline_6mm.nii.gz s7001 TC search2 cc group_stats/model_inputs/smooth/7001_search_2_cc_6mm.nii.gz s7001 TC search2 sr group_stats/model_inputs/smooth/7001_search_2_sr_6mm.nii.gz s7001 TC search2 invalid group_stats/model_inputs/smooth/7001_search_2_invalid_6mm.nii.gz s7001 TC search3 baseline group_stats/model_inputs/smooth/7001_search_3_baseline_6mm.nii.gz s7001 TC search3 cc group_stats/model_inputs/smooth/7001_search_3_cc_6mm.nii.gz s7001 TC search3 sr group_stats/model_inputs/smooth/7001_search_3_sr_6mm.nii.gz s7001 TC search3 invalid group_stats/model_inputs/smooth/7001_search_3_invalid_6mm.nii.gz s7001 TC search4 baseline group_stats/model_inputs/smooth/7001_search_4_baseline_6mm.nii.gz s7001 TC search4 cc group_stats/model_inputs/smooth/7001_search_4_cc_6mm.nii.gz s7001 TC search4 sr group_stats/model_inputs/smooth/7001_search_4_sr_6mm.nii.gz s7001 TC search4 invalid group_stats/model_inputs/smooth/7001_search_4_invalid_6mm.nii.gz s7001 TC search5 baseline group_stats/model_inputs/smooth/7001_search_5_baseline_6mm.nii.gz s7001 TC search5 cc group_stats/model_inputs/smooth/7001_search_5_cc_6mm.nii.gz s7001 TC search5 sr group_stats/model_inputs/smooth/7001_search_5_sr_6mm.nii.gz s7001 TC search5 invalid group_stats/model_inputs/smooth/7001_search_5_invalid_6mm.nii.gz s7001 TC search6 baseline group_stats/model_inputs/smooth/7001_search_6_baseline_6mm.nii.gz s7001 TC search6 cc group_stats/model_inputs/smooth/7001_search_6_cc_6mm.nii.gz s7001 TC search6 sr group_stats/model_inputs/smooth/7001_search_6_sr_6mm.nii.gz s7001 TC search6 invalid group_stats/model_inputs/smooth/7001_search_6_invalid_6mm.nii.gz s7002 TC search1 baseline group_stats/model_inputs/smooth/7002_search_1_baseline_6mm.nii.gz s7002 TC search1 cc group_stats/model_inputs/smooth/7002_search_1_cc_6mm.nii.gz s7002 TC search1 sr group_stats/model_inputs/smooth/7002_search_1_sr_6mm.nii.gz s7002 TC search1 invalid group_stats/model_inputs/smooth/7002_search_1_invalid_6mm.nii.gz s7002 TC search2 baseline group_stats/model_inputs/smooth/7002_search_2_baseline_6mm.nii.gz s7002 TC search2 cc group_stats/model_inputs/smooth/7002_search_2_cc_6mm.nii.gz s7002 TC search2 sr group_stats/model_inputs/smooth/7002_search_2_sr_6mm.nii.gz s7002 TC search2 invalid group_stats/model_inputs/smooth/7002_search_2_invalid_6mm.nii.gz s7002 TC search3 baseline group_stats/model_inputs/smooth/7002_search_3_baseline_6mm.nii.gz s7002 TC search3 cc group_stats/model_inputs/smooth/7002_search_3_cc_6mm.nii.gz s7002 TC search3 sr group_stats/model_inputs/smooth/7002_search_3_sr_6mm.nii.gz s7002 TC search3 invalid group_stats/model_inputs/smooth/7002_search_3_invalid_6mm.nii.gz s7002 TC search4 baseline group_stats/model_inputs/smooth/7002_search_4_baseline_6mm.nii.gz s7002 TC search4 cc group_stats/model_inputs/smooth/7002_search_4_cc_6mm.nii.gz s7002 TC search4 sr group_stats/model_inputs/smooth/7002_search_4_sr_6mm.nii.gz s7002 TC search4 invalid group_stats/model_inputs/smooth/7002_search_4_invalid_6mm.nii.gz s7002 TC search5 baseline group_stats/model_inputs/smooth/7002_search_5_baseline_6mm.nii.gz s7002 TC search5 cc group_stats/model_inputs/smooth/7002_search_5_cc_6mm.nii.gz s7002 TC search5 sr group_stats/model_inputs/smooth/7002_search_5_sr_6mm.nii.gz s7002 TC search5 invalid group_stats/model_inputs/smooth/7002_search_5_invalid_6mm.nii.gz s7002 TC search6 baseline group_stats/model_inputs/smooth/7002_search_6_baseline_6mm.nii.gz s7002 TC search6 cc group_stats/model_inputs/smooth/7002_search_6_cc_6mm.nii.gz s7002 TC search6 sr group_stats/model_inputs/smooth/7002_search_6_sr_6mm.nii.gz s7002 TC search6 invalid group_stats/model_inputs/smooth/7002_search_6_invalid_6mm.nii.gz s7004 TC search1 baseline group_stats/model_inputs/smooth/7004_search_1_baseline_6mm.nii.gz s7004 TC search1 cc group_stats/model_inputs/smooth/7004_search_1_cc_6mm.nii.gz s7004 TC search1 sr group_stats/model_inputs/smooth/7004_search_1_sr_6mm.nii.gz s7004 TC search1 invalid group_stats/model_inputs/smooth/7004_search_1_invalid_6mm.nii.gz s7004 TC search2 baseline group_stats/model_inputs/smooth/7004_search_2_baseline_6mm.nii.gz s7004 TC search2 cc group_stats/model_inputs/smooth/7004_search_2_cc_6mm.nii.gz s7004 TC search2 sr group_stats/model_inputs/smooth/7004_search_2_sr_6mm.nii.gz s7004 TC search2 invalid group_stats/model_inputs/smooth/7004_search_2_invalid_6mm.nii.gz s7004 TC search3 baseline group_stats/model_inputs/smooth/7004_search_3_baseline_6mm.nii.gz s7004 TC search3 cc group_stats/model_inputs/smooth/7004_search_3_cc_6mm.nii.gz s7004 TC search3 sr group_stats/model_inputs/smooth/7004_search_3_sr_6mm.nii.gz s7004 TC search3 invalid group_stats/model_inputs/smooth/7004_search_3_invalid_6mm.nii.gz s7004 TC search4 baseline group_stats/model_inputs/smooth/7004_search_4_baseline_6mm.nii.gz s7004 TC search4 cc group_stats/model_inputs/smooth/7004_search_4_cc_6mm.nii.gz s7004 TC search4 sr group_stats/model_inputs/smooth/7004_search_4_sr_6mm.nii.gz s7004 TC search4 invalid group_stats/model_inputs/smooth/7004_search_4_invalid_6mm.nii.gz s7004 TC search5 baseline group_stats/model_inputs/smooth/7004_search_5_baseline_6mm.nii.gz s7004 TC search5 cc group_stats/model_inputs/smooth/7004_search_5_cc_6mm.nii.gz s7004 TC search5 sr group_stats/model_inputs/smooth/7004_search_5_sr_6mm.nii.gz s7004 TC search5 invalid group_stats/model_inputs/smooth/7004_search_5_invalid_6mm.nii.gz s7004 TC search6 baseline group_stats/model_inputs/smooth/7004_search_6_baseline_6mm.nii.gz s7004 TC search6 cc group_stats/model_inputs/smooth/7004_search_6_cc_6mm.nii.gz s7004 TC search6 sr group_stats/model_inputs/smooth/7004_search_6_sr_6mm.nii.gz s7004 TC search6 invalid group_stats/model_inputs/smooth/7004_search_6_invalid_6mm.nii.gz s7005 TC search1 baseline group_stats/model_inputs/smooth/7005_search_1_baseline_6mm.nii.gz s7005 TC search1 cc group_stats/model_inputs/smooth/7005_search_1_cc_6mm.nii.gz s7005 TC search1 sr group_stats/model_inputs/smooth/7005_search_1_sr_6mm.nii.gz s7005 TC search1 invalid group_stats/model_inputs/smooth/7005_search_1_invalid_6mm.nii.gz s7005 TC search2 baseline group_stats/model_inputs/smooth/7005_search_2_baseline_6mm.nii.gz s7005 TC search2 cc group_stats/model_inputs/smooth/7005_search_2_cc_6mm.nii.gz s7005 TC search2 sr group_stats/model_inputs/smooth/7005_search_2_sr_6mm.nii.gz s7005 TC search2 invalid group_stats/model_inputs/smooth/7005_search_2_invalid_6mm.nii.gz s7005 TC search3 baseline group_stats/model_inputs/smooth/7005_search_3_baseline_6mm.nii.gz s7005 TC search3 cc group_stats/model_inputs/smooth/7005_search_3_cc_6mm.nii.gz s7005 TC search3 sr group_stats/model_inputs/smooth/7005_search_3_sr_6mm.nii.gz s7005 TC search3 invalid group_stats/model_inputs/smooth/7005_search_3_invalid_6mm.nii.gz s7005 TC search4 baseline group_stats/model_inputs/smooth/7005_search_4_baseline_6mm.nii.gz s7005 TC search4 cc group_stats/model_inputs/smooth/7005_search_4_cc_6mm.nii.gz s7005 TC search4 sr group_stats/model_inputs/smooth/7005_search_4_sr_6mm.nii.gz s7005 TC search4 invalid group_stats/model_inputs/smooth/7005_search_4_invalid_6mm.nii.gz s7005 TC search5 baseline group_stats/model_inputs/smooth/7005_search_5_baseline_6mm.nii.gz s7005 TC search5 cc group_stats/model_inputs/smooth/7005_search_5_cc_6mm.nii.gz s7005 TC search5 sr group_stats/model_inputs/smooth/7005_search_5_sr_6mm.nii.gz s7005 TC search5 invalid group_stats/model_inputs/smooth/7005_search_5_invalid_6mm.nii.gz s7005 TC search6 baseline group_stats/model_inputs/smooth/7005_search_6_baseline_6mm.nii.gz s7005 TC search6 cc group_stats/model_inputs/smooth/7005_search_6_cc_6mm.nii.gz s7005 TC search6 sr group_stats/model_inputs/smooth/7005_search_6_sr_6mm.nii.gz s7005 TC search6 invalid group_stats/model_inputs/smooth/7005_search_6_invalid_6mm.nii.gz s7006 TC search1 baseline group_stats/model_inputs/smooth/7006_search_1_baseline_6mm.nii.gz s7006 TC search1 cc group_stats/model_inputs/smooth/7006_search_1_cc_6mm.nii.gz s7006 TC search1 sr group_stats/model_inputs/smooth/7006_search_1_sr_6mm.nii.gz s7006 TC search1 invalid group_stats/model_inputs/smooth/7006_search_1_invalid_6mm.nii.gz s7006 TC search2 baseline group_stats/model_inputs/smooth/7006_search_2_baseline_6mm.nii.gz s7006 TC search2 cc group_stats/model_inputs/smooth/7006_search_2_cc_6mm.nii.gz s7006 TC search2 sr group_stats/model_inputs/smooth/7006_search_2_sr_6mm.nii.gz s7006 TC search2 invalid group_stats/model_inputs/smooth/7006_search_2_invalid_6mm.nii.gz s7006 TC search3 baseline group_stats/model_inputs/smooth/7006_search_3_baseline_6mm.nii.gz s7006 TC search3 cc group_stats/model_inputs/smooth/7006_search_3_cc_6mm.nii.gz s7006 TC search3 sr group_stats/model_inputs/smooth/7006_search_3_sr_6mm.nii.gz s7006 TC search3 invalid group_stats/model_inputs/smooth/7006_search_3_invalid_6mm.nii.gz s7006 TC search4 baseline group_stats/model_inputs/smooth/7006_search_4_baseline_6mm.nii.gz s7006 TC search4 cc group_stats/model_inputs/smooth/7006_search_4_cc_6mm.nii.gz s7006 TC search4 sr group_stats/model_inputs/smooth/7006_search_4_sr_6mm.nii.gz s7006 TC search4 invalid group_stats/model_inputs/smooth/7006_search_4_invalid_6mm.nii.gz s7006 TC search5 baseline group_stats/model_inputs/smooth/7006_search_5_baseline_6mm.nii.gz s7006 TC search5 cc group_stats/model_inputs/smooth/7006_search_5_cc_6mm.nii.gz s7006 TC search5 sr group_stats/model_inputs/smooth/7006_search_5_sr_6mm.nii.gz s7006 TC search5 invalid group_stats/model_inputs/smooth/7006_search_5_invalid_6mm.nii.gz s7006 TC search6 baseline group_stats/model_inputs/smooth/7006_search_6_baseline_6mm.nii.gz s7006 TC search6 cc group_stats/model_inputs/smooth/7006_search_6_cc_6mm.nii.gz s7006 TC search6 sr group_stats/model_inputs/smooth/7006_search_6_sr_6mm.nii.gz s7006 TC search6 invalid group_stats/model_inputs/smooth/7006_search_6_invalid_6mm.nii.gz s7008 TC search1 baseline group_stats/model_inputs/smooth/7008_search_1_baseline_6mm.nii.gz s7008 TC search1 cc group_stats/model_inputs/smooth/7008_search_1_cc_6mm.nii.gz s7008 TC search1 sr group_stats/model_inputs/smooth/7008_search_1_sr_6mm.nii.gz s7008 TC search1 invalid group_stats/model_inputs/smooth/7008_search_1_invalid_6mm.nii.gz s7008 TC search2 baseline group_stats/model_inputs/smooth/7008_search_2_baseline_6mm.nii.gz s7008 TC search2 cc group_stats/model_inputs/smooth/7008_search_2_cc_6mm.nii.gz s7008 TC search2 sr group_stats/model_inputs/smooth/7008_search_2_sr_6mm.nii.gz s7008 TC search2 invalid group_stats/model_inputs/smooth/7008_search_2_invalid_6mm.nii.gz s7008 TC search3 baseline group_stats/model_inputs/smooth/7008_search_3_baseline_6mm.nii.gz s7008 TC search3 cc group_stats/model_inputs/smooth/7008_search_3_cc_6mm.nii.gz s7008 TC search3 sr group_stats/model_inputs/smooth/7008_search_3_sr_6mm.nii.gz s7008 TC search3 invalid group_stats/model_inputs/smooth/7008_search_3_invalid_6mm.nii.gz s7008 TC search4 baseline group_stats/model_inputs/smooth/7008_search_4_baseline_6mm.nii.gz s7008 TC search4 cc group_stats/model_inputs/smooth/7008_search_4_cc_6mm.nii.gz s7008 TC search4 sr group_stats/model_inputs/smooth/7008_search_4_sr_6mm.nii.gz s7008 TC search4 invalid group_stats/model_inputs/smooth/7008_search_4_invalid_6mm.nii.gz s7008 TC search5 baseline group_stats/model_inputs/smooth/7008_search_5_baseline_6mm.nii.gz s7008 TC search5 cc group_stats/model_inputs/smooth/7008_search_5_cc_6mm.nii.gz s7008 TC search5 sr group_stats/model_inputs/smooth/7008_search_5_sr_6mm.nii.gz s7008 TC search5 invalid group_stats/model_inputs/smooth/7008_search_5_invalid_6mm.nii.gz s7008 TC search6 baseline group_stats/model_inputs/smooth/7008_search_6_baseline_6mm.nii.gz s7008 TC search6 cc group_stats/model_inputs/smooth/7008_search_6_cc_6mm.nii.gz s7008 TC search6 sr group_stats/model_inputs/smooth/7008_search_6_sr_6mm.nii.gz s7008 TC search6 invalid group_stats/model_inputs/smooth/7008_search_6_invalid_6mm.nii.gz s7009 TC search1 baseline group_stats/model_inputs/smooth/7009_search_1_baseline_6mm.nii.gz s7009 TC search1 cc group_stats/model_inputs/smooth/7009_search_1_cc_6mm.nii.gz s7009 TC search1 sr group_stats/model_inputs/smooth/7009_search_1_sr_6mm.nii.gz s7009 TC search1 invalid group_stats/model_inputs/smooth/7009_search_1_invalid_6mm.nii.gz s7009 TC search2 baseline group_stats/model_inputs/smooth/7009_search_2_baseline_6mm.nii.gz s7009 TC search2 cc group_stats/model_inputs/smooth/7009_search_2_cc_6mm.nii.gz s7009 TC search2 sr group_stats/model_inputs/smooth/7009_search_2_sr_6mm.nii.gz s7009 TC search2 invalid group_stats/model_inputs/smooth/7009_search_2_invalid_6mm.nii.gz s7009 TC search3 baseline group_stats/model_inputs/smooth/7009_search_3_baseline_6mm.nii.gz s7009 TC search3 cc group_stats/model_inputs/smooth/7009_search_3_cc_6mm.nii.gz s7009 TC search3 sr group_stats/model_inputs/smooth/7009_search_3_sr_6mm.nii.gz s7009 TC search3 invalid group_stats/model_inputs/smooth/7009_search_3_invalid_6mm.nii.gz s7009 TC search4 baseline group_stats/model_inputs/smooth/7009_search_4_baseline_6mm.nii.gz s7009 TC search4 cc group_stats/model_inputs/smooth/7009_search_4_cc_6mm.nii.gz s7009 TC search4 sr group_stats/model_inputs/smooth/7009_search_4_sr_6mm.nii.gz s7009 TC search4 invalid group_stats/model_inputs/smooth/7009_search_4_invalid_6mm.nii.gz s7009 TC search5 baseline group_stats/model_inputs/smooth/7009_search_5_baseline_6mm.nii.gz s7009 TC search5 cc group_stats/model_inputs/smooth/7009_search_5_cc_6mm.nii.gz s7009 TC search5 sr group_stats/model_inputs/smooth/7009_search_5_sr_6mm.nii.gz s7009 TC search5 invalid group_stats/model_inputs/smooth/7009_search_5_invalid_6mm.nii.gz s7009 TC search6 baseline group_stats/model_inputs/smooth/7009_search_6_baseline_6mm.nii.gz s7009 TC search6 cc group_stats/model_inputs/smooth/7009_search_6_cc_6mm.nii.gz s7009 TC search6 sr group_stats/model_inputs/smooth/7009_search_6_sr_6mm.nii.gz s7009 TC search6 invalid group_stats/model_inputs/smooth/7009_search_6_invalid_6mm.nii.gz s7010 TC search1 baseline group_stats/model_inputs/smooth/7010_search_1_baseline_6mm.nii.gz s7010 TC search1 cc group_stats/model_inputs/smooth/7010_search_1_cc_6mm.nii.gz s7010 TC search1 sr group_stats/model_inputs/smooth/7010_search_1_sr_6mm.nii.gz s7010 TC search1 invalid group_stats/model_inputs/smooth/7010_search_1_invalid_6mm.nii.gz s7010 TC search2 baseline group_stats/model_inputs/smooth/7010_search_2_baseline_6mm.nii.gz s7010 TC search2 cc group_stats/model_inputs/smooth/7010_search_2_cc_6mm.nii.gz s7010 TC search2 sr group_stats/model_inputs/smooth/7010_search_2_sr_6mm.nii.gz s7010 TC search2 invalid group_stats/model_inputs/smooth/7010_search_2_invalid_6mm.nii.gz s7010 TC search3 baseline group_stats/model_inputs/smooth/7010_search_3_baseline_6mm.nii.gz s7010 TC search3 cc group_stats/model_inputs/smooth/7010_search_3_cc_6mm.nii.gz s7010 TC search3 sr group_stats/model_inputs/smooth/7010_search_3_sr_6mm.nii.gz s7010 TC search3 invalid group_stats/model_inputs/smooth/7010_search_3_invalid_6mm.nii.gz s7010 TC search4 baseline group_stats/model_inputs/smooth/7010_search_4_baseline_6mm.nii.gz s7010 TC search4 cc group_stats/model_inputs/smooth/7010_search_4_cc_6mm.nii.gz s7010 TC search4 sr group_stats/model_inputs/smooth/7010_search_4_sr_6mm.nii.gz s7010 TC search4 invalid group_stats/model_inputs/smooth/7010_search_4_invalid_6mm.nii.gz s7010 TC search5 baseline group_stats/model_inputs/smooth/7010_search_5_baseline_6mm.nii.gz s7010 TC search5 cc group_stats/model_inputs/smooth/7010_search_5_cc_6mm.nii.gz s7010 TC search5 sr group_stats/model_inputs/smooth/7010_search_5_sr_6mm.nii.gz s7010 TC search5 invalid group_stats/model_inputs/smooth/7010_search_5_invalid_6mm.nii.gz s7010 TC search6 baseline group_stats/model_inputs/smooth/7010_search_6_baseline_6mm.nii.gz s7010 TC search6 cc group_stats/model_inputs/smooth/7010_search_6_cc_6mm.nii.gz s7010 TC search6 sr group_stats/model_inputs/smooth/7010_search_6_sr_6mm.nii.gz s7010 TC search6 invalid group_stats/model_inputs/smooth/7010_search_6_invalid_6mm.nii.gz s7012 TC search1 baseline group_stats/model_inputs/smooth/7012_search_1_baseline_6mm.nii.gz s7012 TC search1 cc group_stats/model_inputs/smooth/7012_search_1_cc_6mm.nii.gz s7012 TC search1 sr group_stats/model_inputs/smooth/7012_search_1_sr_6mm.nii.gz s7012 TC search1 invalid group_stats/model_inputs/smooth/7012_search_1_invalid_6mm.nii.gz s7012 TC search2 baseline group_stats/model_inputs/smooth/7012_search_2_baseline_6mm.nii.gz s7012 TC search2 cc group_stats/model_inputs/smooth/7012_search_2_cc_6mm.nii.gz s7012 TC search2 sr group_stats/model_inputs/smooth/7012_search_2_sr_6mm.nii.gz s7012 TC search2 invalid group_stats/model_inputs/smooth/7012_search_2_invalid_6mm.nii.gz s7012 TC search3 baseline group_stats/model_inputs/smooth/7012_search_3_baseline_6mm.nii.gz s7012 TC search3 cc group_stats/model_inputs/smooth/7012_search_3_cc_6mm.nii.gz s7012 TC search3 sr group_stats/model_inputs/smooth/7012_search_3_sr_6mm.nii.gz s7012 TC search3 invalid group_stats/model_inputs/smooth/7012_search_3_invalid_6mm.nii.gz s7012 TC search4 baseline group_stats/model_inputs/smooth/7012_search_4_baseline_6mm.nii.gz s7012 TC search4 cc group_stats/model_inputs/smooth/7012_search_4_cc_6mm.nii.gz s7012 TC search4 sr group_stats/model_inputs/smooth/7012_search_4_sr_6mm.nii.gz s7012 TC search4 invalid group_stats/model_inputs/smooth/7012_search_4_invalid_6mm.nii.gz s7012 TC search5 baseline group_stats/model_inputs/smooth/7012_search_5_baseline_6mm.nii.gz s7012 TC search5 cc group_stats/model_inputs/smooth/7012_search_5_cc_6mm.nii.gz s7012 TC search5 sr group_stats/model_inputs/smooth/7012_search_5_sr_6mm.nii.gz s7012 TC search5 invalid group_stats/model_inputs/smooth/7012_search_5_invalid_6mm.nii.gz s7013 TC search1 baseline group_stats/model_inputs/smooth/7013_search_1_baseline_6mm.nii.gz s7013 TC search1 cc group_stats/model_inputs/smooth/7013_search_1_cc_6mm.nii.gz s7013 TC search1 sr group_stats/model_inputs/smooth/7013_search_1_sr_6mm.nii.gz s7013 TC search1 invalid group_stats/model_inputs/smooth/7013_search_1_invalid_6mm.nii.gz s7013 TC search2 baseline group_stats/model_inputs/smooth/7013_search_2_baseline_6mm.nii.gz s7013 TC search2 cc group_stats/model_inputs/smooth/7013_search_2_cc_6mm.nii.gz s7013 TC search2 sr group_stats/model_inputs/smooth/7013_search_2_sr_6mm.nii.gz s7013 TC search2 invalid group_stats/model_inputs/smooth/7013_search_2_invalid_6mm.nii.gz s7013 TC search3 baseline group_stats/model_inputs/smooth/7013_search_3_baseline_6mm.nii.gz s7013 TC search3 cc group_stats/model_inputs/smooth/7013_search_3_cc_6mm.nii.gz s7013 TC search3 sr group_stats/model_inputs/smooth/7013_search_3_sr_6mm.nii.gz s7013 TC search3 invalid group_stats/model_inputs/smooth/7013_search_3_invalid_6mm.nii.gz s7013 TC search4 baseline group_stats/model_inputs/smooth/7013_search_4_baseline_6mm.nii.gz s7013 TC search4 cc group_stats/model_inputs/smooth/7013_search_4_cc_6mm.nii.gz s7013 TC search4 sr group_stats/model_inputs/smooth/7013_search_4_sr_6mm.nii.gz s7013 TC search4 invalid group_stats/model_inputs/smooth/7013_search_4_invalid_6mm.nii.gz s7013 TC search5 baseline group_stats/model_inputs/smooth/7013_search_5_baseline_6mm.nii.gz s7013 TC search5 cc group_stats/model_inputs/smooth/7013_search_5_cc_6mm.nii.gz s7013 TC search5 sr group_stats/model_inputs/smooth/7013_search_5_sr_6mm.nii.gz s7013 TC search5 invalid group_stats/model_inputs/smooth/7013_search_5_invalid_6mm.nii.gz s7013 TC search6 baseline group_stats/model_inputs/smooth/7013_search_6_baseline_6mm.nii.gz s7013 TC search6 cc group_stats/model_inputs/smooth/7013_search_6_cc_6mm.nii.gz s7013 TC search6 sr group_stats/model_inputs/smooth/7013_search_6_sr_6mm.nii.gz s7013 TC search6 invalid group_stats/model_inputs/smooth/7013_search_6_invalid_6mm.nii.gz s7016 TC search1 baseline group_stats/model_inputs/smooth/7016_search_1_baseline_6mm.nii.gz s7016 TC search1 cc group_stats/model_inputs/smooth/7016_search_1_cc_6mm.nii.gz s7016 TC search1 sr group_stats/model_inputs/smooth/7016_search_1_sr_6mm.nii.gz s7016 TC search1 invalid group_stats/model_inputs/smooth/7016_search_1_invalid_6mm.nii.gz s7016 TC search2 baseline group_stats/model_inputs/smooth/7016_search_2_baseline_6mm.nii.gz s7016 TC search2 cc group_stats/model_inputs/smooth/7016_search_2_cc_6mm.nii.gz s7016 TC search2 sr group_stats/model_inputs/smooth/7016_search_2_sr_6mm.nii.gz s7016 TC search2 invalid group_stats/model_inputs/smooth/7016_search_2_invalid_6mm.nii.gz s7016 TC search3 baseline group_stats/model_inputs/smooth/7016_search_3_baseline_6mm.nii.gz s7016 TC search3 cc group_stats/model_inputs/smooth/7016_search_3_cc_6mm.nii.gz s7016 TC search3 sr group_stats/model_inputs/smooth/7016_search_3_sr_6mm.nii.gz s7016 TC search3 invalid group_stats/model_inputs/smooth/7016_search_3_invalid_6mm.nii.gz s7016 TC search4 baseline group_stats/model_inputs/smooth/7016_search_4_baseline_6mm.nii.gz s7016 TC search4 cc group_stats/model_inputs/smooth/7016_search_4_cc_6mm.nii.gz s7016 TC search4 sr group_stats/model_inputs/smooth/7016_search_4_sr_6mm.nii.gz s7016 TC search4 invalid group_stats/model_inputs/smooth/7016_search_4_invalid_6mm.nii.gz s7016 TC search5 baseline group_stats/model_inputs/smooth/7016_search_5_baseline_6mm.nii.gz s7016 TC search5 cc group_stats/model_inputs/smooth/7016_search_5_cc_6mm.nii.gz s7016 TC search5 sr group_stats/model_inputs/smooth/7016_search_5_sr_6mm.nii.gz s7016 TC search5 invalid group_stats/model_inputs/smooth/7016_search_5_invalid_6mm.nii.gz s7016 TC search6 baseline group_stats/model_inputs/smooth/7016_search_6_baseline_6mm.nii.gz s7016 TC search6 cc group_stats/model_inputs/smooth/7016_search_6_cc_6mm.nii.gz s7016 TC search6 sr group_stats/model_inputs/smooth/7016_search_6_sr_6mm.nii.gz s7016 TC search6 invalid group_stats/model_inputs/smooth/7016_search_6_invalid_6mm.nii.gz s7017 TC search1 baseline group_stats/model_inputs/smooth/7017_search_1_baseline_6mm.nii.gz s7017 TC search1 cc group_stats/model_inputs/smooth/7017_search_1_cc_6mm.nii.gz s7017 TC search1 sr group_stats/model_inputs/smooth/7017_search_1_sr_6mm.nii.gz s7017 TC search1 invalid group_stats/model_inputs/smooth/7017_search_1_invalid_6mm.nii.gz s7017 TC search2 baseline group_stats/model_inputs/smooth/7017_search_2_baseline_6mm.nii.gz s7017 TC search2 cc group_stats/model_inputs/smooth/7017_search_2_cc_6mm.nii.gz s7017 TC search2 sr group_stats/model_inputs/smooth/7017_search_2_sr_6mm.nii.gz s7017 TC search2 invalid group_stats/model_inputs/smooth/7017_search_2_invalid_6mm.nii.gz s7017 TC search3 baseline group_stats/model_inputs/smooth/7017_search_3_baseline_6mm.nii.gz s7017 TC search3 cc group_stats/model_inputs/smooth/7017_search_3_cc_6mm.nii.gz s7017 TC search3 sr group_stats/model_inputs/smooth/7017_search_3_sr_6mm.nii.gz s7017 TC search3 invalid group_stats/model_inputs/smooth/7017_search_3_invalid_6mm.nii.gz s7017 TC search4 baseline group_stats/model_inputs/smooth/7017_search_4_baseline_6mm.nii.gz s7017 TC search4 cc group_stats/model_inputs/smooth/7017_search_4_cc_6mm.nii.gz s7017 TC search4 sr group_stats/model_inputs/smooth/7017_search_4_sr_6mm.nii.gz s7017 TC search4 invalid group_stats/model_inputs/smooth/7017_search_4_invalid_6mm.nii.gz s7017 TC search5 baseline group_stats/model_inputs/smooth/7017_search_5_baseline_6mm.nii.gz s7017 TC search5 cc group_stats/model_inputs/smooth/7017_search_5_cc_6mm.nii.gz s7017 TC search5 sr group_stats/model_inputs/smooth/7017_search_5_sr_6mm.nii.gz s7017 TC search5 invalid group_stats/model_inputs/smooth/7017_search_5_invalid_6mm.nii.gz s7017 TC search6 baseline group_stats/model_inputs/smooth/7017_search_6_baseline_6mm.nii.gz s7017 TC search6 cc group_stats/model_inputs/smooth/7017_search_6_cc_6mm.nii.gz s7017 TC search6 sr group_stats/model_inputs/smooth/7017_search_6_sr_6mm.nii.gz s7017 TC search6 invalid group_stats/model_inputs/smooth/7017_search_6_invalid_6mm.nii.gz s7018 TC search1 baseline group_stats/model_inputs/smooth/7018_search_1_baseline_6mm.nii.gz s7018 TC search1 cc group_stats/model_inputs/smooth/7018_search_1_cc_6mm.nii.gz s7018 TC search1 sr group_stats/model_inputs/smooth/7018_search_1_sr_6mm.nii.gz s7018 TC search1 invalid group_stats/model_inputs/smooth/7018_search_1_invalid_6mm.nii.gz s7018 TC search2 baseline group_stats/model_inputs/smooth/7018_search_2_baseline_6mm.nii.gz s7018 TC search2 cc group_stats/model_inputs/smooth/7018_search_2_cc_6mm.nii.gz s7018 TC search2 sr group_stats/model_inputs/smooth/7018_search_2_sr_6mm.nii.gz s7018 TC search2 invalid group_stats/model_inputs/smooth/7018_search_2_invalid_6mm.nii.gz s7018 TC search3 baseline group_stats/model_inputs/smooth/7018_search_3_baseline_6mm.nii.gz s7018 TC search3 cc group_stats/model_inputs/smooth/7018_search_3_cc_6mm.nii.gz s7018 TC search3 sr group_stats/model_inputs/smooth/7018_search_3_sr_6mm.nii.gz s7018 TC search3 invalid group_stats/model_inputs/smooth/7018_search_3_invalid_6mm.nii.gz s7018 TC search4 baseline group_stats/model_inputs/smooth/7018_search_4_baseline_6mm.nii.gz s7018 TC search4 cc group_stats/model_inputs/smooth/7018_search_4_cc_6mm.nii.gz s7018 TC search4 sr group_stats/model_inputs/smooth/7018_search_4_sr_6mm.nii.gz s7018 TC search4 invalid group_stats/model_inputs/smooth/7018_search_4_invalid_6mm.nii.gz s7018 TC search5 baseline group_stats/model_inputs/smooth/7018_search_5_baseline_6mm.nii.gz s7018 TC search5 cc group_stats/model_inputs/smooth/7018_search_5_cc_6mm.nii.gz s7018 TC search5 sr group_stats/model_inputs/smooth/7018_search_5_sr_6mm.nii.gz s7018 TC search5 invalid group_stats/model_inputs/smooth/7018_search_5_invalid_6mm.nii.gz s7018 TC search6 baseline group_stats/model_inputs/smooth/7018_search_6_baseline_6mm.nii.gz s7018 TC search6 cc group_stats/model_inputs/smooth/7018_search_6_cc_6mm.nii.gz s7018 TC search6 sr group_stats/model_inputs/smooth/7018_search_6_sr_6mm.nii.gz s7018 TC search6 invalid group_stats/model_inputs/smooth/7018_search_6_invalid_6mm.nii.gz s7020 TC search1 baseline group_stats/model_inputs/smooth/7020_search_1_baseline_6mm.nii.gz s7020 TC search1 cc group_stats/model_inputs/smooth/7020_search_1_cc_6mm.nii.gz s7020 TC search1 sr group_stats/model_inputs/smooth/7020_search_1_sr_6mm.nii.gz s7020 TC search1 invalid group_stats/model_inputs/smooth/7020_search_1_invalid_6mm.nii.gz s7020 TC search2 baseline group_stats/model_inputs/smooth/7020_search_2_baseline_6mm.nii.gz s7020 TC search2 cc group_stats/model_inputs/smooth/7020_search_2_cc_6mm.nii.gz s7020 TC search2 sr group_stats/model_inputs/smooth/7020_search_2_sr_6mm.nii.gz s7020 TC search2 invalid group_stats/model_inputs/smooth/7020_search_2_invalid_6mm.nii.gz s7020 TC search3 baseline group_stats/model_inputs/smooth/7020_search_3_baseline_6mm.nii.gz s7020 TC search3 cc group_stats/model_inputs/smooth/7020_search_3_cc_6mm.nii.gz s7020 TC search3 sr group_stats/model_inputs/smooth/7020_search_3_sr_6mm.nii.gz s7020 TC search3 invalid group_stats/model_inputs/smooth/7020_search_3_invalid_6mm.nii.gz s7020 TC search4 baseline group_stats/model_inputs/smooth/7020_search_4_baseline_6mm.nii.gz s7020 TC search4 cc group_stats/model_inputs/smooth/7020_search_4_cc_6mm.nii.gz s7020 TC search4 sr group_stats/model_inputs/smooth/7020_search_4_sr_6mm.nii.gz s7020 TC search4 invalid group_stats/model_inputs/smooth/7020_search_4_invalid_6mm.nii.gz s7020 TC search5 baseline group_stats/model_inputs/smooth/7020_search_5_baseline_6mm.nii.gz s7020 TC search5 cc group_stats/model_inputs/smooth/7020_search_5_cc_6mm.nii.gz s7020 TC search5 sr group_stats/model_inputs/smooth/7020_search_5_sr_6mm.nii.gz s7020 TC search5 invalid group_stats/model_inputs/smooth/7020_search_5_invalid_6mm.nii.gz s7020 TC search6 baseline group_stats/model_inputs/smooth/7020_search_6_baseline_6mm.nii.gz s7020 TC search6 cc group_stats/model_inputs/smooth/7020_search_6_cc_6mm.nii.gz s7020 TC search6 sr group_stats/model_inputs/smooth/7020_search_6_sr_6mm.nii.gz s7020 TC search6 invalid group_stats/model_inputs/smooth/7020_search_6_invalid_6mm.nii.gz s7021 TC search1 baseline group_stats/model_inputs/smooth/7021_search_1_baseline_6mm.nii.gz s7021 TC search1 cc group_stats/model_inputs/smooth/7021_search_1_cc_6mm.nii.gz s7021 TC search1 sr group_stats/model_inputs/smooth/7021_search_1_sr_6mm.nii.gz s7021 TC search1 invalid group_stats/model_inputs/smooth/7021_search_1_invalid_6mm.nii.gz s7021 TC search2 baseline group_stats/model_inputs/smooth/7021_search_2_baseline_6mm.nii.gz s7021 TC search2 cc group_stats/model_inputs/smooth/7021_search_2_cc_6mm.nii.gz s7021 TC search2 sr group_stats/model_inputs/smooth/7021_search_2_sr_6mm.nii.gz s7021 TC search2 invalid group_stats/model_inputs/smooth/7021_search_2_invalid_6mm.nii.gz s7021 TC search3 baseline group_stats/model_inputs/smooth/7021_search_3_baseline_6mm.nii.gz s7021 TC search3 cc group_stats/model_inputs/smooth/7021_search_3_cc_6mm.nii.gz s7021 TC search3 sr group_stats/model_inputs/smooth/7021_search_3_sr_6mm.nii.gz s7021 TC search3 invalid group_stats/model_inputs/smooth/7021_search_3_invalid_6mm.nii.gz s7021 TC search4 baseline group_stats/model_inputs/smooth/7021_search_4_baseline_6mm.nii.gz s7021 TC search4 cc group_stats/model_inputs/smooth/7021_search_4_cc_6mm.nii.gz s7021 TC search4 sr group_stats/model_inputs/smooth/7021_search_4_sr_6mm.nii.gz s7021 TC search4 invalid group_stats/model_inputs/smooth/7021_search_4_invalid_6mm.nii.gz s7021 TC search5 baseline group_stats/model_inputs/smooth/7021_search_5_baseline_6mm.nii.gz s7021 TC search5 cc group_stats/model_inputs/smooth/7021_search_5_cc_6mm.nii.gz s7021 TC search5 sr group_stats/model_inputs/smooth/7021_search_5_sr_6mm.nii.gz s7021 TC search5 invalid group_stats/model_inputs/smooth/7021_search_5_invalid_6mm.nii.gz s7021 TC search6 baseline group_stats/model_inputs/smooth/7021_search_6_baseline_6mm.nii.gz s7021 TC search6 cc group_stats/model_inputs/smooth/7021_search_6_cc_6mm.nii.gz s7021 TC search6 sr group_stats/model_inputs/smooth/7021_search_6_sr_6mm.nii.gz s7021 TC search6 invalid group_stats/model_inputs/smooth/7021_search_6_invalid_6mm.nii.gz s7022 TC search1 baseline group_stats/model_inputs/smooth/7022_search_1_baseline_6mm.nii.gz s7022 TC search1 cc group_stats/model_inputs/smooth/7022_search_1_cc_6mm.nii.gz s7022 TC search1 sr group_stats/model_inputs/smooth/7022_search_1_sr_6mm.nii.gz s7022 TC search1 invalid group_stats/model_inputs/smooth/7022_search_1_invalid_6mm.nii.gz s7022 TC search2 baseline group_stats/model_inputs/smooth/7022_search_2_baseline_6mm.nii.gz s7022 TC search2 cc group_stats/model_inputs/smooth/7022_search_2_cc_6mm.nii.gz s7022 TC search2 sr group_stats/model_inputs/smooth/7022_search_2_sr_6mm.nii.gz s7022 TC search2 invalid group_stats/model_inputs/smooth/7022_search_2_invalid_6mm.nii.gz s7022 TC search3 baseline group_stats/model_inputs/smooth/7022_search_3_baseline_6mm.nii.gz s7022 TC search3 cc group_stats/model_inputs/smooth/7022_search_3_cc_6mm.nii.gz s7022 TC search3 sr group_stats/model_inputs/smooth/7022_search_3_sr_6mm.nii.gz s7022 TC search3 invalid group_stats/model_inputs/smooth/7022_search_3_invalid_6mm.nii.gz s7022 TC search4 baseline group_stats/model_inputs/smooth/7022_search_4_baseline_6mm.nii.gz s7022 TC search4 cc group_stats/model_inputs/smooth/7022_search_4_cc_6mm.nii.gz s7022 TC search4 sr group_stats/model_inputs/smooth/7022_search_4_sr_6mm.nii.gz s7022 TC search4 invalid group_stats/model_inputs/smooth/7022_search_4_invalid_6mm.nii.gz s7022 TC search5 baseline group_stats/model_inputs/smooth/7022_search_5_baseline_6mm.nii.gz s7022 TC search5 cc group_stats/model_inputs/smooth/7022_search_5_cc_6mm.nii.gz s7022 TC search5 sr group_stats/model_inputs/smooth/7022_search_5_sr_6mm.nii.gz s7022 TC search5 invalid group_stats/model_inputs/smooth/7022_search_5_invalid_6mm.nii.gz s7022 TC search6 baseline group_stats/model_inputs/smooth/7022_search_6_baseline_6mm.nii.gz s7022 TC search6 cc group_stats/model_inputs/smooth/7022_search_6_cc_6mm.nii.gz s7022 TC search6 sr group_stats/model_inputs/smooth/7022_search_6_sr_6mm.nii.gz s7022 TC search6 invalid group_stats/model_inputs/smooth/7022_search_6_invalid_6mm.nii.gz s7025 TC search1 baseline group_stats/model_inputs/smooth/7025_search_1_baseline_6mm.nii.gz s7025 TC search1 cc group_stats/model_inputs/smooth/7025_search_1_cc_6mm.nii.gz s7025 TC search1 sr group_stats/model_inputs/smooth/7025_search_1_sr_6mm.nii.gz s7025 TC search1 invalid group_stats/model_inputs/smooth/7025_search_1_invalid_6mm.nii.gz s7025 TC search2 baseline group_stats/model_inputs/smooth/7025_search_2_baseline_6mm.nii.gz s7025 TC search2 cc group_stats/model_inputs/smooth/7025_search_2_cc_6mm.nii.gz s7025 TC search2 sr group_stats/model_inputs/smooth/7025_search_2_sr_6mm.nii.gz s7025 TC search2 invalid group_stats/model_inputs/smooth/7025_search_2_invalid_6mm.nii.gz s7025 TC search3 baseline group_stats/model_inputs/smooth/7025_search_3_baseline_6mm.nii.gz s7025 TC search3 cc group_stats/model_inputs/smooth/7025_search_3_cc_6mm.nii.gz s7025 TC search3 sr group_stats/model_inputs/smooth/7025_search_3_sr_6mm.nii.gz s7025 TC search3 invalid group_stats/model_inputs/smooth/7025_search_3_invalid_6mm.nii.gz s7025 TC search4 baseline group_stats/model_inputs/smooth/7025_search_4_baseline_6mm.nii.gz s7025 TC search4 cc group_stats/model_inputs/smooth/7025_search_4_cc_6mm.nii.gz s7025 TC search4 sr group_stats/model_inputs/smooth/7025_search_4_sr_6mm.nii.gz s7025 TC search4 invalid group_stats/model_inputs/smooth/7025_search_4_invalid_6mm.nii.gz s7025 TC search5 baseline group_stats/model_inputs/smooth/7025_search_5_baseline_6mm.nii.gz s7025 TC search5 cc group_stats/model_inputs/smooth/7025_search_5_cc_6mm.nii.gz s7025 TC search5 sr group_stats/model_inputs/smooth/7025_search_5_sr_6mm.nii.gz s7025 TC search5 invalid group_stats/model_inputs/smooth/7025_search_5_invalid_6mm.nii.gz s7025 TC search6 baseline group_stats/model_inputs/smooth/7025_search_6_baseline_6mm.nii.gz s7025 TC search6 cc group_stats/model_inputs/smooth/7025_search_6_cc_6mm.nii.gz s7025 TC search6 sr group_stats/model_inputs/smooth/7025_search_6_sr_6mm.nii.gz s7025 TC search6 invalid group_stats/model_inputs/smooth/7025_search_6_invalid_6mm.nii.gz s7026 TC search1 baseline group_stats/model_inputs/smooth/7026_search_1_baseline_6mm.nii.gz s7026 TC search1 cc group_stats/model_inputs/smooth/7026_search_1_cc_6mm.nii.gz s7026 TC search1 sr group_stats/model_inputs/smooth/7026_search_1_sr_6mm.nii.gz s7026 TC search1 invalid group_stats/model_inputs/smooth/7026_search_1_invalid_6mm.nii.gz s7026 TC search6 baseline group_stats/model_inputs/smooth/7026_search_6_baseline_6mm.nii.gz s7026 TC search6 cc group_stats/model_inputs/smooth/7026_search_6_cc_6mm.nii.gz s7026 TC search6 sr group_stats/model_inputs/smooth/7026_search_6_sr_6mm.nii.gz s7026 TC search6 invalid group_stats/model_inputs/smooth/7026_search_6_invalid_6mm.nii.gz s7027 TC search2 baseline group_stats/model_inputs/smooth/7027_search_2_baseline_6mm.nii.gz s7027 TC search2 cc group_stats/model_inputs/smooth/7027_search_2_cc_6mm.nii.gz s7027 TC search2 sr group_stats/model_inputs/smooth/7027_search_2_sr_6mm.nii.gz s7027 TC search2 invalid group_stats/model_inputs/smooth/7027_search_2_invalid_6mm.nii.gz s7027 TC search3 baseline group_stats/model_inputs/smooth/7027_search_3_baseline_6mm.nii.gz s7027 TC search3 cc group_stats/model_inputs/smooth/7027_search_3_cc_6mm.nii.gz s7027 TC search3 sr group_stats/model_inputs/smooth/7027_search_3_sr_6mm.nii.gz s7027 TC search3 invalid group_stats/model_inputs/smooth/7027_search_3_invalid_6mm.nii.gz s7027 TC search4 baseline group_stats/model_inputs/smooth/7027_search_4_baseline_6mm.nii.gz s7027 TC search4 cc group_stats/model_inputs/smooth/7027_search_4_cc_6mm.nii.gz s7027 TC search4 sr group_stats/model_inputs/smooth/7027_search_4_sr_6mm.nii.gz s7027 TC search4 invalid group_stats/model_inputs/smooth/7027_search_4_invalid_6mm.nii.gz s7027 TC search5 baseline group_stats/model_inputs/smooth/7027_search_5_baseline_6mm.nii.gz s7027 TC search5 cc group_stats/model_inputs/smooth/7027_search_5_cc_6mm.nii.gz s7027 TC search5 sr group_stats/model_inputs/smooth/7027_search_5_sr_6mm.nii.gz s7027 TC search5 invalid group_stats/model_inputs/smooth/7027_search_5_invalid_6mm.nii.gz s7027 TC search6 baseline group_stats/model_inputs/smooth/7027_search_6_baseline_6mm.nii.gz s7027 TC search6 cc group_stats/model_inputs/smooth/7027_search_6_cc_6mm.nii.gz s7027 TC search6 sr group_stats/model_inputs/smooth/7027_search_6_sr_6mm.nii.gz s7027 TC search6 invalid group_stats/model_inputs/smooth/7027_search_6_invalid_6mm.nii.gz s7028 TC search2 baseline group_stats/model_inputs/smooth/7028_search_2_baseline_6mm.nii.gz s7028 TC search2 cc group_stats/model_inputs/smooth/7028_search_2_cc_6mm.nii.gz s7028 TC search2 sr group_stats/model_inputs/smooth/7028_search_2_sr_6mm.nii.gz s7028 TC search2 invalid group_stats/model_inputs/smooth/7028_search_2_invalid_6mm.nii.gz s7028 TC search3 baseline group_stats/model_inputs/smooth/7028_search_3_baseline_6mm.nii.gz s7028 TC search3 cc group_stats/model_inputs/smooth/7028_search_3_cc_6mm.nii.gz s7028 TC search3 sr group_stats/model_inputs/smooth/7028_search_3_sr_6mm.nii.gz s7028 TC search3 invalid group_stats/model_inputs/smooth/7028_search_3_invalid_6mm.nii.gz s7028 TC search4 baseline group_stats/model_inputs/smooth/7028_search_4_baseline_6mm.nii.gz s7028 TC search4 cc group_stats/model_inputs/smooth/7028_search_4_cc_6mm.nii.gz s7028 TC search4 sr group_stats/model_inputs/smooth/7028_search_4_sr_6mm.nii.gz s7028 TC search4 invalid group_stats/model_inputs/smooth/7028_search_4_invalid_6mm.nii.gz s7028 TC search5 baseline group_stats/model_inputs/smooth/7028_search_5_baseline_6mm.nii.gz s7028 TC search5 cc group_stats/model_inputs/smooth/7028_search_5_cc_6mm.nii.gz s7028 TC search5 sr group_stats/model_inputs/smooth/7028_search_5_sr_6mm.nii.gz s7028 TC search5 invalid group_stats/model_inputs/smooth/7028_search_5_invalid_6mm.nii.gz s7028 TC search6 baseline group_stats/model_inputs/smooth/7028_search_6_baseline_6mm.nii.gz s7028 TC search6 cc group_stats/model_inputs/smooth/7028_search_6_cc_6mm.nii.gz s7028 TC search6 sr group_stats/model_inputs/smooth/7028_search_6_sr_6mm.nii.gz s7028 TC search6 invalid group_stats/model_inputs/smooth/7028_search_6_invalid_6mm.nii.gz s7035 TC search1 baseline group_stats/model_inputs/smooth/7035_search_1_baseline_6mm.nii.gz s7035 TC search1 cc group_stats/model_inputs/smooth/7035_search_1_cc_6mm.nii.gz s7035 TC search1 sr group_stats/model_inputs/smooth/7035_search_1_sr_6mm.nii.gz s7035 TC search1 invalid group_stats/model_inputs/smooth/7035_search_1_invalid_6mm.nii.gz s7035 TC search2 baseline group_stats/model_inputs/smooth/7035_search_2_baseline_6mm.nii.gz s7035 TC search2 cc group_stats/model_inputs/smooth/7035_search_2_cc_6mm.nii.gz s7035 TC search2 sr group_stats/model_inputs/smooth/7035_search_2_sr_6mm.nii.gz s7035 TC search2 invalid group_stats/model_inputs/smooth/7035_search_2_invalid_6mm.nii.gz s7035 TC search3 baseline group_stats/model_inputs/smooth/7035_search_3_baseline_6mm.nii.gz s7035 TC search3 cc group_stats/model_inputs/smooth/7035_search_3_cc_6mm.nii.gz s7035 TC search3 sr group_stats/model_inputs/smooth/7035_search_3_sr_6mm.nii.gz s7035 TC search3 invalid group_stats/model_inputs/smooth/7035_search_3_invalid_6mm.nii.gz s7035 TC search4 baseline group_stats/model_inputs/smooth/7035_search_4_baseline_6mm.nii.gz s7035 TC search4 cc group_stats/model_inputs/smooth/7035_search_4_cc_6mm.nii.gz s7035 TC search4 sr group_stats/model_inputs/smooth/7035_search_4_sr_6mm.nii.gz s7035 TC search4 invalid group_stats/model_inputs/smooth/7035_search_4_invalid_6mm.nii.gz s7035 TC search5 baseline group_stats/model_inputs/smooth/7035_search_5_baseline_6mm.nii.gz s7035 TC search5 cc group_stats/model_inputs/smooth/7035_search_5_cc_6mm.nii.gz s7035 TC search5 sr group_stats/model_inputs/smooth/7035_search_5_sr_6mm.nii.gz s7035 TC search5 invalid group_stats/model_inputs/smooth/7035_search_5_invalid_6mm.nii.gz s7035 TC search6 baseline group_stats/model_inputs/smooth/7035_search_6_baseline_6mm.nii.gz s7035 TC search6 cc group_stats/model_inputs/smooth/7035_search_6_cc_6mm.nii.gz s7035 TC search6 sr group_stats/model_inputs/smooth/7035_search_6_sr_6mm.nii.gz s7035 TC search6 invalid group_stats/model_inputs/smooth/7035_search_6_invalid_6mm.nii.gz s7037 TC search1 baseline group_stats/model_inputs/smooth/7037_search_1_baseline_6mm.nii.gz s7037 TC search1 cc group_stats/model_inputs/smooth/7037_search_1_cc_6mm.nii.gz s7037 TC search1 sr group_stats/model_inputs/smooth/7037_search_1_sr_6mm.nii.gz s7037 TC search1 invalid group_stats/model_inputs/smooth/7037_search_1_invalid_6mm.nii.gz s7037 TC search2 baseline group_stats/model_inputs/smooth/7037_search_2_baseline_6mm.nii.gz s7037 TC search2 cc group_stats/model_inputs/smooth/7037_search_2_cc_6mm.nii.gz s7037 TC search2 sr group_stats/model_inputs/smooth/7037_search_2_sr_6mm.nii.gz s7037 TC search2 invalid group_stats/model_inputs/smooth/7037_search_2_invalid_6mm.nii.gz s7037 TC search3 baseline group_stats/model_inputs/smooth/7037_search_3_baseline_6mm.nii.gz s7037 TC search3 cc group_stats/model_inputs/smooth/7037_search_3_cc_6mm.nii.gz s7037 TC search3 sr group_stats/model_inputs/smooth/7037_search_3_sr_6mm.nii.gz s7037 TC search3 invalid group_stats/model_inputs/smooth/7037_search_3_invalid_6mm.nii.gz s7037 TC search4 baseline group_stats/model_inputs/smooth/7037_search_4_baseline_6mm.nii.gz s7037 TC search4 cc group_stats/model_inputs/smooth/7037_search_4_cc_6mm.nii.gz s7037 TC search4 sr group_stats/model_inputs/smooth/7037_search_4_sr_6mm.nii.gz s7037 TC search4 invalid group_stats/model_inputs/smooth/7037_search_4_invalid_6mm.nii.gz s7037 TC search5 baseline group_stats/model_inputs/smooth/7037_search_5_baseline_6mm.nii.gz s7037 TC search5 cc group_stats/model_inputs/smooth/7037_search_5_cc_6mm.nii.gz s7037 TC search5 sr group_stats/model_inputs/smooth/7037_search_5_sr_6mm.nii.gz s7037 TC search5 invalid group_stats/model_inputs/smooth/7037_search_5_invalid_6mm.nii.gz s7037 TC search6 baseline group_stats/model_inputs/smooth/7037_search_6_baseline_6mm.nii.gz s7037 TC search6 cc group_stats/model_inputs/smooth/7037_search_6_cc_6mm.nii.gz s7037 TC search6 sr group_stats/model_inputs/smooth/7037_search_6_sr_6mm.nii.gz s7037 TC search6 invalid group_stats/model_inputs/smooth/7037_search_6_invalid_6mm.nii.gz s7040 TC search1 baseline group_stats/model_inputs/smooth/7040_search_1_baseline_6mm.nii.gz s7040 TC search1 cc group_stats/model_inputs/smooth/7040_search_1_cc_6mm.nii.gz s7040 TC search1 sr group_stats/model_inputs/smooth/7040_search_1_sr_6mm.nii.gz s7040 TC search1 invalid group_stats/model_inputs/smooth/7040_search_1_invalid_6mm.nii.gz s7040 TC search2 baseline group_stats/model_inputs/smooth/7040_search_2_baseline_6mm.nii.gz s7040 TC search2 cc group_stats/model_inputs/smooth/7040_search_2_cc_6mm.nii.gz s7040 TC search2 sr group_stats/model_inputs/smooth/7040_search_2_sr_6mm.nii.gz s7040 TC search2 invalid group_stats/model_inputs/smooth/7040_search_2_invalid_6mm.nii.gz s7040 TC search3 baseline group_stats/model_inputs/smooth/7040_search_3_baseline_6mm.nii.gz s7040 TC search3 cc group_stats/model_inputs/smooth/7040_search_3_cc_6mm.nii.gz s7040 TC search3 sr group_stats/model_inputs/smooth/7040_search_3_sr_6mm.nii.gz s7040 TC search3 invalid group_stats/model_inputs/smooth/7040_search_3_invalid_6mm.nii.gz s7040 TC search4 baseline group_stats/model_inputs/smooth/7040_search_4_baseline_6mm.nii.gz s7040 TC search4 cc group_stats/model_inputs/smooth/7040_search_4_cc_6mm.nii.gz s7040 TC search4 sr group_stats/model_inputs/smooth/7040_search_4_sr_6mm.nii.gz s7040 TC search4 invalid group_stats/model_inputs/smooth/7040_search_4_invalid_6mm.nii.gz s7040 TC search5 baseline group_stats/model_inputs/smooth/7040_search_5_baseline_6mm.nii.gz s7040 TC search5 cc group_stats/model_inputs/smooth/7040_search_5_cc_6mm.nii.gz s7040 TC search5 sr group_stats/model_inputs/smooth/7040_search_5_sr_6mm.nii.gz s7040 TC search5 invalid group_stats/model_inputs/smooth/7040_search_5_invalid_6mm.nii.gz s7040 TC search6 baseline group_stats/model_inputs/smooth/7040_search_6_baseline_6mm.nii.gz s7040 TC search6 cc group_stats/model_inputs/smooth/7040_search_6_cc_6mm.nii.gz s7040 TC search6 sr group_stats/model_inputs/smooth/7040_search_6_sr_6mm.nii.gz s7040 TC search6 invalid group_stats/model_inputs/smooth/7040_search_6_invalid_6mm.nii.gz s7042 TC search1 baseline group_stats/model_inputs/smooth/7042_search_1_baseline_6mm.nii.gz s7042 TC search1 cc group_stats/model_inputs/smooth/7042_search_1_cc_6mm.nii.gz s7042 TC search1 sr group_stats/model_inputs/smooth/7042_search_1_sr_6mm.nii.gz s7042 TC search1 invalid group_stats/model_inputs/smooth/7042_search_1_invalid_6mm.nii.gz s7042 TC search2 baseline group_stats/model_inputs/smooth/7042_search_2_baseline_6mm.nii.gz s7042 TC search2 cc group_stats/model_inputs/smooth/7042_search_2_cc_6mm.nii.gz s7042 TC search2 sr group_stats/model_inputs/smooth/7042_search_2_sr_6mm.nii.gz s7042 TC search2 invalid group_stats/model_inputs/smooth/7042_search_2_invalid_6mm.nii.gz s7042 TC search3 baseline group_stats/model_inputs/smooth/7042_search_3_baseline_6mm.nii.gz s7042 TC search3 cc group_stats/model_inputs/smooth/7042_search_3_cc_6mm.nii.gz s7042 TC search3 sr group_stats/model_inputs/smooth/7042_search_3_sr_6mm.nii.gz s7042 TC search3 invalid group_stats/model_inputs/smooth/7042_search_3_invalid_6mm.nii.gz s7042 TC search4 baseline group_stats/model_inputs/smooth/7042_search_4_baseline_6mm.nii.gz s7042 TC search4 cc group_stats/model_inputs/smooth/7042_search_4_cc_6mm.nii.gz s7042 TC search4 sr group_stats/model_inputs/smooth/7042_search_4_sr_6mm.nii.gz s7042 TC search4 invalid group_stats/model_inputs/smooth/7042_search_4_invalid_6mm.nii.gz s7042 TC search5 baseline group_stats/model_inputs/smooth/7042_search_5_baseline_6mm.nii.gz s7042 TC search5 cc group_stats/model_inputs/smooth/7042_search_5_cc_6mm.nii.gz s7042 TC search5 sr group_stats/model_inputs/smooth/7042_search_5_sr_6mm.nii.gz s7042 TC search5 invalid group_stats/model_inputs/smooth/7042_search_5_invalid_6mm.nii.gz s7042 TC search6 baseline group_stats/model_inputs/smooth/7042_search_6_baseline_6mm.nii.gz s7042 TC search6 cc group_stats/model_inputs/smooth/7042_search_6_cc_6mm.nii.gz s7042 TC search6 sr group_stats/model_inputs/smooth/7042_search_6_sr_6mm.nii.gz s7042 TC search6 invalid group_stats/model_inputs/smooth/7042_search_6_invalid_6mm.nii.gz s7043 TC search1 baseline group_stats/model_inputs/smooth/7043_search_1_baseline_6mm.nii.gz s7043 TC search1 cc group_stats/model_inputs/smooth/7043_search_1_cc_6mm.nii.gz s7043 TC search1 sr group_stats/model_inputs/smooth/7043_search_1_sr_6mm.nii.gz s7043 TC search1 invalid group_stats/model_inputs/smooth/7043_search_1_invalid_6mm.nii.gz s7043 TC search2 baseline group_stats/model_inputs/smooth/7043_search_2_baseline_6mm.nii.gz s7043 TC search2 cc group_stats/model_inputs/smooth/7043_search_2_cc_6mm.nii.gz s7043 TC search2 sr group_stats/model_inputs/smooth/7043_search_2_sr_6mm.nii.gz s7043 TC search2 invalid group_stats/model_inputs/smooth/7043_search_2_invalid_6mm.nii.gz s7043 TC search3 baseline group_stats/model_inputs/smooth/7043_search_3_baseline_6mm.nii.gz s7043 TC search3 cc group_stats/model_inputs/smooth/7043_search_3_cc_6mm.nii.gz s7043 TC search3 sr group_stats/model_inputs/smooth/7043_search_3_sr_6mm.nii.gz s7043 TC search3 invalid group_stats/model_inputs/smooth/7043_search_3_invalid_6mm.nii.gz s7043 TC search4 baseline group_stats/model_inputs/smooth/7043_search_4_baseline_6mm.nii.gz s7043 TC search4 cc group_stats/model_inputs/smooth/7043_search_4_cc_6mm.nii.gz s7043 TC search4 sr group_stats/model_inputs/smooth/7043_search_4_sr_6mm.nii.gz s7043 TC search4 invalid group_stats/model_inputs/smooth/7043_search_4_invalid_6mm.nii.gz s7043 TC search5 baseline group_stats/model_inputs/smooth/7043_search_5_baseline_6mm.nii.gz s7043 TC search5 cc group_stats/model_inputs/smooth/7043_search_5_cc_6mm.nii.gz s7043 TC search5 sr group_stats/model_inputs/smooth/7043_search_5_sr_6mm.nii.gz s7043 TC search5 invalid group_stats/model_inputs/smooth/7043_search_5_invalid_6mm.nii.gz s7043 TC search6 baseline group_stats/model_inputs/smooth/7043_search_6_baseline_6mm.nii.gz s7043 TC search6 cc group_stats/model_inputs/smooth/7043_search_6_cc_6mm.nii.gz s7043 TC search6 sr group_stats/model_inputs/smooth/7043_search_6_sr_6mm.nii.gz s7043 TC search6 invalid group_stats/model_inputs/smooth/7043_search_6_invalid_6mm.nii.gz s7045 TC search1 baseline group_stats/model_inputs/smooth/7045_search_1_baseline_6mm.nii.gz s7045 TC search1 cc group_stats/model_inputs/smooth/7045_search_1_cc_6mm.nii.gz s7045 TC search1 sr group_stats/model_inputs/smooth/7045_search_1_sr_6mm.nii.gz s7045 TC search1 invalid group_stats/model_inputs/smooth/7045_search_1_invalid_6mm.nii.gz s7045 TC search2 baseline group_stats/model_inputs/smooth/7045_search_2_baseline_6mm.nii.gz s7045 TC search2 cc group_stats/model_inputs/smooth/7045_search_2_cc_6mm.nii.gz s7045 TC search2 sr group_stats/model_inputs/smooth/7045_search_2_sr_6mm.nii.gz s7045 TC search2 invalid group_stats/model_inputs/smooth/7045_search_2_invalid_6mm.nii.gz s7045 TC search3 baseline group_stats/model_inputs/smooth/7045_search_3_baseline_6mm.nii.gz s7045 TC search3 cc group_stats/model_inputs/smooth/7045_search_3_cc_6mm.nii.gz s7045 TC search3 sr group_stats/model_inputs/smooth/7045_search_3_sr_6mm.nii.gz s7045 TC search3 invalid group_stats/model_inputs/smooth/7045_search_3_invalid_6mm.nii.gz s7045 TC search4 baseline group_stats/model_inputs/smooth/7045_search_4_baseline_6mm.nii.gz s7045 TC search4 cc group_stats/model_inputs/smooth/7045_search_4_cc_6mm.nii.gz s7045 TC search4 sr group_stats/model_inputs/smooth/7045_search_4_sr_6mm.nii.gz s7045 TC search4 invalid group_stats/model_inputs/smooth/7045_search_4_invalid_6mm.nii.gz s7045 TC search5 baseline group_stats/model_inputs/smooth/7045_search_5_baseline_6mm.nii.gz s7045 TC search5 cc group_stats/model_inputs/smooth/7045_search_5_cc_6mm.nii.gz s7045 TC search5 sr group_stats/model_inputs/smooth/7045_search_5_sr_6mm.nii.gz s7045 TC search5 invalid group_stats/model_inputs/smooth/7045_search_5_invalid_6mm.nii.gz s7045 TC search6 baseline group_stats/model_inputs/smooth/7045_search_6_baseline_6mm.nii.gz s7045 TC search6 cc group_stats/model_inputs/smooth/7045_search_6_cc_6mm.nii.gz s7045 TC search6 sr group_stats/model_inputs/smooth/7045_search_6_sr_6mm.nii.gz s7045 TC search6 invalid group_stats/model_inputs/smooth/7045_search_6_invalid_6mm.nii.gz s7046 TC search1 baseline group_stats/model_inputs/smooth/7046_search_1_baseline_6mm.nii.gz s7046 TC search1 cc group_stats/model_inputs/smooth/7046_search_1_cc_6mm.nii.gz s7046 TC search1 sr group_stats/model_inputs/smooth/7046_search_1_sr_6mm.nii.gz s7046 TC search1 invalid group_stats/model_inputs/smooth/7046_search_1_invalid_6mm.nii.gz s7046 TC search2 baseline group_stats/model_inputs/smooth/7046_search_2_baseline_6mm.nii.gz s7046 TC search2 cc group_stats/model_inputs/smooth/7046_search_2_cc_6mm.nii.gz s7046 TC search2 sr group_stats/model_inputs/smooth/7046_search_2_sr_6mm.nii.gz s7046 TC search2 invalid group_stats/model_inputs/smooth/7046_search_2_invalid_6mm.nii.gz s7046 TC search3 baseline group_stats/model_inputs/smooth/7046_search_3_baseline_6mm.nii.gz s7046 TC search3 cc group_stats/model_inputs/smooth/7046_search_3_cc_6mm.nii.gz s7046 TC search3 sr group_stats/model_inputs/smooth/7046_search_3_sr_6mm.nii.gz s7046 TC search3 invalid group_stats/model_inputs/smooth/7046_search_3_invalid_6mm.nii.gz s7046 TC search4 baseline group_stats/model_inputs/smooth/7046_search_4_baseline_6mm.nii.gz s7046 TC search4 cc group_stats/model_inputs/smooth/7046_search_4_cc_6mm.nii.gz s7046 TC search4 sr group_stats/model_inputs/smooth/7046_search_4_sr_6mm.nii.gz s7046 TC search4 invalid group_stats/model_inputs/smooth/7046_search_4_invalid_6mm.nii.gz s7046 TC search5 baseline group_stats/model_inputs/smooth/7046_search_5_baseline_6mm.nii.gz s7046 TC search5 cc group_stats/model_inputs/smooth/7046_search_5_cc_6mm.nii.gz s7046 TC search5 sr group_stats/model_inputs/smooth/7046_search_5_sr_6mm.nii.gz s7046 TC search5 invalid group_stats/model_inputs/smooth/7046_search_5_invalid_6mm.nii.gz s7046 TC search6 baseline group_stats/model_inputs/smooth/7046_search_6_baseline_6mm.nii.gz s7046 TC search6 cc group_stats/model_inputs/smooth/7046_search_6_cc_6mm.nii.gz s7046 TC search6 sr group_stats/model_inputs/smooth/7046_search_6_sr_6mm.nii.gz s7046 TC search6 invalid group_stats/model_inputs/smooth/7046_search_6_invalid_6mm.nii.gz s7049 TC search1 baseline group_stats/model_inputs/smooth/7049_search_1_baseline_6mm.nii.gz s7049 TC search1 cc group_stats/model_inputs/smooth/7049_search_1_cc_6mm.nii.gz s7049 TC search1 sr group_stats/model_inputs/smooth/7049_search_1_sr_6mm.nii.gz s7049 TC search1 invalid group_stats/model_inputs/smooth/7049_search_1_invalid_6mm.nii.gz s7049 TC search2 baseline group_stats/model_inputs/smooth/7049_search_2_baseline_6mm.nii.gz s7049 TC search2 cc group_stats/model_inputs/smooth/7049_search_2_cc_6mm.nii.gz s7049 TC search2 sr group_stats/model_inputs/smooth/7049_search_2_sr_6mm.nii.gz s7049 TC search2 invalid group_stats/model_inputs/smooth/7049_search_2_invalid_6mm.nii.gz s7049 TC search3 baseline group_stats/model_inputs/smooth/7049_search_3_baseline_6mm.nii.gz s7049 TC search3 cc group_stats/model_inputs/smooth/7049_search_3_cc_6mm.nii.gz s7049 TC search3 sr group_stats/model_inputs/smooth/7049_search_3_sr_6mm.nii.gz s7049 TC search3 invalid group_stats/model_inputs/smooth/7049_search_3_invalid_6mm.nii.gz s7049 TC search4 baseline group_stats/model_inputs/smooth/7049_search_4_baseline_6mm.nii.gz s7049 TC search4 cc group_stats/model_inputs/smooth/7049_search_4_cc_6mm.nii.gz s7049 TC search4 sr group_stats/model_inputs/smooth/7049_search_4_sr_6mm.nii.gz s7049 TC search4 invalid group_stats/model_inputs/smooth/7049_search_4_invalid_6mm.nii.gz s7049 TC search5 baseline group_stats/model_inputs/smooth/7049_search_5_baseline_6mm.nii.gz s7049 TC search5 cc group_stats/model_inputs/smooth/7049_search_5_cc_6mm.nii.gz s7049 TC search5 sr group_stats/model_inputs/smooth/7049_search_5_sr_6mm.nii.gz s7049 TC search5 invalid group_stats/model_inputs/smooth/7049_search_5_invalid_6mm.nii.gz s7049 TC search6 baseline group_stats/model_inputs/smooth/7049_search_6_baseline_6mm.nii.gz s7049 TC search6 cc group_stats/model_inputs/smooth/7049_search_6_cc_6mm.nii.gz s7049 TC search6 sr group_stats/model_inputs/smooth/7049_search_6_sr_6mm.nii.gz s7049 TC search6 invalid group_stats/model_inputs/smooth/7049_search_6_invalid_6mm.nii.gz s7050 TC search1 baseline group_stats/model_inputs/smooth/7050_search_1_baseline_6mm.nii.gz s7050 TC search1 cc group_stats/model_inputs/smooth/7050_search_1_cc_6mm.nii.gz s7050 TC search1 sr group_stats/model_inputs/smooth/7050_search_1_sr_6mm.nii.gz s7050 TC search1 invalid group_stats/model_inputs/smooth/7050_search_1_invalid_6mm.nii.gz s7050 TC search2 baseline group_stats/model_inputs/smooth/7050_search_2_baseline_6mm.nii.gz s7050 TC search2 cc group_stats/model_inputs/smooth/7050_search_2_cc_6mm.nii.gz s7050 TC search2 sr group_stats/model_inputs/smooth/7050_search_2_sr_6mm.nii.gz s7050 TC search2 invalid group_stats/model_inputs/smooth/7050_search_2_invalid_6mm.nii.gz s7050 TC search3 baseline group_stats/model_inputs/smooth/7050_search_3_baseline_6mm.nii.gz s7050 TC search3 cc group_stats/model_inputs/smooth/7050_search_3_cc_6mm.nii.gz s7050 TC search3 sr group_stats/model_inputs/smooth/7050_search_3_sr_6mm.nii.gz s7050 TC search3 invalid group_stats/model_inputs/smooth/7050_search_3_invalid_6mm.nii.gz s7050 TC search4 baseline group_stats/model_inputs/smooth/7050_search_4_baseline_6mm.nii.gz s7050 TC search4 cc group_stats/model_inputs/smooth/7050_search_4_cc_6mm.nii.gz s7050 TC search4 sr group_stats/model_inputs/smooth/7050_search_4_sr_6mm.nii.gz s7050 TC search4 invalid group_stats/model_inputs/smooth/7050_search_4_invalid_6mm.nii.gz s7050 TC search5 baseline group_stats/model_inputs/smooth/7050_search_5_baseline_6mm.nii.gz s7050 TC search5 cc group_stats/model_inputs/smooth/7050_search_5_cc_6mm.nii.gz s7050 TC search5 sr group_stats/model_inputs/smooth/7050_search_5_sr_6mm.nii.gz s7050 TC search5 invalid group_stats/model_inputs/smooth/7050_search_5_invalid_6mm.nii.gz s7050 TC search6 baseline group_stats/model_inputs/smooth/7050_search_6_baseline_6mm.nii.gz s7050 TC search6 cc group_stats/model_inputs/smooth/7050_search_6_cc_6mm.nii.gz s7050 TC search6 sr group_stats/model_inputs/smooth/7050_search_6_sr_6mm.nii.gz s7050 TC search6 invalid group_stats/model_inputs/smooth/7050_search_6_invalid_6mm.nii.gz s7051 TC search1 baseline group_stats/model_inputs/smooth/7051_search_1_baseline_6mm.nii.gz s7051 TC search1 cc group_stats/model_inputs/smooth/7051_search_1_cc_6mm.nii.gz s7051 TC search1 sr group_stats/model_inputs/smooth/7051_search_1_sr_6mm.nii.gz s7051 TC search1 invalid group_stats/model_inputs/smooth/7051_search_1_invalid_6mm.nii.gz s7051 TC search2 baseline group_stats/model_inputs/smooth/7051_search_2_baseline_6mm.nii.gz s7051 TC search2 cc group_stats/model_inputs/smooth/7051_search_2_cc_6mm.nii.gz s7051 TC search2 sr group_stats/model_inputs/smooth/7051_search_2_sr_6mm.nii.gz s7051 TC search2 invalid group_stats/model_inputs/smooth/7051_search_2_invalid_6mm.nii.gz s7051 TC search3 baseline group_stats/model_inputs/smooth/7051_search_3_baseline_6mm.nii.gz s7051 TC search3 cc group_stats/model_inputs/smooth/7051_search_3_cc_6mm.nii.gz s7051 TC search3 sr group_stats/model_inputs/smooth/7051_search_3_sr_6mm.nii.gz s7051 TC search3 invalid group_stats/model_inputs/smooth/7051_search_3_invalid_6mm.nii.gz s7051 TC search4 baseline group_stats/model_inputs/smooth/7051_search_4_baseline_6mm.nii.gz s7051 TC search4 cc group_stats/model_inputs/smooth/7051_search_4_cc_6mm.nii.gz s7051 TC search4 sr group_stats/model_inputs/smooth/7051_search_4_sr_6mm.nii.gz s7051 TC search4 invalid group_stats/model_inputs/smooth/7051_search_4_invalid_6mm.nii.gz s7052 TC search1 baseline group_stats/model_inputs/smooth/7052_search_1_baseline_6mm.nii.gz s7052 TC search1 cc group_stats/model_inputs/smooth/7052_search_1_cc_6mm.nii.gz s7052 TC search1 sr group_stats/model_inputs/smooth/7052_search_1_sr_6mm.nii.gz s7052 TC search1 invalid group_stats/model_inputs/smooth/7052_search_1_invalid_6mm.nii.gz s7052 TC search2 baseline group_stats/model_inputs/smooth/7052_search_2_baseline_6mm.nii.gz s7052 TC search2 cc group_stats/model_inputs/smooth/7052_search_2_cc_6mm.nii.gz s7052 TC search2 sr group_stats/model_inputs/smooth/7052_search_2_sr_6mm.nii.gz s7052 TC search2 invalid group_stats/model_inputs/smooth/7052_search_2_invalid_6mm.nii.gz s7052 TC search3 baseline group_stats/model_inputs/smooth/7052_search_3_baseline_6mm.nii.gz s7052 TC search3 cc group_stats/model_inputs/smooth/7052_search_3_cc_6mm.nii.gz s7052 TC search3 sr group_stats/model_inputs/smooth/7052_search_3_sr_6mm.nii.gz s7052 TC search3 invalid group_stats/model_inputs/smooth/7052_search_3_invalid_6mm.nii.gz s7052 TC search4 baseline group_stats/model_inputs/smooth/7052_search_4_baseline_6mm.nii.gz s7052 TC search4 cc group_stats/model_inputs/smooth/7052_search_4_cc_6mm.nii.gz s7052 TC search4 sr group_stats/model_inputs/smooth/7052_search_4_sr_6mm.nii.gz s7052 TC search4 invalid group_stats/model_inputs/smooth/7052_search_4_invalid_6mm.nii.gz s7052 TC search5 baseline group_stats/model_inputs/smooth/7052_search_5_baseline_6mm.nii.gz s7052 TC search5 cc group_stats/model_inputs/smooth/7052_search_5_cc_6mm.nii.gz s7052 TC search5 sr group_stats/model_inputs/smooth/7052_search_5_sr_6mm.nii.gz s7052 TC search5 invalid group_stats/model_inputs/smooth/7052_search_5_invalid_6mm.nii.gz s7052 TC search6 baseline group_stats/model_inputs/smooth/7052_search_6_baseline_6mm.nii.gz s7052 TC search6 cc group_stats/model_inputs/smooth/7052_search_6_cc_6mm.nii.gz s7052 TC search6 sr group_stats/model_inputs/smooth/7052_search_6_sr_6mm.nii.gz s7052 TC search6 invalid group_stats/model_inputs/smooth/7052_search_6_invalid_6mm.nii.gz s7053 TC search1 baseline group_stats/model_inputs/smooth/7053_search_1_baseline_6mm.nii.gz s7053 TC search1 cc group_stats/model_inputs/smooth/7053_search_1_cc_6mm.nii.gz s7053 TC search1 sr group_stats/model_inputs/smooth/7053_search_1_sr_6mm.nii.gz s7053 TC search1 invalid group_stats/model_inputs/smooth/7053_search_1_invalid_6mm.nii.gz s7053 TC search2 baseline group_stats/model_inputs/smooth/7053_search_2_baseline_6mm.nii.gz s7053 TC search2 cc group_stats/model_inputs/smooth/7053_search_2_cc_6mm.nii.gz s7053 TC search2 sr group_stats/model_inputs/smooth/7053_search_2_sr_6mm.nii.gz s7053 TC search2 invalid group_stats/model_inputs/smooth/7053_search_2_invalid_6mm.nii.gz s7053 TC search3 baseline group_stats/model_inputs/smooth/7053_search_3_baseline_6mm.nii.gz s7053 TC search3 cc group_stats/model_inputs/smooth/7053_search_3_cc_6mm.nii.gz s7053 TC search3 sr group_stats/model_inputs/smooth/7053_search_3_sr_6mm.nii.gz s7053 TC search3 invalid group_stats/model_inputs/smooth/7053_search_3_invalid_6mm.nii.gz s7053 TC search4 baseline group_stats/model_inputs/smooth/7053_search_4_baseline_6mm.nii.gz s7053 TC search4 cc group_stats/model_inputs/smooth/7053_search_4_cc_6mm.nii.gz s7053 TC search4 sr group_stats/model_inputs/smooth/7053_search_4_sr_6mm.nii.gz s7053 TC search4 invalid group_stats/model_inputs/smooth/7053_search_4_invalid_6mm.nii.gz s7053 TC search5 baseline group_stats/model_inputs/smooth/7053_search_5_baseline_6mm.nii.gz s7053 TC search5 cc group_stats/model_inputs/smooth/7053_search_5_cc_6mm.nii.gz s7053 TC search5 sr group_stats/model_inputs/smooth/7053_search_5_sr_6mm.nii.gz s7053 TC search5 invalid group_stats/model_inputs/smooth/7053_search_5_invalid_6mm.nii.gz s7053 TC search6 baseline group_stats/model_inputs/smooth/7053_search_6_baseline_6mm.nii.gz s7053 TC search6 cc group_stats/model_inputs/smooth/7053_search_6_cc_6mm.nii.gz s7053 TC search6 sr group_stats/model_inputs/smooth/7053_search_6_sr_6mm.nii.gz s7053 TC search6 invalid group_stats/model_inputs/smooth/7053_search_6_invalid_6mm.nii.gz s8001 PTSD search1 baseline group_stats/model_inputs/smooth/8001_search_1_baseline_6mm.nii.gz s8001 PTSD search1 cc group_stats/model_inputs/smooth/8001_search_1_cc_6mm.nii.gz s8001 PTSD search1 sr group_stats/model_inputs/smooth/8001_search_1_sr_6mm.nii.gz s8001 PTSD search1 invalid group_stats/model_inputs/smooth/8001_search_1_invalid_6mm.nii.gz s8001 PTSD search2 baseline group_stats/model_inputs/smooth/8001_search_2_baseline_6mm.nii.gz s8001 PTSD search2 cc group_stats/model_inputs/smooth/8001_search_2_cc_6mm.nii.gz s8001 PTSD search2 sr group_stats/model_inputs/smooth/8001_search_2_sr_6mm.nii.gz s8001 PTSD search2 invalid group_stats/model_inputs/smooth/8001_search_2_invalid_6mm.nii.gz s8001 PTSD search3 baseline group_stats/model_inputs/smooth/8001_search_3_baseline_6mm.nii.gz s8001 PTSD search3 cc group_stats/model_inputs/smooth/8001_search_3_cc_6mm.nii.gz s8001 PTSD search3 sr group_stats/model_inputs/smooth/8001_search_3_sr_6mm.nii.gz s8001 PTSD search3 invalid group_stats/model_inputs/smooth/8001_search_3_invalid_6mm.nii.gz s8001 PTSD search4 baseline group_stats/model_inputs/smooth/8001_search_4_baseline_6mm.nii.gz s8001 PTSD search4 cc group_stats/model_inputs/smooth/8001_search_4_cc_6mm.nii.gz s8001 PTSD search4 sr group_stats/model_inputs/smooth/8001_search_4_sr_6mm.nii.gz s8001 PTSD search4 invalid group_stats/model_inputs/smooth/8001_search_4_invalid_6mm.nii.gz s8001 PTSD search5 baseline group_stats/model_inputs/smooth/8001_search_5_baseline_6mm.nii.gz s8001 PTSD search5 cc group_stats/model_inputs/smooth/8001_search_5_cc_6mm.nii.gz s8001 PTSD search5 sr group_stats/model_inputs/smooth/8001_search_5_sr_6mm.nii.gz s8001 PTSD search5 invalid group_stats/model_inputs/smooth/8001_search_5_invalid_6mm.nii.gz s8001 PTSD search6 baseline group_stats/model_inputs/smooth/8001_search_6_baseline_6mm.nii.gz s8001 PTSD search6 cc group_stats/model_inputs/smooth/8001_search_6_cc_6mm.nii.gz s8001 PTSD search6 sr group_stats/model_inputs/smooth/8001_search_6_sr_6mm.nii.gz s8001 PTSD search6 invalid group_stats/model_inputs/smooth/8001_search_6_invalid_6mm.nii.gz s8002 PTSD search1 baseline group_stats/model_inputs/smooth/8002_search_1_baseline_6mm.nii.gz s8002 PTSD search1 cc group_stats/model_inputs/smooth/8002_search_1_cc_6mm.nii.gz s8002 PTSD search1 sr group_stats/model_inputs/smooth/8002_search_1_sr_6mm.nii.gz s8002 PTSD search1 invalid group_stats/model_inputs/smooth/8002_search_1_invalid_6mm.nii.gz s8002 PTSD search2 baseline group_stats/model_inputs/smooth/8002_search_2_baseline_6mm.nii.gz s8002 PTSD search2 cc group_stats/model_inputs/smooth/8002_search_2_cc_6mm.nii.gz s8002 PTSD search2 sr group_stats/model_inputs/smooth/8002_search_2_sr_6mm.nii.gz s8002 PTSD search2 invalid group_stats/model_inputs/smooth/8002_search_2_invalid_6mm.nii.gz s8002 PTSD search3 baseline group_stats/model_inputs/smooth/8002_search_3_baseline_6mm.nii.gz s8002 PTSD search3 cc group_stats/model_inputs/smooth/8002_search_3_cc_6mm.nii.gz s8002 PTSD search3 sr group_stats/model_inputs/smooth/8002_search_3_sr_6mm.nii.gz s8002 PTSD search3 invalid group_stats/model_inputs/smooth/8002_search_3_invalid_6mm.nii.gz s8002 PTSD search4 baseline group_stats/model_inputs/smooth/8002_search_4_baseline_6mm.nii.gz s8002 PTSD search4 cc group_stats/model_inputs/smooth/8002_search_4_cc_6mm.nii.gz s8002 PTSD search4 sr group_stats/model_inputs/smooth/8002_search_4_sr_6mm.nii.gz s8002 PTSD search4 invalid group_stats/model_inputs/smooth/8002_search_4_invalid_6mm.nii.gz s8002 PTSD search5 baseline group_stats/model_inputs/smooth/8002_search_5_baseline_6mm.nii.gz s8002 PTSD search5 cc group_stats/model_inputs/smooth/8002_search_5_cc_6mm.nii.gz s8002 PTSD search5 sr group_stats/model_inputs/smooth/8002_search_5_sr_6mm.nii.gz s8002 PTSD search5 invalid group_stats/model_inputs/smooth/8002_search_5_invalid_6mm.nii.gz s8002 PTSD search6 baseline group_stats/model_inputs/smooth/8002_search_6_baseline_6mm.nii.gz s8002 PTSD search6 cc group_stats/model_inputs/smooth/8002_search_6_cc_6mm.nii.gz s8002 PTSD search6 sr group_stats/model_inputs/smooth/8002_search_6_sr_6mm.nii.gz s8002 PTSD search6 invalid group_stats/model_inputs/smooth/8002_search_6_invalid_6mm.nii.gz s8003 PTSD search1 baseline group_stats/model_inputs/smooth/8003_search_1_baseline_6mm.nii.gz s8003 PTSD search1 cc group_stats/model_inputs/smooth/8003_search_1_cc_6mm.nii.gz s8003 PTSD search1 sr group_stats/model_inputs/smooth/8003_search_1_sr_6mm.nii.gz s8003 PTSD search1 invalid group_stats/model_inputs/smooth/8003_search_1_invalid_6mm.nii.gz s8003 PTSD search2 baseline group_stats/model_inputs/smooth/8003_search_2_baseline_6mm.nii.gz s8003 PTSD search2 cc group_stats/model_inputs/smooth/8003_search_2_cc_6mm.nii.gz s8003 PTSD search2 sr group_stats/model_inputs/smooth/8003_search_2_sr_6mm.nii.gz s8003 PTSD search2 invalid group_stats/model_inputs/smooth/8003_search_2_invalid_6mm.nii.gz s8003 PTSD search4 baseline group_stats/model_inputs/smooth/8003_search_4_baseline_6mm.nii.gz s8003 PTSD search4 cc group_stats/model_inputs/smooth/8003_search_4_cc_6mm.nii.gz s8003 PTSD search4 sr group_stats/model_inputs/smooth/8003_search_4_sr_6mm.nii.gz s8003 PTSD search4 invalid group_stats/model_inputs/smooth/8003_search_4_invalid_6mm.nii.gz s8003 PTSD search5 baseline group_stats/model_inputs/smooth/8003_search_5_baseline_6mm.nii.gz s8003 PTSD search5 cc group_stats/model_inputs/smooth/8003_search_5_cc_6mm.nii.gz s8003 PTSD search5 sr group_stats/model_inputs/smooth/8003_search_5_sr_6mm.nii.gz s8003 PTSD search5 invalid group_stats/model_inputs/smooth/8003_search_5_invalid_6mm.nii.gz s8003 PTSD search6 baseline group_stats/model_inputs/smooth/8003_search_6_baseline_6mm.nii.gz s8003 PTSD search6 cc group_stats/model_inputs/smooth/8003_search_6_cc_6mm.nii.gz s8003 PTSD search6 sr group_stats/model_inputs/smooth/8003_search_6_sr_6mm.nii.gz s8003 PTSD search6 invalid group_stats/model_inputs/smooth/8003_search_6_invalid_6mm.nii.gz s8005 PTSD search2 baseline group_stats/model_inputs/smooth/8005_search_2_baseline_6mm.nii.gz s8005 PTSD search2 cc group_stats/model_inputs/smooth/8005_search_2_cc_6mm.nii.gz s8005 PTSD search2 sr group_stats/model_inputs/smooth/8005_search_2_sr_6mm.nii.gz s8005 PTSD search2 invalid group_stats/model_inputs/smooth/8005_search_2_invalid_6mm.nii.gz s8009 PTSD search1 baseline group_stats/model_inputs/smooth/8009_search_1_baseline_6mm.nii.gz s8009 PTSD search1 cc group_stats/model_inputs/smooth/8009_search_1_cc_6mm.nii.gz s8009 PTSD search1 sr group_stats/model_inputs/smooth/8009_search_1_sr_6mm.nii.gz s8009 PTSD search1 invalid group_stats/model_inputs/smooth/8009_search_1_invalid_6mm.nii.gz s8009 PTSD search2 baseline group_stats/model_inputs/smooth/8009_search_2_baseline_6mm.nii.gz s8009 PTSD search2 cc group_stats/model_inputs/smooth/8009_search_2_cc_6mm.nii.gz s8009 PTSD search2 sr group_stats/model_inputs/smooth/8009_search_2_sr_6mm.nii.gz s8009 PTSD search2 invalid group_stats/model_inputs/smooth/8009_search_2_invalid_6mm.nii.gz s8009 PTSD search3 baseline group_stats/model_inputs/smooth/8009_search_3_baseline_6mm.nii.gz s8009 PTSD search3 cc group_stats/model_inputs/smooth/8009_search_3_cc_6mm.nii.gz s8009 PTSD search3 sr group_stats/model_inputs/smooth/8009_search_3_sr_6mm.nii.gz s8009 PTSD search3 invalid group_stats/model_inputs/smooth/8009_search_3_invalid_6mm.nii.gz s8009 PTSD search4 baseline group_stats/model_inputs/smooth/8009_search_4_baseline_6mm.nii.gz s8009 PTSD search4 cc group_stats/model_inputs/smooth/8009_search_4_cc_6mm.nii.gz s8009 PTSD search4 sr group_stats/model_inputs/smooth/8009_search_4_sr_6mm.nii.gz s8009 PTSD search4 invalid group_stats/model_inputs/smooth/8009_search_4_invalid_6mm.nii.gz s8009 PTSD search5 baseline group_stats/model_inputs/smooth/8009_search_5_baseline_6mm.nii.gz s8009 PTSD search5 cc group_stats/model_inputs/smooth/8009_search_5_cc_6mm.nii.gz s8009 PTSD search5 sr group_stats/model_inputs/smooth/8009_search_5_sr_6mm.nii.gz s8009 PTSD search5 invalid group_stats/model_inputs/smooth/8009_search_5_invalid_6mm.nii.gz s8009 PTSD search6 baseline group_stats/model_inputs/smooth/8009_search_6_baseline_6mm.nii.gz s8009 PTSD search6 cc group_stats/model_inputs/smooth/8009_search_6_cc_6mm.nii.gz s8009 PTSD search6 sr group_stats/model_inputs/smooth/8009_search_6_sr_6mm.nii.gz s8009 PTSD search6 invalid group_stats/model_inputs/smooth/8009_search_6_invalid_6mm.nii.gz s8011 PTSD search1 baseline group_stats/model_inputs/smooth/8011_search_1_baseline_6mm.nii.gz s8011 PTSD search1 cc group_stats/model_inputs/smooth/8011_search_1_cc_6mm.nii.gz s8011 PTSD search1 sr group_stats/model_inputs/smooth/8011_search_1_sr_6mm.nii.gz s8011 PTSD search1 invalid group_stats/model_inputs/smooth/8011_search_1_invalid_6mm.nii.gz s8011 PTSD search2 baseline group_stats/model_inputs/smooth/8011_search_2_baseline_6mm.nii.gz s8011 PTSD search2 cc group_stats/model_inputs/smooth/8011_search_2_cc_6mm.nii.gz s8011 PTSD search2 sr group_stats/model_inputs/smooth/8011_search_2_sr_6mm.nii.gz s8011 PTSD search2 invalid group_stats/model_inputs/smooth/8011_search_2_invalid_6mm.nii.gz s8011 PTSD search3 baseline group_stats/model_inputs/smooth/8011_search_3_baseline_6mm.nii.gz s8011 PTSD search3 cc group_stats/model_inputs/smooth/8011_search_3_cc_6mm.nii.gz s8011 PTSD search3 sr group_stats/model_inputs/smooth/8011_search_3_sr_6mm.nii.gz s8011 PTSD search3 invalid group_stats/model_inputs/smooth/8011_search_3_invalid_6mm.nii.gz s8011 PTSD search4 baseline group_stats/model_inputs/smooth/8011_search_4_baseline_6mm.nii.gz s8011 PTSD search4 cc group_stats/model_inputs/smooth/8011_search_4_cc_6mm.nii.gz s8011 PTSD search4 sr group_stats/model_inputs/smooth/8011_search_4_sr_6mm.nii.gz s8011 PTSD search4 invalid group_stats/model_inputs/smooth/8011_search_4_invalid_6mm.nii.gz s8011 PTSD search5 baseline group_stats/model_inputs/smooth/8011_search_5_baseline_6mm.nii.gz s8011 PTSD search5 cc group_stats/model_inputs/smooth/8011_search_5_cc_6mm.nii.gz s8011 PTSD search5 sr group_stats/model_inputs/smooth/8011_search_5_sr_6mm.nii.gz s8011 PTSD search5 invalid group_stats/model_inputs/smooth/8011_search_5_invalid_6mm.nii.gz s8011 PTSD search6 baseline group_stats/model_inputs/smooth/8011_search_6_baseline_6mm.nii.gz s8011 PTSD search6 cc group_stats/model_inputs/smooth/8011_search_6_cc_6mm.nii.gz s8011 PTSD search6 sr group_stats/model_inputs/smooth/8011_search_6_sr_6mm.nii.gz s8011 PTSD search6 invalid group_stats/model_inputs/smooth/8011_search_6_invalid_6mm.nii.gz s8012 PTSD search1 baseline group_stats/model_inputs/smooth/8012_search_1_baseline_6mm.nii.gz s8012 PTSD search1 cc group_stats/model_inputs/smooth/8012_search_1_cc_6mm.nii.gz s8012 PTSD search1 sr group_stats/model_inputs/smooth/8012_search_1_sr_6mm.nii.gz s8012 PTSD search1 invalid group_stats/model_inputs/smooth/8012_search_1_invalid_6mm.nii.gz s8012 PTSD search2 baseline group_stats/model_inputs/smooth/8012_search_2_baseline_6mm.nii.gz s8012 PTSD search2 cc group_stats/model_inputs/smooth/8012_search_2_cc_6mm.nii.gz s8012 PTSD search2 sr group_stats/model_inputs/smooth/8012_search_2_sr_6mm.nii.gz s8012 PTSD search2 invalid group_stats/model_inputs/smooth/8012_search_2_invalid_6mm.nii.gz s8012 PTSD search3 baseline group_stats/model_inputs/smooth/8012_search_3_baseline_6mm.nii.gz s8012 PTSD search3 cc group_stats/model_inputs/smooth/8012_search_3_cc_6mm.nii.gz s8012 PTSD search3 sr group_stats/model_inputs/smooth/8012_search_3_sr_6mm.nii.gz s8012 PTSD search3 invalid group_stats/model_inputs/smooth/8012_search_3_invalid_6mm.nii.gz s8012 PTSD search4 baseline group_stats/model_inputs/smooth/8012_search_4_baseline_6mm.nii.gz s8012 PTSD search4 cc group_stats/model_inputs/smooth/8012_search_4_cc_6mm.nii.gz s8012 PTSD search4 sr group_stats/model_inputs/smooth/8012_search_4_sr_6mm.nii.gz s8012 PTSD search4 invalid group_stats/model_inputs/smooth/8012_search_4_invalid_6mm.nii.gz s8012 PTSD search5 baseline group_stats/model_inputs/smooth/8012_search_5_baseline_6mm.nii.gz s8012 PTSD search5 cc group_stats/model_inputs/smooth/8012_search_5_cc_6mm.nii.gz s8012 PTSD search5 sr group_stats/model_inputs/smooth/8012_search_5_sr_6mm.nii.gz s8012 PTSD search5 invalid group_stats/model_inputs/smooth/8012_search_5_invalid_6mm.nii.gz s8012 PTSD search6 baseline group_stats/model_inputs/smooth/8012_search_6_baseline_6mm.nii.gz s8012 PTSD search6 cc group_stats/model_inputs/smooth/8012_search_6_cc_6mm.nii.gz s8012 PTSD search6 sr group_stats/model_inputs/smooth/8012_search_6_sr_6mm.nii.gz s8012 PTSD search6 invalid group_stats/model_inputs/smooth/8012_search_6_invalid_6mm.nii.gz s8013 PTSD search1 baseline group_stats/model_inputs/smooth/8013_search_1_baseline_6mm.nii.gz s8013 PTSD search1 cc group_stats/model_inputs/smooth/8013_search_1_cc_6mm.nii.gz s8013 PTSD search1 sr group_stats/model_inputs/smooth/8013_search_1_sr_6mm.nii.gz s8013 PTSD search1 invalid group_stats/model_inputs/smooth/8013_search_1_invalid_6mm.nii.gz s8013 PTSD search2 baseline group_stats/model_inputs/smooth/8013_search_2_baseline_6mm.nii.gz s8013 PTSD search2 cc group_stats/model_inputs/smooth/8013_search_2_cc_6mm.nii.gz s8013 PTSD search2 sr group_stats/model_inputs/smooth/8013_search_2_sr_6mm.nii.gz s8013 PTSD search2 invalid group_stats/model_inputs/smooth/8013_search_2_invalid_6mm.nii.gz s8013 PTSD search3 baseline group_stats/model_inputs/smooth/8013_search_3_baseline_6mm.nii.gz s8013 PTSD search3 cc group_stats/model_inputs/smooth/8013_search_3_cc_6mm.nii.gz s8013 PTSD search3 sr group_stats/model_inputs/smooth/8013_search_3_sr_6mm.nii.gz s8013 PTSD search3 invalid group_stats/model_inputs/smooth/8013_search_3_invalid_6mm.nii.gz s8013 PTSD search4 baseline group_stats/model_inputs/smooth/8013_search_4_baseline_6mm.nii.gz s8013 PTSD search4 cc group_stats/model_inputs/smooth/8013_search_4_cc_6mm.nii.gz s8013 PTSD search4 sr group_stats/model_inputs/smooth/8013_search_4_sr_6mm.nii.gz s8013 PTSD search4 invalid group_stats/model_inputs/smooth/8013_search_4_invalid_6mm.nii.gz s8013 PTSD search5 baseline group_stats/model_inputs/smooth/8013_search_5_baseline_6mm.nii.gz s8013 PTSD search5 cc group_stats/model_inputs/smooth/8013_search_5_cc_6mm.nii.gz s8013 PTSD search5 sr group_stats/model_inputs/smooth/8013_search_5_sr_6mm.nii.gz s8013 PTSD search5 invalid group_stats/model_inputs/smooth/8013_search_5_invalid_6mm.nii.gz s8013 PTSD search6 baseline group_stats/model_inputs/smooth/8013_search_6_baseline_6mm.nii.gz s8013 PTSD search6 cc group_stats/model_inputs/smooth/8013_search_6_cc_6mm.nii.gz s8013 PTSD search6 sr group_stats/model_inputs/smooth/8013_search_6_sr_6mm.nii.gz s8013 PTSD search6 invalid group_stats/model_inputs/smooth/8013_search_6_invalid_6mm.nii.gz s8014 PTSD search1 baseline group_stats/model_inputs/smooth/8014_search_1_baseline_6mm.nii.gz s8014 PTSD search1 cc group_stats/model_inputs/smooth/8014_search_1_cc_6mm.nii.gz s8014 PTSD search1 sr group_stats/model_inputs/smooth/8014_search_1_sr_6mm.nii.gz s8014 PTSD search1 invalid group_stats/model_inputs/smooth/8014_search_1_invalid_6mm.nii.gz s8014 PTSD search2 baseline group_stats/model_inputs/smooth/8014_search_2_baseline_6mm.nii.gz s8014 PTSD search2 cc group_stats/model_inputs/smooth/8014_search_2_cc_6mm.nii.gz s8014 PTSD search2 sr group_stats/model_inputs/smooth/8014_search_2_sr_6mm.nii.gz s8014 PTSD search2 invalid group_stats/model_inputs/smooth/8014_search_2_invalid_6mm.nii.gz s8014 PTSD search3 baseline group_stats/model_inputs/smooth/8014_search_3_baseline_6mm.nii.gz s8014 PTSD search3 cc group_stats/model_inputs/smooth/8014_search_3_cc_6mm.nii.gz s8014 PTSD search3 sr group_stats/model_inputs/smooth/8014_search_3_sr_6mm.nii.gz s8014 PTSD search3 invalid group_stats/model_inputs/smooth/8014_search_3_invalid_6mm.nii.gz s8014 PTSD search4 baseline group_stats/model_inputs/smooth/8014_search_4_baseline_6mm.nii.gz s8014 PTSD search4 cc group_stats/model_inputs/smooth/8014_search_4_cc_6mm.nii.gz s8014 PTSD search4 sr group_stats/model_inputs/smooth/8014_search_4_sr_6mm.nii.gz s8014 PTSD search4 invalid group_stats/model_inputs/smooth/8014_search_4_invalid_6mm.nii.gz s8014 PTSD search5 baseline group_stats/model_inputs/smooth/8014_search_5_baseline_6mm.nii.gz s8014 PTSD search5 cc group_stats/model_inputs/smooth/8014_search_5_cc_6mm.nii.gz s8014 PTSD search5 sr group_stats/model_inputs/smooth/8014_search_5_sr_6mm.nii.gz s8014 PTSD search5 invalid group_stats/model_inputs/smooth/8014_search_5_invalid_6mm.nii.gz s8017 PTSD search1 baseline group_stats/model_inputs/smooth/8017_search_1_baseline_6mm.nii.gz s8017 PTSD search1 cc group_stats/model_inputs/smooth/8017_search_1_cc_6mm.nii.gz s8017 PTSD search1 sr group_stats/model_inputs/smooth/8017_search_1_sr_6mm.nii.gz s8017 PTSD search1 invalid group_stats/model_inputs/smooth/8017_search_1_invalid_6mm.nii.gz s8017 PTSD search2 baseline group_stats/model_inputs/smooth/8017_search_2_baseline_6mm.nii.gz s8017 PTSD search2 cc group_stats/model_inputs/smooth/8017_search_2_cc_6mm.nii.gz s8017 PTSD search2 sr group_stats/model_inputs/smooth/8017_search_2_sr_6mm.nii.gz s8017 PTSD search2 invalid group_stats/model_inputs/smooth/8017_search_2_invalid_6mm.nii.gz s8017 PTSD search3 baseline group_stats/model_inputs/smooth/8017_search_3_baseline_6mm.nii.gz s8017 PTSD search3 cc group_stats/model_inputs/smooth/8017_search_3_cc_6mm.nii.gz s8017 PTSD search3 sr group_stats/model_inputs/smooth/8017_search_3_sr_6mm.nii.gz s8017 PTSD search3 invalid group_stats/model_inputs/smooth/8017_search_3_invalid_6mm.nii.gz s8017 PTSD search4 baseline group_stats/model_inputs/smooth/8017_search_4_baseline_6mm.nii.gz s8017 PTSD search4 cc group_stats/model_inputs/smooth/8017_search_4_cc_6mm.nii.gz s8017 PTSD search4 sr group_stats/model_inputs/smooth/8017_search_4_sr_6mm.nii.gz s8017 PTSD search4 invalid group_stats/model_inputs/smooth/8017_search_4_invalid_6mm.nii.gz s8017 PTSD search5 baseline group_stats/model_inputs/smooth/8017_search_5_baseline_6mm.nii.gz s8017 PTSD search5 cc group_stats/model_inputs/smooth/8017_search_5_cc_6mm.nii.gz s8017 PTSD search5 sr group_stats/model_inputs/smooth/8017_search_5_sr_6mm.nii.gz s8017 PTSD search5 invalid group_stats/model_inputs/smooth/8017_search_5_invalid_6mm.nii.gz s8017 PTSD search6 baseline group_stats/model_inputs/smooth/8017_search_6_baseline_6mm.nii.gz s8017 PTSD search6 cc group_stats/model_inputs/smooth/8017_search_6_cc_6mm.nii.gz s8017 PTSD search6 sr group_stats/model_inputs/smooth/8017_search_6_sr_6mm.nii.gz s8017 PTSD search6 invalid group_stats/model_inputs/smooth/8017_search_6_invalid_6mm.nii.gz s8019 PTSD search1 baseline group_stats/model_inputs/smooth/8019_search_1_baseline_6mm.nii.gz s8019 PTSD search1 cc group_stats/model_inputs/smooth/8019_search_1_cc_6mm.nii.gz s8019 PTSD search1 sr group_stats/model_inputs/smooth/8019_search_1_sr_6mm.nii.gz s8019 PTSD search1 invalid group_stats/model_inputs/smooth/8019_search_1_invalid_6mm.nii.gz s8019 PTSD search2 baseline group_stats/model_inputs/smooth/8019_search_2_baseline_6mm.nii.gz s8019 PTSD search2 cc group_stats/model_inputs/smooth/8019_search_2_cc_6mm.nii.gz s8019 PTSD search2 sr group_stats/model_inputs/smooth/8019_search_2_sr_6mm.nii.gz s8019 PTSD search2 invalid group_stats/model_inputs/smooth/8019_search_2_invalid_6mm.nii.gz s8019 PTSD search3 baseline group_stats/model_inputs/smooth/8019_search_3_baseline_6mm.nii.gz s8019 PTSD search3 cc group_stats/model_inputs/smooth/8019_search_3_cc_6mm.nii.gz s8019 PTSD search3 sr group_stats/model_inputs/smooth/8019_search_3_sr_6mm.nii.gz s8019 PTSD search3 invalid group_stats/model_inputs/smooth/8019_search_3_invalid_6mm.nii.gz s8019 PTSD search4 baseline group_stats/model_inputs/smooth/8019_search_4_baseline_6mm.nii.gz s8019 PTSD search4 cc group_stats/model_inputs/smooth/8019_search_4_cc_6mm.nii.gz s8019 PTSD search4 sr group_stats/model_inputs/smooth/8019_search_4_sr_6mm.nii.gz s8019 PTSD search4 invalid group_stats/model_inputs/smooth/8019_search_4_invalid_6mm.nii.gz s8019 PTSD search5 baseline group_stats/model_inputs/smooth/8019_search_5_baseline_6mm.nii.gz s8019 PTSD search5 cc group_stats/model_inputs/smooth/8019_search_5_cc_6mm.nii.gz s8019 PTSD search5 sr group_stats/model_inputs/smooth/8019_search_5_sr_6mm.nii.gz s8019 PTSD search5 invalid group_stats/model_inputs/smooth/8019_search_5_invalid_6mm.nii.gz s8019 PTSD search6 baseline group_stats/model_inputs/smooth/8019_search_6_baseline_6mm.nii.gz s8019 PTSD search6 cc group_stats/model_inputs/smooth/8019_search_6_cc_6mm.nii.gz s8019 PTSD search6 sr group_stats/model_inputs/smooth/8019_search_6_sr_6mm.nii.gz s8019 PTSD search6 invalid group_stats/model_inputs/smooth/8019_search_6_invalid_6mm.nii.gz s8020 PTSD search1 baseline group_stats/model_inputs/smooth/8020_search_1_baseline_6mm.nii.gz s8020 PTSD search1 cc group_stats/model_inputs/smooth/8020_search_1_cc_6mm.nii.gz s8020 PTSD search1 sr group_stats/model_inputs/smooth/8020_search_1_sr_6mm.nii.gz s8020 PTSD search1 invalid group_stats/model_inputs/smooth/8020_search_1_invalid_6mm.nii.gz s8020 PTSD search2 baseline group_stats/model_inputs/smooth/8020_search_2_baseline_6mm.nii.gz s8020 PTSD search2 cc group_stats/model_inputs/smooth/8020_search_2_cc_6mm.nii.gz s8020 PTSD search2 sr group_stats/model_inputs/smooth/8020_search_2_sr_6mm.nii.gz s8020 PTSD search2 invalid group_stats/model_inputs/smooth/8020_search_2_invalid_6mm.nii.gz s8020 PTSD search3 baseline group_stats/model_inputs/smooth/8020_search_3_baseline_6mm.nii.gz s8020 PTSD search3 cc group_stats/model_inputs/smooth/8020_search_3_cc_6mm.nii.gz s8020 PTSD search3 sr group_stats/model_inputs/smooth/8020_search_3_sr_6mm.nii.gz s8020 PTSD search3 invalid group_stats/model_inputs/smooth/8020_search_3_invalid_6mm.nii.gz s8020 PTSD search4 baseline group_stats/model_inputs/smooth/8020_search_4_baseline_6mm.nii.gz s8020 PTSD search4 cc group_stats/model_inputs/smooth/8020_search_4_cc_6mm.nii.gz s8020 PTSD search4 sr group_stats/model_inputs/smooth/8020_search_4_sr_6mm.nii.gz s8020 PTSD search4 invalid group_stats/model_inputs/smooth/8020_search_4_invalid_6mm.nii.gz s8020 PTSD search5 baseline group_stats/model_inputs/smooth/8020_search_5_baseline_6mm.nii.gz s8020 PTSD search5 cc group_stats/model_inputs/smooth/8020_search_5_cc_6mm.nii.gz s8020 PTSD search5 sr group_stats/model_inputs/smooth/8020_search_5_sr_6mm.nii.gz s8020 PTSD search5 invalid group_stats/model_inputs/smooth/8020_search_5_invalid_6mm.nii.gz s8020 PTSD search6 baseline group_stats/model_inputs/smooth/8020_search_6_baseline_6mm.nii.gz s8020 PTSD search6 cc group_stats/model_inputs/smooth/8020_search_6_cc_6mm.nii.gz s8020 PTSD search6 sr group_stats/model_inputs/smooth/8020_search_6_sr_6mm.nii.gz s8020 PTSD search6 invalid group_stats/model_inputs/smooth/8020_search_6_invalid_6mm.nii.gz s8022 PTSD search1 baseline group_stats/model_inputs/smooth/8022_search_1_baseline_6mm.nii.gz s8022 PTSD search1 cc group_stats/model_inputs/smooth/8022_search_1_cc_6mm.nii.gz s8022 PTSD search1 sr group_stats/model_inputs/smooth/8022_search_1_sr_6mm.nii.gz s8022 PTSD search1 invalid group_stats/model_inputs/smooth/8022_search_1_invalid_6mm.nii.gz s8022 PTSD search2 baseline group_stats/model_inputs/smooth/8022_search_2_baseline_6mm.nii.gz s8022 PTSD search2 cc group_stats/model_inputs/smooth/8022_search_2_cc_6mm.nii.gz s8022 PTSD search2 sr group_stats/model_inputs/smooth/8022_search_2_sr_6mm.nii.gz s8022 PTSD search2 invalid group_stats/model_inputs/smooth/8022_search_2_invalid_6mm.nii.gz s8022 PTSD search3 baseline group_stats/model_inputs/smooth/8022_search_3_baseline_6mm.nii.gz s8022 PTSD search3 cc group_stats/model_inputs/smooth/8022_search_3_cc_6mm.nii.gz s8022 PTSD search3 sr group_stats/model_inputs/smooth/8022_search_3_sr_6mm.nii.gz s8022 PTSD search3 invalid group_stats/model_inputs/smooth/8022_search_3_invalid_6mm.nii.gz s8022 PTSD search4 baseline group_stats/model_inputs/smooth/8022_search_4_baseline_6mm.nii.gz s8022 PTSD search4 cc group_stats/model_inputs/smooth/8022_search_4_cc_6mm.nii.gz s8022 PTSD search4 sr group_stats/model_inputs/smooth/8022_search_4_sr_6mm.nii.gz s8022 PTSD search4 invalid group_stats/model_inputs/smooth/8022_search_4_invalid_6mm.nii.gz s8022 PTSD search5 baseline group_stats/model_inputs/smooth/8022_search_5_baseline_6mm.nii.gz s8022 PTSD search5 cc group_stats/model_inputs/smooth/8022_search_5_cc_6mm.nii.gz s8022 PTSD search5 sr group_stats/model_inputs/smooth/8022_search_5_sr_6mm.nii.gz s8022 PTSD search5 invalid group_stats/model_inputs/smooth/8022_search_5_invalid_6mm.nii.gz s8022 PTSD search6 baseline group_stats/model_inputs/smooth/8022_search_6_baseline_6mm.nii.gz s8022 PTSD search6 cc group_stats/model_inputs/smooth/8022_search_6_cc_6mm.nii.gz s8022 PTSD search6 sr group_stats/model_inputs/smooth/8022_search_6_sr_6mm.nii.gz s8022 PTSD search6 invalid group_stats/model_inputs/smooth/8022_search_6_invalid_6mm.nii.gz s8024 PTSD search1 baseline group_stats/model_inputs/smooth/8024_search_1_baseline_6mm.nii.gz s8024 PTSD search1 cc group_stats/model_inputs/smooth/8024_search_1_cc_6mm.nii.gz s8024 PTSD search1 sr group_stats/model_inputs/smooth/8024_search_1_sr_6mm.nii.gz s8024 PTSD search1 invalid group_stats/model_inputs/smooth/8024_search_1_invalid_6mm.nii.gz s8024 PTSD search2 baseline group_stats/model_inputs/smooth/8024_search_2_baseline_6mm.nii.gz s8024 PTSD search2 cc group_stats/model_inputs/smooth/8024_search_2_cc_6mm.nii.gz s8024 PTSD search2 sr group_stats/model_inputs/smooth/8024_search_2_sr_6mm.nii.gz s8024 PTSD search2 invalid group_stats/model_inputs/smooth/8024_search_2_invalid_6mm.nii.gz s8024 PTSD search3 baseline group_stats/model_inputs/smooth/8024_search_3_baseline_6mm.nii.gz s8024 PTSD search3 cc group_stats/model_inputs/smooth/8024_search_3_cc_6mm.nii.gz s8024 PTSD search3 sr group_stats/model_inputs/smooth/8024_search_3_sr_6mm.nii.gz s8024 PTSD search3 invalid group_stats/model_inputs/smooth/8024_search_3_invalid_6mm.nii.gz s8024 PTSD search4 baseline group_stats/model_inputs/smooth/8024_search_4_baseline_6mm.nii.gz s8024 PTSD search4 cc group_stats/model_inputs/smooth/8024_search_4_cc_6mm.nii.gz s8024 PTSD search4 sr group_stats/model_inputs/smooth/8024_search_4_sr_6mm.nii.gz s8024 PTSD search4 invalid group_stats/model_inputs/smooth/8024_search_4_invalid_6mm.nii.gz s8024 PTSD search5 baseline group_stats/model_inputs/smooth/8024_search_5_baseline_6mm.nii.gz s8024 PTSD search5 cc group_stats/model_inputs/smooth/8024_search_5_cc_6mm.nii.gz s8024 PTSD search5 sr group_stats/model_inputs/smooth/8024_search_5_sr_6mm.nii.gz s8024 PTSD search5 invalid group_stats/model_inputs/smooth/8024_search_5_invalid_6mm.nii.gz s8024 PTSD search6 baseline group_stats/model_inputs/smooth/8024_search_6_baseline_6mm.nii.gz s8024 PTSD search6 cc group_stats/model_inputs/smooth/8024_search_6_cc_6mm.nii.gz s8024 PTSD search6 sr group_stats/model_inputs/smooth/8024_search_6_sr_6mm.nii.gz s8024 PTSD search6 invalid group_stats/model_inputs/smooth/8024_search_6_invalid_6mm.nii.gz s8026 PTSD search1 baseline group_stats/model_inputs/smooth/8026_search_1_baseline_6mm.nii.gz s8026 PTSD search1 cc group_stats/model_inputs/smooth/8026_search_1_cc_6mm.nii.gz s8026 PTSD search1 sr group_stats/model_inputs/smooth/8026_search_1_sr_6mm.nii.gz s8026 PTSD search1 invalid group_stats/model_inputs/smooth/8026_search_1_invalid_6mm.nii.gz s8026 PTSD search2 baseline group_stats/model_inputs/smooth/8026_search_2_baseline_6mm.nii.gz s8026 PTSD search2 cc group_stats/model_inputs/smooth/8026_search_2_cc_6mm.nii.gz s8026 PTSD search2 sr group_stats/model_inputs/smooth/8026_search_2_sr_6mm.nii.gz s8026 PTSD search2 invalid group_stats/model_inputs/smooth/8026_search_2_invalid_6mm.nii.gz s8026 PTSD search3 baseline group_stats/model_inputs/smooth/8026_search_3_baseline_6mm.nii.gz s8026 PTSD search3 cc group_stats/model_inputs/smooth/8026_search_3_cc_6mm.nii.gz s8026 PTSD search3 sr group_stats/model_inputs/smooth/8026_search_3_sr_6mm.nii.gz s8026 PTSD search3 invalid group_stats/model_inputs/smooth/8026_search_3_invalid_6mm.nii.gz s8026 PTSD search4 baseline group_stats/model_inputs/smooth/8026_search_4_baseline_6mm.nii.gz s8026 PTSD search4 cc group_stats/model_inputs/smooth/8026_search_4_cc_6mm.nii.gz s8026 PTSD search4 sr group_stats/model_inputs/smooth/8026_search_4_sr_6mm.nii.gz s8026 PTSD search4 invalid group_stats/model_inputs/smooth/8026_search_4_invalid_6mm.nii.gz s8026 PTSD search5 baseline group_stats/model_inputs/smooth/8026_search_5_baseline_6mm.nii.gz s8026 PTSD search5 cc group_stats/model_inputs/smooth/8026_search_5_cc_6mm.nii.gz s8026 PTSD search5 sr group_stats/model_inputs/smooth/8026_search_5_sr_6mm.nii.gz s8026 PTSD search5 invalid group_stats/model_inputs/smooth/8026_search_5_invalid_6mm.nii.gz s8026 PTSD search6 baseline group_stats/model_inputs/smooth/8026_search_6_baseline_6mm.nii.gz s8026 PTSD search6 cc group_stats/model_inputs/smooth/8026_search_6_cc_6mm.nii.gz s8026 PTSD search6 sr group_stats/model_inputs/smooth/8026_search_6_sr_6mm.nii.gz s8026 PTSD search6 invalid group_stats/model_inputs/smooth/8026_search_6_invalid_6mm.nii.gz s8027 PTSD search1 baseline group_stats/model_inputs/smooth/8027_search_1_baseline_6mm.nii.gz s8027 PTSD search1 cc group_stats/model_inputs/smooth/8027_search_1_cc_6mm.nii.gz s8027 PTSD search1 sr group_stats/model_inputs/smooth/8027_search_1_sr_6mm.nii.gz s8027 PTSD search1 invalid group_stats/model_inputs/smooth/8027_search_1_invalid_6mm.nii.gz s8027 PTSD search2 baseline group_stats/model_inputs/smooth/8027_search_2_baseline_6mm.nii.gz s8027 PTSD search2 cc group_stats/model_inputs/smooth/8027_search_2_cc_6mm.nii.gz s8027 PTSD search2 sr group_stats/model_inputs/smooth/8027_search_2_sr_6mm.nii.gz s8027 PTSD search2 invalid group_stats/model_inputs/smooth/8027_search_2_invalid_6mm.nii.gz s8027 PTSD search3 baseline group_stats/model_inputs/smooth/8027_search_3_baseline_6mm.nii.gz s8027 PTSD search3 cc group_stats/model_inputs/smooth/8027_search_3_cc_6mm.nii.gz s8027 PTSD search3 sr group_stats/model_inputs/smooth/8027_search_3_sr_6mm.nii.gz s8027 PTSD search3 invalid group_stats/model_inputs/smooth/8027_search_3_invalid_6mm.nii.gz s8027 PTSD search4 baseline group_stats/model_inputs/smooth/8027_search_4_baseline_6mm.nii.gz s8027 PTSD search4 cc group_stats/model_inputs/smooth/8027_search_4_cc_6mm.nii.gz s8027 PTSD search4 sr group_stats/model_inputs/smooth/8027_search_4_sr_6mm.nii.gz s8027 PTSD search4 invalid group_stats/model_inputs/smooth/8027_search_4_invalid_6mm.nii.gz s8027 PTSD search5 baseline group_stats/model_inputs/smooth/8027_search_5_baseline_6mm.nii.gz s8027 PTSD search5 cc group_stats/model_inputs/smooth/8027_search_5_cc_6mm.nii.gz s8027 PTSD search5 sr group_stats/model_inputs/smooth/8027_search_5_sr_6mm.nii.gz s8027 PTSD search5 invalid group_stats/model_inputs/smooth/8027_search_5_invalid_6mm.nii.gz s8027 PTSD search6 baseline group_stats/model_inputs/smooth/8027_search_6_baseline_6mm.nii.gz s8027 PTSD search6 cc group_stats/model_inputs/smooth/8027_search_6_cc_6mm.nii.gz s8027 PTSD search6 sr group_stats/model_inputs/smooth/8027_search_6_sr_6mm.nii.gz s8027 PTSD search6 invalid group_stats/model_inputs/smooth/8027_search_6_invalid_6mm.nii.gz s8028 PTSD search1 baseline group_stats/model_inputs/smooth/8028_search_1_baseline_6mm.nii.gz s8028 PTSD search1 cc group_stats/model_inputs/smooth/8028_search_1_cc_6mm.nii.gz s8028 PTSD search1 sr group_stats/model_inputs/smooth/8028_search_1_sr_6mm.nii.gz s8028 PTSD search1 invalid group_stats/model_inputs/smooth/8028_search_1_invalid_6mm.nii.gz s8028 PTSD search2 baseline group_stats/model_inputs/smooth/8028_search_2_baseline_6mm.nii.gz s8028 PTSD search2 cc group_stats/model_inputs/smooth/8028_search_2_cc_6mm.nii.gz s8028 PTSD search2 sr group_stats/model_inputs/smooth/8028_search_2_sr_6mm.nii.gz s8028 PTSD search2 invalid group_stats/model_inputs/smooth/8028_search_2_invalid_6mm.nii.gz s8028 PTSD search3 baseline group_stats/model_inputs/smooth/8028_search_3_baseline_6mm.nii.gz s8028 PTSD search3 cc group_stats/model_inputs/smooth/8028_search_3_cc_6mm.nii.gz s8028 PTSD search3 sr group_stats/model_inputs/smooth/8028_search_3_sr_6mm.nii.gz s8028 PTSD search3 invalid group_stats/model_inputs/smooth/8028_search_3_invalid_6mm.nii.gz s8028 PTSD search4 baseline group_stats/model_inputs/smooth/8028_search_4_baseline_6mm.nii.gz s8028 PTSD search4 cc group_stats/model_inputs/smooth/8028_search_4_cc_6mm.nii.gz s8028 PTSD search4 sr group_stats/model_inputs/smooth/8028_search_4_sr_6mm.nii.gz s8028 PTSD search4 invalid group_stats/model_inputs/smooth/8028_search_4_invalid_6mm.nii.gz s8028 PTSD search5 baseline group_stats/model_inputs/smooth/8028_search_5_baseline_6mm.nii.gz s8028 PTSD search5 cc group_stats/model_inputs/smooth/8028_search_5_cc_6mm.nii.gz s8028 PTSD search5 sr group_stats/model_inputs/smooth/8028_search_5_sr_6mm.nii.gz s8028 PTSD search5 invalid group_stats/model_inputs/smooth/8028_search_5_invalid_6mm.nii.gz s8028 PTSD search6 baseline group_stats/model_inputs/smooth/8028_search_6_baseline_6mm.nii.gz s8028 PTSD search6 cc group_stats/model_inputs/smooth/8028_search_6_cc_6mm.nii.gz s8028 PTSD search6 sr group_stats/model_inputs/smooth/8028_search_6_sr_6mm.nii.gz s8028 PTSD search6 invalid group_stats/model_inputs/smooth/8028_search_6_invalid_6mm.nii.gz s8029 PTSD search1 baseline group_stats/model_inputs/smooth/8029_search_1_baseline_6mm.nii.gz s8029 PTSD search1 cc group_stats/model_inputs/smooth/8029_search_1_cc_6mm.nii.gz s8029 PTSD search1 sr group_stats/model_inputs/smooth/8029_search_1_sr_6mm.nii.gz s8029 PTSD search1 invalid group_stats/model_inputs/smooth/8029_search_1_invalid_6mm.nii.gz s8029 PTSD search2 baseline group_stats/model_inputs/smooth/8029_search_2_baseline_6mm.nii.gz s8029 PTSD search2 cc group_stats/model_inputs/smooth/8029_search_2_cc_6mm.nii.gz s8029 PTSD search2 sr group_stats/model_inputs/smooth/8029_search_2_sr_6mm.nii.gz s8029 PTSD search2 invalid group_stats/model_inputs/smooth/8029_search_2_invalid_6mm.nii.gz s8029 PTSD search4 baseline group_stats/model_inputs/smooth/8029_search_4_baseline_6mm.nii.gz s8029 PTSD search4 cc group_stats/model_inputs/smooth/8029_search_4_cc_6mm.nii.gz s8029 PTSD search4 sr group_stats/model_inputs/smooth/8029_search_4_sr_6mm.nii.gz s8029 PTSD search4 invalid group_stats/model_inputs/smooth/8029_search_4_invalid_6mm.nii.gz s8029 PTSD search6 baseline group_stats/model_inputs/smooth/8029_search_6_baseline_6mm.nii.gz s8029 PTSD search6 cc group_stats/model_inputs/smooth/8029_search_6_cc_6mm.nii.gz s8029 PTSD search6 sr group_stats/model_inputs/smooth/8029_search_6_sr_6mm.nii.gz s8029 PTSD search6 invalid group_stats/model_inputs/smooth/8029_search_6_invalid_6mm.nii.gz s8030 PTSD search1 baseline group_stats/model_inputs/smooth/8030_search_1_baseline_6mm.nii.gz s8030 PTSD search1 cc group_stats/model_inputs/smooth/8030_search_1_cc_6mm.nii.gz s8030 PTSD search1 sr group_stats/model_inputs/smooth/8030_search_1_sr_6mm.nii.gz s8030 PTSD search1 invalid group_stats/model_inputs/smooth/8030_search_1_invalid_6mm.nii.gz s8030 PTSD search2 baseline group_stats/model_inputs/smooth/8030_search_2_baseline_6mm.nii.gz s8030 PTSD search2 cc group_stats/model_inputs/smooth/8030_search_2_cc_6mm.nii.gz s8030 PTSD search2 sr group_stats/model_inputs/smooth/8030_search_2_sr_6mm.nii.gz s8030 PTSD search2 invalid group_stats/model_inputs/smooth/8030_search_2_invalid_6mm.nii.gz s8030 PTSD search3 baseline group_stats/model_inputs/smooth/8030_search_3_baseline_6mm.nii.gz s8030 PTSD search3 cc group_stats/model_inputs/smooth/8030_search_3_cc_6mm.nii.gz s8030 PTSD search3 sr group_stats/model_inputs/smooth/8030_search_3_sr_6mm.nii.gz s8030 PTSD search3 invalid group_stats/model_inputs/smooth/8030_search_3_invalid_6mm.nii.gz s8030 PTSD search4 baseline group_stats/model_inputs/smooth/8030_search_4_baseline_6mm.nii.gz s8030 PTSD search4 cc group_stats/model_inputs/smooth/8030_search_4_cc_6mm.nii.gz s8030 PTSD search4 sr group_stats/model_inputs/smooth/8030_search_4_sr_6mm.nii.gz s8030 PTSD search4 invalid group_stats/model_inputs/smooth/8030_search_4_invalid_6mm.nii.gz s8030 PTSD search5 baseline group_stats/model_inputs/smooth/8030_search_5_baseline_6mm.nii.gz s8030 PTSD search5 cc group_stats/model_inputs/smooth/8030_search_5_cc_6mm.nii.gz s8030 PTSD search5 sr group_stats/model_inputs/smooth/8030_search_5_sr_6mm.nii.gz s8030 PTSD search5 invalid group_stats/model_inputs/smooth/8030_search_5_invalid_6mm.nii.gz s8030 PTSD search6 baseline group_stats/model_inputs/smooth/8030_search_6_baseline_6mm.nii.gz s8030 PTSD search6 cc group_stats/model_inputs/smooth/8030_search_6_cc_6mm.nii.gz s8030 PTSD search6 sr group_stats/model_inputs/smooth/8030_search_6_sr_6mm.nii.gz s8030 PTSD search6 invalid group_stats/model_inputs/smooth/8030_search_6_invalid_6mm.nii.gz s8031 PTSD search1 baseline group_stats/model_inputs/smooth/8031_search_1_baseline_6mm.nii.gz s8031 PTSD search1 cc group_stats/model_inputs/smooth/8031_search_1_cc_6mm.nii.gz s8031 PTSD search1 sr group_stats/model_inputs/smooth/8031_search_1_sr_6mm.nii.gz s8031 PTSD search1 invalid group_stats/model_inputs/smooth/8031_search_1_invalid_6mm.nii.gz s8031 PTSD search2 baseline group_stats/model_inputs/smooth/8031_search_2_baseline_6mm.nii.gz s8031 PTSD search2 cc group_stats/model_inputs/smooth/8031_search_2_cc_6mm.nii.gz s8031 PTSD search2 sr group_stats/model_inputs/smooth/8031_search_2_sr_6mm.nii.gz s8031 PTSD search2 invalid group_stats/model_inputs/smooth/8031_search_2_invalid_6mm.nii.gz s8031 PTSD search3 baseline group_stats/model_inputs/smooth/8031_search_3_baseline_6mm.nii.gz s8031 PTSD search3 cc group_stats/model_inputs/smooth/8031_search_3_cc_6mm.nii.gz s8031 PTSD search3 sr group_stats/model_inputs/smooth/8031_search_3_sr_6mm.nii.gz s8031 PTSD search3 invalid group_stats/model_inputs/smooth/8031_search_3_invalid_6mm.nii.gz s8031 PTSD search4 baseline group_stats/model_inputs/smooth/8031_search_4_baseline_6mm.nii.gz s8031 PTSD search4 cc group_stats/model_inputs/smooth/8031_search_4_cc_6mm.nii.gz s8031 PTSD search4 sr group_stats/model_inputs/smooth/8031_search_4_sr_6mm.nii.gz s8031 PTSD search4 invalid group_stats/model_inputs/smooth/8031_search_4_invalid_6mm.nii.gz s8031 PTSD search5 baseline group_stats/model_inputs/smooth/8031_search_5_baseline_6mm.nii.gz s8031 PTSD search5 cc group_stats/model_inputs/smooth/8031_search_5_cc_6mm.nii.gz s8031 PTSD search5 sr group_stats/model_inputs/smooth/8031_search_5_sr_6mm.nii.gz s8031 PTSD search5 invalid group_stats/model_inputs/smooth/8031_search_5_invalid_6mm.nii.gz s8031 PTSD search6 baseline group_stats/model_inputs/smooth/8031_search_6_baseline_6mm.nii.gz s8031 PTSD search6 cc group_stats/model_inputs/smooth/8031_search_6_cc_6mm.nii.gz s8031 PTSD search6 sr group_stats/model_inputs/smooth/8031_search_6_sr_6mm.nii.gz s8031 PTSD search6 invalid group_stats/model_inputs/smooth/8031_search_6_invalid_6mm.nii.gz s8032 PTSD search1 baseline group_stats/model_inputs/smooth/8032_search_1_baseline_6mm.nii.gz s8032 PTSD search1 cc group_stats/model_inputs/smooth/8032_search_1_cc_6mm.nii.gz s8032 PTSD search1 sr group_stats/model_inputs/smooth/8032_search_1_sr_6mm.nii.gz s8032 PTSD search1 invalid group_stats/model_inputs/smooth/8032_search_1_invalid_6mm.nii.gz s8032 PTSD search2 baseline group_stats/model_inputs/smooth/8032_search_2_baseline_6mm.nii.gz s8032 PTSD search2 cc group_stats/model_inputs/smooth/8032_search_2_cc_6mm.nii.gz s8032 PTSD search2 sr group_stats/model_inputs/smooth/8032_search_2_sr_6mm.nii.gz s8032 PTSD search2 invalid group_stats/model_inputs/smooth/8032_search_2_invalid_6mm.nii.gz s8032 PTSD search3 baseline group_stats/model_inputs/smooth/8032_search_3_baseline_6mm.nii.gz s8032 PTSD search3 cc group_stats/model_inputs/smooth/8032_search_3_cc_6mm.nii.gz s8032 PTSD search3 sr group_stats/model_inputs/smooth/8032_search_3_sr_6mm.nii.gz s8032 PTSD search3 invalid group_stats/model_inputs/smooth/8032_search_3_invalid_6mm.nii.gz s8032 PTSD search4 baseline group_stats/model_inputs/smooth/8032_search_4_baseline_6mm.nii.gz s8032 PTSD search4 cc group_stats/model_inputs/smooth/8032_search_4_cc_6mm.nii.gz s8032 PTSD search4 sr group_stats/model_inputs/smooth/8032_search_4_sr_6mm.nii.gz s8032 PTSD search4 invalid group_stats/model_inputs/smooth/8032_search_4_invalid_6mm.nii.gz s8032 PTSD search5 baseline group_stats/model_inputs/smooth/8032_search_5_baseline_6mm.nii.gz s8032 PTSD search5 cc group_stats/model_inputs/smooth/8032_search_5_cc_6mm.nii.gz s8032 PTSD search5 sr group_stats/model_inputs/smooth/8032_search_5_sr_6mm.nii.gz s8032 PTSD search5 invalid group_stats/model_inputs/smooth/8032_search_5_invalid_6mm.nii.gz s8032 PTSD search6 baseline group_stats/model_inputs/smooth/8032_search_6_baseline_6mm.nii.gz s8032 PTSD search6 cc group_stats/model_inputs/smooth/8032_search_6_cc_6mm.nii.gz s8032 PTSD search6 sr group_stats/model_inputs/smooth/8032_search_6_sr_6mm.nii.gz s8032 PTSD search6 invalid group_stats/model_inputs/smooth/8032_search_6_invalid_6mm.nii.gz s8033 PTSD search1 baseline group_stats/model_inputs/smooth/8033_search_1_baseline_6mm.nii.gz s8033 PTSD search1 cc group_stats/model_inputs/smooth/8033_search_1_cc_6mm.nii.gz s8033 PTSD search1 sr group_stats/model_inputs/smooth/8033_search_1_sr_6mm.nii.gz s8033 PTSD search1 invalid group_stats/model_inputs/smooth/8033_search_1_invalid_6mm.nii.gz s8033 PTSD search2 baseline group_stats/model_inputs/smooth/8033_search_2_baseline_6mm.nii.gz s8033 PTSD search2 cc group_stats/model_inputs/smooth/8033_search_2_cc_6mm.nii.gz s8033 PTSD search2 sr group_stats/model_inputs/smooth/8033_search_2_sr_6mm.nii.gz s8033 PTSD search2 invalid group_stats/model_inputs/smooth/8033_search_2_invalid_6mm.nii.gz s8033 PTSD search3 baseline group_stats/model_inputs/smooth/8033_search_3_baseline_6mm.nii.gz s8033 PTSD search3 cc group_stats/model_inputs/smooth/8033_search_3_cc_6mm.nii.gz s8033 PTSD search3 sr group_stats/model_inputs/smooth/8033_search_3_sr_6mm.nii.gz s8033 PTSD search3 invalid group_stats/model_inputs/smooth/8033_search_3_invalid_6mm.nii.gz s8033 PTSD search4 baseline group_stats/model_inputs/smooth/8033_search_4_baseline_6mm.nii.gz s8033 PTSD search4 cc group_stats/model_inputs/smooth/8033_search_4_cc_6mm.nii.gz s8033 PTSD search4 sr group_stats/model_inputs/smooth/8033_search_4_sr_6mm.nii.gz s8033 PTSD search4 invalid group_stats/model_inputs/smooth/8033_search_4_invalid_6mm.nii.gz s8033 PTSD search5 baseline group_stats/model_inputs/smooth/8033_search_5_baseline_6mm.nii.gz s8033 PTSD search5 cc group_stats/model_inputs/smooth/8033_search_5_cc_6mm.nii.gz s8033 PTSD search5 sr group_stats/model_inputs/smooth/8033_search_5_sr_6mm.nii.gz s8033 PTSD search5 invalid group_stats/model_inputs/smooth/8033_search_5_invalid_6mm.nii.gz s8033 PTSD search6 baseline group_stats/model_inputs/smooth/8033_search_6_baseline_6mm.nii.gz s8033 PTSD search6 cc group_stats/model_inputs/smooth/8033_search_6_cc_6mm.nii.gz s8033 PTSD search6 sr group_stats/model_inputs/smooth/8033_search_6_sr_6mm.nii.gz s8033 PTSD search6 invalid group_stats/model_inputs/smooth/8033_search_6_invalid_6mm.nii.gz s8034 PTSD search1 baseline group_stats/model_inputs/smooth/8034_search_1_baseline_6mm.nii.gz s8034 PTSD search1 cc group_stats/model_inputs/smooth/8034_search_1_cc_6mm.nii.gz s8034 PTSD search1 sr group_stats/model_inputs/smooth/8034_search_1_sr_6mm.nii.gz s8034 PTSD search1 invalid group_stats/model_inputs/smooth/8034_search_1_invalid_6mm.nii.gz s8034 PTSD search2 baseline group_stats/model_inputs/smooth/8034_search_2_baseline_6mm.nii.gz s8034 PTSD search2 cc group_stats/model_inputs/smooth/8034_search_2_cc_6mm.nii.gz s8034 PTSD search2 sr group_stats/model_inputs/smooth/8034_search_2_sr_6mm.nii.gz s8034 PTSD search2 invalid group_stats/model_inputs/smooth/8034_search_2_invalid_6mm.nii.gz s8034 PTSD search3 baseline group_stats/model_inputs/smooth/8034_search_3_baseline_6mm.nii.gz s8034 PTSD search3 cc group_stats/model_inputs/smooth/8034_search_3_cc_6mm.nii.gz s8034 PTSD search3 sr group_stats/model_inputs/smooth/8034_search_3_sr_6mm.nii.gz s8034 PTSD search3 invalid group_stats/model_inputs/smooth/8034_search_3_invalid_6mm.nii.gz s8034 PTSD search4 baseline group_stats/model_inputs/smooth/8034_search_4_baseline_6mm.nii.gz s8034 PTSD search4 cc group_stats/model_inputs/smooth/8034_search_4_cc_6mm.nii.gz s8034 PTSD search4 sr group_stats/model_inputs/smooth/8034_search_4_sr_6mm.nii.gz s8034 PTSD search4 invalid group_stats/model_inputs/smooth/8034_search_4_invalid_6mm.nii.gz s8034 PTSD search5 baseline group_stats/model_inputs/smooth/8034_search_5_baseline_6mm.nii.gz s8034 PTSD search5 cc group_stats/model_inputs/smooth/8034_search_5_cc_6mm.nii.gz s8034 PTSD search5 sr group_stats/model_inputs/smooth/8034_search_5_sr_6mm.nii.gz s8034 PTSD search5 invalid group_stats/model_inputs/smooth/8034_search_5_invalid_6mm.nii.gz s8034 PTSD search6 baseline group_stats/model_inputs/smooth/8034_search_6_baseline_6mm.nii.gz s8034 PTSD search6 cc group_stats/model_inputs/smooth/8034_search_6_cc_6mm.nii.gz s8034 PTSD search6 sr group_stats/model_inputs/smooth/8034_search_6_sr_6mm.nii.gz s8034 PTSD search6 invalid group_stats/model_inputs/smooth/8034_search_6_invalid_6mm.nii.gz s8035 PTSD search1 baseline group_stats/model_inputs/smooth/8035_search_1_baseline_6mm.nii.gz s8035 PTSD search1 cc group_stats/model_inputs/smooth/8035_search_1_cc_6mm.nii.gz s8035 PTSD search1 sr group_stats/model_inputs/smooth/8035_search_1_sr_6mm.nii.gz s8035 PTSD search1 invalid group_stats/model_inputs/smooth/8035_search_1_invalid_6mm.nii.gz s8035 PTSD search2 baseline group_stats/model_inputs/smooth/8035_search_2_baseline_6mm.nii.gz s8035 PTSD search2 cc group_stats/model_inputs/smooth/8035_search_2_cc_6mm.nii.gz s8035 PTSD search2 sr group_stats/model_inputs/smooth/8035_search_2_sr_6mm.nii.gz s8035 PTSD search2 invalid group_stats/model_inputs/smooth/8035_search_2_invalid_6mm.nii.gz s8035 PTSD search3 baseline group_stats/model_inputs/smooth/8035_search_3_baseline_6mm.nii.gz s8035 PTSD search3 cc group_stats/model_inputs/smooth/8035_search_3_cc_6mm.nii.gz s8035 PTSD search3 sr group_stats/model_inputs/smooth/8035_search_3_sr_6mm.nii.gz s8035 PTSD search3 invalid group_stats/model_inputs/smooth/8035_search_3_invalid_6mm.nii.gz s8035 PTSD search4 baseline group_stats/model_inputs/smooth/8035_search_4_baseline_6mm.nii.gz s8035 PTSD search4 cc group_stats/model_inputs/smooth/8035_search_4_cc_6mm.nii.gz s8035 PTSD search4 sr group_stats/model_inputs/smooth/8035_search_4_sr_6mm.nii.gz s8035 PTSD search4 invalid group_stats/model_inputs/smooth/8035_search_4_invalid_6mm.nii.gz s8035 PTSD search5 baseline group_stats/model_inputs/smooth/8035_search_5_baseline_6mm.nii.gz s8035 PTSD search5 cc group_stats/model_inputs/smooth/8035_search_5_cc_6mm.nii.gz s8035 PTSD search5 sr group_stats/model_inputs/smooth/8035_search_5_sr_6mm.nii.gz s8035 PTSD search5 invalid group_stats/model_inputs/smooth/8035_search_5_invalid_6mm.nii.gz s8035 PTSD search6 baseline group_stats/model_inputs/smooth/8035_search_6_baseline_6mm.nii.gz s8035 PTSD search6 cc group_stats/model_inputs/smooth/8035_search_6_cc_6mm.nii.gz s8035 PTSD search6 sr group_stats/model_inputs/smooth/8035_search_6_sr_6mm.nii.gz s8035 PTSD search6 invalid group_stats/model_inputs/smooth/8035_search_6_invalid_6mm.nii.gz s8038 PTSD search1 baseline group_stats/model_inputs/smooth/8038_search_1_baseline_6mm.nii.gz s8038 PTSD search1 cc group_stats/model_inputs/smooth/8038_search_1_cc_6mm.nii.gz s8038 PTSD search1 sr group_stats/model_inputs/smooth/8038_search_1_sr_6mm.nii.gz s8038 PTSD search1 invalid group_stats/model_inputs/smooth/8038_search_1_invalid_6mm.nii.gz s8038 PTSD search2 baseline group_stats/model_inputs/smooth/8038_search_2_baseline_6mm.nii.gz s8038 PTSD search2 cc group_stats/model_inputs/smooth/8038_search_2_cc_6mm.nii.gz s8038 PTSD search2 sr group_stats/model_inputs/smooth/8038_search_2_sr_6mm.nii.gz s8038 PTSD search2 invalid group_stats/model_inputs/smooth/8038_search_2_invalid_6mm.nii.gz s8038 PTSD search3 baseline group_stats/model_inputs/smooth/8038_search_3_baseline_6mm.nii.gz s8038 PTSD search3 cc group_stats/model_inputs/smooth/8038_search_3_cc_6mm.nii.gz s8038 PTSD search3 sr group_stats/model_inputs/smooth/8038_search_3_sr_6mm.nii.gz s8038 PTSD search3 invalid group_stats/model_inputs/smooth/8038_search_3_invalid_6mm.nii.gz s8038 PTSD search4 baseline group_stats/model_inputs/smooth/8038_search_4_baseline_6mm.nii.gz s8038 PTSD search4 cc group_stats/model_inputs/smooth/8038_search_4_cc_6mm.nii.gz s8038 PTSD search4 sr group_stats/model_inputs/smooth/8038_search_4_sr_6mm.nii.gz s8038 PTSD search4 invalid group_stats/model_inputs/smooth/8038_search_4_invalid_6mm.nii.gz s8038 PTSD search5 baseline group_stats/model_inputs/smooth/8038_search_5_baseline_6mm.nii.gz s8038 PTSD search5 cc group_stats/model_inputs/smooth/8038_search_5_cc_6mm.nii.gz s8038 PTSD search5 sr group_stats/model_inputs/smooth/8038_search_5_sr_6mm.nii.gz s8038 PTSD search5 invalid group_stats/model_inputs/smooth/8038_search_5_invalid_6mm.nii.gz s8038 PTSD search6 baseline group_stats/model_inputs/smooth/8038_search_6_baseline_6mm.nii.gz s8038 PTSD search6 cc group_stats/model_inputs/smooth/8038_search_6_cc_6mm.nii.gz s8038 PTSD search6 sr group_stats/model_inputs/smooth/8038_search_6_sr_6mm.nii.gz s8038 PTSD search6 invalid group_stats/model_inputs/smooth/8038_search_6_invalid_6mm.nii.gz s8040 PTSD search1 baseline group_stats/model_inputs/smooth/8040_search_1_baseline_6mm.nii.gz s8040 PTSD search1 cc group_stats/model_inputs/smooth/8040_search_1_cc_6mm.nii.gz s8040 PTSD search1 sr group_stats/model_inputs/smooth/8040_search_1_sr_6mm.nii.gz s8040 PTSD search1 invalid group_stats/model_inputs/smooth/8040_search_1_invalid_6mm.nii.gz s8040 PTSD search2 baseline group_stats/model_inputs/smooth/8040_search_2_baseline_6mm.nii.gz s8040 PTSD search2 cc group_stats/model_inputs/smooth/8040_search_2_cc_6mm.nii.gz s8040 PTSD search2 sr group_stats/model_inputs/smooth/8040_search_2_sr_6mm.nii.gz s8040 PTSD search2 invalid group_stats/model_inputs/smooth/8040_search_2_invalid_6mm.nii.gz s8040 PTSD search3 baseline group_stats/model_inputs/smooth/8040_search_3_baseline_6mm.nii.gz s8040 PTSD search3 cc group_stats/model_inputs/smooth/8040_search_3_cc_6mm.nii.gz s8040 PTSD search3 sr group_stats/model_inputs/smooth/8040_search_3_sr_6mm.nii.gz s8040 PTSD search3 invalid group_stats/model_inputs/smooth/8040_search_3_invalid_6mm.nii.gz s8040 PTSD search4 baseline group_stats/model_inputs/smooth/8040_search_4_baseline_6mm.nii.gz s8040 PTSD search4 cc group_stats/model_inputs/smooth/8040_search_4_cc_6mm.nii.gz s8040 PTSD search4 sr group_stats/model_inputs/smooth/8040_search_4_sr_6mm.nii.gz s8040 PTSD search4 invalid group_stats/model_inputs/smooth/8040_search_4_invalid_6mm.nii.gz s8040 PTSD search5 baseline group_stats/model_inputs/smooth/8040_search_5_baseline_6mm.nii.gz s8040 PTSD search5 cc group_stats/model_inputs/smooth/8040_search_5_cc_6mm.nii.gz s8040 PTSD search5 sr group_stats/model_inputs/smooth/8040_search_5_sr_6mm.nii.gz s8040 PTSD search5 invalid group_stats/model_inputs/smooth/8040_search_5_invalid_6mm.nii.gz s8040 PTSD search6 baseline group_stats/model_inputs/smooth/8040_search_6_baseline_6mm.nii.gz s8040 PTSD search6 cc group_stats/model_inputs/smooth/8040_search_6_cc_6mm.nii.gz s8040 PTSD search6 sr group_stats/model_inputs/smooth/8040_search_6_sr_6mm.nii.gz s8040 PTSD search6 invalid group_stats/model_inputs/smooth/8040_search_6_invalid_6mm.nii.gz s8041 PTSD search1 baseline group_stats/model_inputs/smooth/8041_search_1_baseline_6mm.nii.gz s8041 PTSD search1 cc group_stats/model_inputs/smooth/8041_search_1_cc_6mm.nii.gz s8041 PTSD search1 sr group_stats/model_inputs/smooth/8041_search_1_sr_6mm.nii.gz s8041 PTSD search1 invalid group_stats/model_inputs/smooth/8041_search_1_invalid_6mm.nii.gz s8041 PTSD search2 baseline group_stats/model_inputs/smooth/8041_search_2_baseline_6mm.nii.gz s8041 PTSD search2 cc group_stats/model_inputs/smooth/8041_search_2_cc_6mm.nii.gz s8041 PTSD search2 sr group_stats/model_inputs/smooth/8041_search_2_sr_6mm.nii.gz s8041 PTSD search2 invalid group_stats/model_inputs/smooth/8041_search_2_invalid_6mm.nii.gz s8041 PTSD search3 baseline group_stats/model_inputs/smooth/8041_search_3_baseline_6mm.nii.gz s8041 PTSD search3 cc group_stats/model_inputs/smooth/8041_search_3_cc_6mm.nii.gz s8041 PTSD search3 sr group_stats/model_inputs/smooth/8041_search_3_sr_6mm.nii.gz s8041 PTSD search3 invalid group_stats/model_inputs/smooth/8041_search_3_invalid_6mm.nii.gz s8041 PTSD search4 baseline group_stats/model_inputs/smooth/8041_search_4_baseline_6mm.nii.gz s8041 PTSD search4 cc group_stats/model_inputs/smooth/8041_search_4_cc_6mm.nii.gz s8041 PTSD search4 sr group_stats/model_inputs/smooth/8041_search_4_sr_6mm.nii.gz s8041 PTSD search4 invalid group_stats/model_inputs/smooth/8041_search_4_invalid_6mm.nii.gz s8041 PTSD search5 baseline group_stats/model_inputs/smooth/8041_search_5_baseline_6mm.nii.gz s8041 PTSD search5 cc group_stats/model_inputs/smooth/8041_search_5_cc_6mm.nii.gz s8041 PTSD search5 sr group_stats/model_inputs/smooth/8041_search_5_sr_6mm.nii.gz s8041 PTSD search5 invalid group_stats/model_inputs/smooth/8041_search_5_invalid_6mm.nii.gz s8041 PTSD search6 baseline group_stats/model_inputs/smooth/8041_search_6_baseline_6mm.nii.gz s8041 PTSD search6 cc group_stats/model_inputs/smooth/8041_search_6_cc_6mm.nii.gz s8041 PTSD search6 sr group_stats/model_inputs/smooth/8041_search_6_sr_6mm.nii.gz s8041 PTSD search6 invalid group_stats/model_inputs/smooth/8041_search_6_invalid_6mm.nii.gz s8043 PTSD search1 baseline group_stats/model_inputs/smooth/8043_search_1_baseline_6mm.nii.gz s8043 PTSD search1 cc group_stats/model_inputs/smooth/8043_search_1_cc_6mm.nii.gz s8043 PTSD search1 sr group_stats/model_inputs/smooth/8043_search_1_sr_6mm.nii.gz s8043 PTSD search1 invalid group_stats/model_inputs/smooth/8043_search_1_invalid_6mm.nii.gz s8043 PTSD search2 baseline group_stats/model_inputs/smooth/8043_search_2_baseline_6mm.nii.gz s8043 PTSD search2 cc group_stats/model_inputs/smooth/8043_search_2_cc_6mm.nii.gz s8043 PTSD search2 sr group_stats/model_inputs/smooth/8043_search_2_sr_6mm.nii.gz s8043 PTSD search2 invalid group_stats/model_inputs/smooth/8043_search_2_invalid_6mm.nii.gz s8043 PTSD search3 baseline group_stats/model_inputs/smooth/8043_search_3_baseline_6mm.nii.gz s8043 PTSD search3 cc group_stats/model_inputs/smooth/8043_search_3_cc_6mm.nii.gz s8043 PTSD search3 sr group_stats/model_inputs/smooth/8043_search_3_sr_6mm.nii.gz s8043 PTSD search3 invalid group_stats/model_inputs/smooth/8043_search_3_invalid_6mm.nii.gz s8043 PTSD search4 baseline group_stats/model_inputs/smooth/8043_search_4_baseline_6mm.nii.gz s8043 PTSD search4 cc group_stats/model_inputs/smooth/8043_search_4_cc_6mm.nii.gz s8043 PTSD search4 sr group_stats/model_inputs/smooth/8043_search_4_sr_6mm.nii.gz s8043 PTSD search4 invalid group_stats/model_inputs/smooth/8043_search_4_invalid_6mm.nii.gz s8043 PTSD search5 baseline group_stats/model_inputs/smooth/8043_search_5_baseline_6mm.nii.gz s8043 PTSD search5 cc group_stats/model_inputs/smooth/8043_search_5_cc_6mm.nii.gz s8043 PTSD search5 sr group_stats/model_inputs/smooth/8043_search_5_sr_6mm.nii.gz s8043 PTSD search5 invalid group_stats/model_inputs/smooth/8043_search_5_invalid_6mm.nii.gz s8043 PTSD search6 baseline group_stats/model_inputs/smooth/8043_search_6_baseline_6mm.nii.gz s8043 PTSD search6 cc group_stats/model_inputs/smooth/8043_search_6_cc_6mm.nii.gz s8043 PTSD search6 sr group_stats/model_inputs/smooth/8043_search_6_sr_6mm.nii.gz s8043 PTSD search6 invalid group_stats/model_inputs/smooth/8043_search_6_invalid_6mm.nii.gz s8044 PTSD search1 baseline group_stats/model_inputs/smooth/8044_search_1_baseline_6mm.nii.gz s8044 PTSD search1 cc group_stats/model_inputs/smooth/8044_search_1_cc_6mm.nii.gz s8044 PTSD search1 sr group_stats/model_inputs/smooth/8044_search_1_sr_6mm.nii.gz s8044 PTSD search1 invalid group_stats/model_inputs/smooth/8044_search_1_invalid_6mm.nii.gz s8044 PTSD search2 baseline group_stats/model_inputs/smooth/8044_search_2_baseline_6mm.nii.gz s8044 PTSD search2 cc group_stats/model_inputs/smooth/8044_search_2_cc_6mm.nii.gz s8044 PTSD search2 sr group_stats/model_inputs/smooth/8044_search_2_sr_6mm.nii.gz s8044 PTSD search2 invalid group_stats/model_inputs/smooth/8044_search_2_invalid_6mm.nii.gz s8044 PTSD search3 baseline group_stats/model_inputs/smooth/8044_search_3_baseline_6mm.nii.gz s8044 PTSD search3 cc group_stats/model_inputs/smooth/8044_search_3_cc_6mm.nii.gz s8044 PTSD search3 sr group_stats/model_inputs/smooth/8044_search_3_sr_6mm.nii.gz s8044 PTSD search3 invalid group_stats/model_inputs/smooth/8044_search_3_invalid_6mm.nii.gz s8044 PTSD search4 baseline group_stats/model_inputs/smooth/8044_search_4_baseline_6mm.nii.gz s8044 PTSD search4 cc group_stats/model_inputs/smooth/8044_search_4_cc_6mm.nii.gz s8044 PTSD search4 sr group_stats/model_inputs/smooth/8044_search_4_sr_6mm.nii.gz s8044 PTSD search4 invalid group_stats/model_inputs/smooth/8044_search_4_invalid_6mm.nii.gz s8044 PTSD search5 baseline group_stats/model_inputs/smooth/8044_search_5_baseline_6mm.nii.gz s8044 PTSD search5 cc group_stats/model_inputs/smooth/8044_search_5_cc_6mm.nii.gz s8044 PTSD search5 sr group_stats/model_inputs/smooth/8044_search_5_sr_6mm.nii.gz s8044 PTSD search5 invalid group_stats/model_inputs/smooth/8044_search_5_invalid_6mm.nii.gz s8044 PTSD search6 baseline group_stats/model_inputs/smooth/8044_search_6_baseline_6mm.nii.gz s8044 PTSD search6 cc group_stats/model_inputs/smooth/8044_search_6_cc_6mm.nii.gz s8044 PTSD search6 sr group_stats/model_inputs/smooth/8044_search_6_sr_6mm.nii.gz s8044 PTSD search6 invalid group_stats/model_inputs/smooth/8044_search_6_invalid_6mm.nii.gz s8045 PTSD search1 baseline group_stats/model_inputs/smooth/8045_search_1_baseline_6mm.nii.gz s8045 PTSD search1 cc group_stats/model_inputs/smooth/8045_search_1_cc_6mm.nii.gz s8045 PTSD search1 sr group_stats/model_inputs/smooth/8045_search_1_sr_6mm.nii.gz s8045 PTSD search1 invalid group_stats/model_inputs/smooth/8045_search_1_invalid_6mm.nii.gz s8045 PTSD search2 baseline group_stats/model_inputs/smooth/8045_search_2_baseline_6mm.nii.gz s8045 PTSD search2 cc group_stats/model_inputs/smooth/8045_search_2_cc_6mm.nii.gz s8045 PTSD search2 sr group_stats/model_inputs/smooth/8045_search_2_sr_6mm.nii.gz s8045 PTSD search2 invalid group_stats/model_inputs/smooth/8045_search_2_invalid_6mm.nii.gz s8045 PTSD search3 baseline group_stats/model_inputs/smooth/8045_search_3_baseline_6mm.nii.gz s8045 PTSD search3 cc group_stats/model_inputs/smooth/8045_search_3_cc_6mm.nii.gz s8045 PTSD search3 sr group_stats/model_inputs/smooth/8045_search_3_sr_6mm.nii.gz s8045 PTSD search3 invalid group_stats/model_inputs/smooth/8045_search_3_invalid_6mm.nii.gz s8046 PTSD search1 baseline group_stats/model_inputs/smooth/8046_search_1_baseline_6mm.nii.gz s8046 PTSD search1 cc group_stats/model_inputs/smooth/8046_search_1_cc_6mm.nii.gz s8046 PTSD search1 sr group_stats/model_inputs/smooth/8046_search_1_sr_6mm.nii.gz s8046 PTSD search1 invalid group_stats/model_inputs/smooth/8046_search_1_invalid_6mm.nii.gz s8046 PTSD search2 baseline group_stats/model_inputs/smooth/8046_search_2_baseline_6mm.nii.gz s8046 PTSD search2 cc group_stats/model_inputs/smooth/8046_search_2_cc_6mm.nii.gz s8046 PTSD search2 sr group_stats/model_inputs/smooth/8046_search_2_sr_6mm.nii.gz s8046 PTSD search2 invalid group_stats/model_inputs/smooth/8046_search_2_invalid_6mm.nii.gz s8046 PTSD search3 baseline group_stats/model_inputs/smooth/8046_search_3_baseline_6mm.nii.gz s8046 PTSD search3 cc group_stats/model_inputs/smooth/8046_search_3_cc_6mm.nii.gz s8046 PTSD search3 sr group_stats/model_inputs/smooth/8046_search_3_sr_6mm.nii.gz s8046 PTSD search3 invalid group_stats/model_inputs/smooth/8046_search_3_invalid_6mm.nii.gz s8046 PTSD search4 baseline group_stats/model_inputs/smooth/8046_search_4_baseline_6mm.nii.gz s8046 PTSD search4 cc group_stats/model_inputs/smooth/8046_search_4_cc_6mm.nii.gz s8046 PTSD search4 sr group_stats/model_inputs/smooth/8046_search_4_sr_6mm.nii.gz s8046 PTSD search4 invalid group_stats/model_inputs/smooth/8046_search_4_invalid_6mm.nii.gz s8046 PTSD search6 baseline group_stats/model_inputs/smooth/8046_search_6_baseline_6mm.nii.gz s8046 PTSD search6 cc group_stats/model_inputs/smooth/8046_search_6_cc_6mm.nii.gz s8046 PTSD search6 sr group_stats/model_inputs/smooth/8046_search_6_sr_6mm.nii.gz s8046 PTSD search6 invalid group_stats/model_inputs/smooth/8046_search_6_invalid_6mm.nii.gz~
+
+type = string-attribute
+name = IDCODE_DATE
+count = 25
+'Tue Aug 25 00:32:44 2026~
+
+type = string-attribute
+name = LABEL_1
+count = 7
+'Viggo!~
+
+type = string-attribute
+name = LABEL_2
+count = 7
+'Viggo!~
+
+type = string-attribute
+name = DATASET_NAME
+count = 7
+'Viggo!~
+
+type  = float-attribute
+name  = IJK_TO_DICOM
+count = 12
+              2              0              0            -90              0
+             -2              0            126              0              0
+              2            -72
+
+type  = float-attribute
+name  = BRICK_STATS
+count = 86
+              0       94.26347              0       32.60434              0
+       18.56429              0       40.97655              0       25.68337
+              0       40.09068              0       24.88478      -80.08485
+       87.66208      -4.184863        4.09385      -29.75883       10.07539
+       -1.93647       2.176762       -20.4486       31.58201      -2.656118
+       3.719319      -40.24979       26.09383      -4.307331       2.686918
+      -49.40932       97.45275      -5.361087       4.503307      -50.72064
+       18.50766      -1.843997       2.352252      -29.61805        16.7485
+      -2.509029       2.239944      -27.42846        25.9551      -2.994946
+       3.601453      -38.50838       39.85605      -2.178014       3.314258
+      -48.79066       29.47078      -2.910711         3.5824      -44.58695
+       36.31435      -4.366611       2.771338      -50.59681        85.4161
+      -4.984599       4.771361      -60.17139       110.0611      -5.170126
+       4.797284      -76.25896       115.5035      -3.994671          4.221
+      -90.44846        100.601      -3.821465       4.249074       -66.8413
+       98.41167      -3.425084        3.49262      -69.40409       93.02784
+      -3.247527         3.5708      -86.12363       84.29189      -4.592734
+        3.55103
+
+type  = float-attribute
+name  = BRICK_FLOAT_FACS
+count = 43
+              0              0              0              0              0
+              0              0              0              0              0
+              0              0              0              0              0
+              0              0              0              0              0
+              0              0              0              0              0
+              0              0              0              0              0
+              0              0              0              0              0
+              0              0              0              0              0
+              0              0              0
+
+type = string-attribute
+name = BRICK_KEYWORDS
+count = 43
+'~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+type  = float-attribute
+name  = BRICK_STATAUX
+count = 82
+              0              6              1              2              1
+              6              1              2              2              6
+              1              2              3              6              1
+              2              4              6              1              2
+              5              6              1              2              6
+              6              1              2              8              5
+              0             10              5              0             12
+              5              0             14              5              0
+             16              5              0             18              5
+              0             20              5              0             22
+              5              0             24              5              0
+             26              5              0             28              5
+              0             30              5              0             32
+              5              0             34              5              0
+             36              5              0             38              5
+              0             40              5              0             42
+              5              0
+
+type  = float-attribute
+name  = FDRCURVE_000000
+count = 103
+   0.0002093192      0.7370442      0.8630646       1.054517       1.227188
+       1.388271       1.540569       1.684755       1.822441       1.955193
+       2.082295       2.204622       2.322872       2.437149       2.547804
+       2.655235       2.759717       2.861277       2.959971       3.055846
+       3.149227       3.240075       3.329322       3.416614       3.502188
+       3.585763       3.667841       3.748296       3.827626       3.905134
+       3.981035       4.055999        4.12896       4.201172       4.272277
+       4.342249       4.410666        4.47852       4.545377        4.61202
+       4.677416       4.741462       4.805163       4.867686       4.929785
+       4.990965       5.051974       5.111696       5.170651       5.229131
+       5.287025       5.344168       5.401241       5.457555       5.513235
+       5.567487       5.621958       5.676245        5.72948       5.782581
+         5.8354       5.887634        5.93849       5.989106       6.040002
+       6.089158        6.13715       6.185586       6.233494       6.281168
+       6.328082       6.374788         6.4203       6.465362       6.509979
+       6.554159       6.597331       6.639915       6.681368       6.722945
+       6.765977       6.806709       6.847445       6.887299       6.926558
+       6.965733       7.004326        7.04241       7.079804       7.116208
+       7.154489       7.192472        7.22681       7.263999       7.297687
+       7.329721       7.353258        7.35327        7.35328       7.353291
+       7.353302       7.353313       7.353414
+
+type  = float-attribute
+name  = FDRCURVE_000001
+count = 103
+      0.1505136      0.2951401      0.1194314      0.1194314      0.1194314
+      0.1194314      0.1194314      0.1194314      0.1194314      0.1194314
+      0.1194314      0.1194314      0.1453028      0.1878615      0.2310213
+      0.2716058       0.317344      0.3597688      0.3995699      0.4419635
+      0.4888245      0.5322809      0.5755439      0.6174198      0.6636243
+      0.7064512      0.7459005      0.7872038      0.8293735      0.8727865
+       0.913035      0.9582103      0.9986172       1.037806       1.079018
+       1.118073       1.160653       1.198451       1.238011       1.274742
+       1.314155       1.351236       1.391085       1.425876       1.460005
+       1.494579       1.530592       1.564115       1.596903       1.630205
+       1.664249       1.697011       1.724714       1.756411        1.78659
+       1.809563       1.837181       1.864505       1.892772       1.915253
+       1.937785       1.958304       1.994881        2.02664       2.043476
+       2.078381       2.105246       2.137239       2.171324       2.202441
+       2.226546        2.25386       2.284646       2.326276       2.348166
+       2.377612       2.394623       2.419331       2.447959        2.46391
+       2.490956       2.513072       2.538239       2.569559       2.580064
+       2.597733       2.611813       2.641629       2.647856       2.657147
+        2.66559       2.683225       2.706403        2.72176        2.74425
+       2.768091        2.78889       2.797546       2.816016       2.818415
+       2.820386       2.832204       2.841157
+
+type  = float-attribute
+name  = FDRCURVE_000002
+count = 103
+   0.0002192205     0.01749603   0.0001373795   0.0003537742   0.0004620574
+   0.0004620997   0.0004621419   0.0004621842   0.0004622265   0.0004622687
+    0.000462311   0.0004623533   0.0004623955   0.0004624378   0.0004624801
+   0.0004625223   0.0004625646   0.0004626069   0.0004626492   0.0004626914
+   0.0004627337    0.000462776   0.0004628182   0.0004628605   0.0004629028
+    0.000462945   0.0004629873   0.0004630295   0.0004630718   0.0004631141
+   0.0004631564   0.0004631986   0.0004632409   0.0004632832   0.0004633254
+   0.0004633677     0.00046341   0.0004634522   0.0004634945   0.0004635368
+    0.000463579   0.0004636213   0.0004636635   0.0004637058   0.0004637481
+   0.0004637904   0.0004638326   0.0004638749   0.0004639172   0.0004639595
+   0.0004640017    0.000464044   0.0004640862   0.0004641285   0.0004641708
+    0.000464213   0.0004642553   0.0004642976   0.0004643399   0.0004643821
+   0.0004644244   0.0004644667   0.0004645089   0.0004645512   0.0004645935
+   0.0004646357    0.000464678   0.0004647203   0.0004647626   0.0004648048
+   0.0004648471   0.0004648893   0.0004649316   0.0004649739   0.0004650161
+   0.0004650584   0.0004651007   0.0004651429   0.0004651852   0.0004652275
+   0.0004652698    0.000465312   0.0004653543   0.0004653966   0.0004654388
+   0.0004654811   0.0004655233   0.0004655657   0.0004656079   0.0004656502
+   0.0004656924   0.0004657347    0.000465777   0.0004658192   0.0004658615
+   0.0004659038    0.000465946   0.0004659883   0.0004660306   0.0004660728
+   0.0004661151   0.0004661574   0.0004673441
+
+type  = float-attribute
+name  = FDRCURVE_000003
+count = 103
+        2.39669      0.3857986      0.1577979      0.1577979      0.1577979
+      0.1577979      0.1577979      0.1793477      0.2243835      0.2698068
+      0.3159236      0.3623074      0.4105153       0.460927      0.5085093
+       0.553391      0.6031448      0.6473831      0.6971082      0.7379988
+      0.7828989      0.8307963      0.8731161      0.9169706      0.9618952
+       1.001675       1.044355       1.075994       1.110605       1.151329
+        1.19596       1.241338       1.264516       1.303624       1.355664
+       1.391624       1.425358       1.467382       1.504395       1.543792
+       1.576556       1.629488       1.668453        1.70607       1.738416
+       1.779421       1.815666       1.875313       1.921603        1.96359
+       2.017977       2.062369       2.095538       2.138368       2.179718
+       2.231739       2.272788       2.289293       2.341984       2.377134
+       2.396889       2.421747       2.439039       2.477108       2.508794
+       2.534623       2.571157       2.629507       2.668497       2.693362
+       2.727069       2.753021       2.789064        2.83172       2.850537
+       2.896082       2.941627       2.996255       3.043312       3.090369
+       3.137427       3.184483       3.231541       3.239058       3.245396
+       3.270351       3.279867       3.279867       3.279868       3.279867
+       3.363913       3.388559       3.413204        3.43785       3.462495
+        3.48714       3.511786       3.536431       3.561077       3.585722
+       3.610367       3.635013       3.659658
+
+type  = float-attribute
+name  = FDRCURVE_000004
+count = 103
+   0.0002478743       0.214263   0.0001553083     0.03936258     0.07174044
+      0.1016693      0.1307715      0.1588057      0.1855719      0.2120672
+       0.237244      0.2631346      0.2876948      0.3118362       0.333412
+       0.356193      0.3760531      0.3985037      0.4211653      0.4428919
+      0.4645748      0.4864954      0.5076377      0.5302857      0.5490125
+      0.5696458      0.5892392      0.6106101      0.6266181      0.6465094
+      0.6644802      0.6806819      0.6974185      0.7112289      0.7296553
+      0.7450237      0.7603695      0.7750304      0.7933819      0.8101401
+      0.8238965      0.8415172      0.8545952      0.8677928      0.8809236
+      0.8944782      0.9098625      0.9228799       0.940079      0.9529537
+      0.9630181      0.9774164      0.9877128       1.001156        1.01372
+       1.023145       1.034422       1.049824       1.058087       1.068242
+       1.080517       1.085215       1.092101       1.104648       1.119237
+       1.140534       1.151554       1.154768        1.15738       1.157398
+       1.167041       1.171401        1.18479        1.19391       1.208331
+       1.208446        1.23202        1.23259       1.234191       1.239491
+        1.24239        1.24239       1.246046       1.247647       1.281466
+        1.29487       1.315502       1.316359       1.316597       1.316597
+       1.316597       1.321133       1.321705       1.321705       1.333314
+       1.337886       1.351159       1.354903       1.354903       1.354903
+       1.354903       1.354903       1.354903
+
+type  = float-attribute
+name  = FDRCURVE_000005
+count = 103
+   0.0002068829      0.4009047      0.1263573      0.1317529      0.1540107
+      0.1889866      0.2289248      0.2762553      0.3264414      0.3794968
+       0.432169      0.4847953      0.5367076      0.5872374      0.6346382
+       0.680372      0.7252809      0.7690034      0.8128572      0.8484433
+      0.8883892      0.9256997      0.9635487       1.002211       1.037273
+       1.073273       1.107847       1.148733       1.187455       1.225024
+       1.264543       1.299402       1.343968       1.377286       1.416214
+       1.451237       1.494567       1.534484       1.571822       1.612685
+       1.648402       1.691909       1.731551       1.760952       1.795403
+       1.840636       1.873667       1.916587       1.934236       1.978221
+       2.019654       2.061733        2.10043       2.128167       2.165787
+       2.198495       2.238816       2.266351       2.290382       2.316044
+       2.330888       2.338534       2.367059       2.408434       2.448211
+       2.492287       2.547776       2.585743       2.626261       2.667199
+       2.693608       2.733473       2.772115       2.822311        2.86244
+       2.896768       2.941532       2.995885       3.019068       3.033821
+       3.055522       3.065236       3.110109       3.158539       3.206968
+       3.241313       3.266888       3.299004       3.307497       3.340608
+       3.376365       3.412987       3.449904        3.48682       3.523737
+       3.575013       3.604828       3.634643       3.664457       3.694272
+       3.724087       3.734048       3.734048
+
+type  = float-attribute
+name  = FDRCURVE_000006
+count = 103
+       0.935024       0.209619   0.0001254269   0.0001254269   0.0001254269
+   0.0001254269   0.0001254269   0.0001254269   0.0001254269   0.0001254269
+   0.0001254269   0.0001254269   0.0001254269   0.0001254269   0.0001254269
+   0.0001254269   0.0001254269   0.0001254269   0.0001254269   0.0001254269
+   0.0001254269   0.0001254269   0.0001254269   0.0001254269   0.0001254269
+   0.0001254269   0.0001254269   0.0001254269   0.0001254269   0.0001254269
+   0.0001254269   0.0001254269   0.0001254269   0.0001254269   0.0001254269
+   0.0001254269   0.0001254269     0.02556402     0.06113898     0.09554095
+      0.1225775      0.1604685      0.1872741      0.2199246       0.258509
+      0.2818404      0.3130173      0.3367771      0.3722043      0.4139431
+      0.4476796      0.4714744       0.516918      0.5522736       0.578398
+      0.6069907      0.6375163      0.6612635       0.691253       0.719584
+      0.7382844      0.7650759      0.7774774      0.8066103      0.8250245
+      0.8457912      0.8868767      0.9100459      0.9457257      0.9675924
+      0.9968736       1.002218       1.006163       1.017175       1.037193
+       1.054895       1.077512       1.084262       1.107151       1.133667
+       1.155984        1.17154       1.179231       1.192417       1.209326
+       1.213848       1.215343       1.219159       1.224665       1.227414
+       1.227414       1.227414       1.227414       1.227414       1.227414
+       1.227414       1.227414       1.227414       1.227414       1.227414
+       1.227414       1.227414       1.227414
+
+type  = float-attribute
+name  = FDRCURVE_000008
+count = 103
+   0.0001405352     0.03597834   0.0001385747   0.0005378851   0.0005380705
+   0.0005382558   0.0005384412   0.0005386266   0.0005388119   0.0005389974
+   0.0005391827   0.0005393681   0.0005395535   0.0005397389   0.0005399242
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400304   0.0005400305
+   0.0005400305   0.0005400305   0.0005400305   0.0005400305     0.02012721
+     0.02238119     0.02364293     0.04550429     0.06525137      0.1005773
+      0.1280948      0.1355881      0.1356795      0.1357125      0.1563672
+      0.2080227      0.2211172      0.2280726      0.2286348      0.2289352
+      0.2292357      0.2295362      0.2327214
+
+type  = float-attribute
+name  = FDRCURVE_000010
+count = 103
+      0.4408025    0.004744431   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704
+
+type  = float-attribute
+name  = FDRCURVE_000012
+count = 103
+      0.8672107   -0.006040805   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257   0.0001257257   0.0001257257
+   0.0001257257   0.0001257257   0.0001257257
+
+type  = float-attribute
+name  = FDRCURVE_000014
+count = 103
+       1.308013   -0.006558979   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854   0.0001358854   0.0001358854
+   0.0001358854   0.0001358854   0.0001358854
+
+type  = float-attribute
+name  = FDRCURVE_000016
+count = 103
+   0.0001256089     0.05360962     0.09995289      0.1070954      0.1146693
+      0.1224186      0.1303951      0.1388159      0.1474476      0.1577128
+       0.167575      0.1780653      0.1882804      0.1978607      0.2100452
+      0.2221422       0.234514      0.2468662      0.2610057      0.2746475
+      0.2898112       0.305251      0.3216061      0.3379447      0.3556744
+      0.3743525      0.3939351      0.4116152      0.4303869      0.4480084
+      0.4702969      0.4901514       0.512423      0.5327682      0.5541198
+      0.5748566      0.5985463      0.6202909      0.6429623      0.6679591
+      0.6905057      0.7138593      0.7360252      0.7600271      0.7807624
+      0.8028752      0.8273826      0.8463392      0.8670579      0.8914225
+      0.9092187       0.927521      0.9476168      0.9643991      0.9783087
+      0.9885339       1.003294       1.022583        1.03671       1.051726
+       1.068282       1.093898       1.106171       1.112949       1.132161
+       1.158968       1.169832       1.169944       1.182851       1.210335
+       1.236293       1.239621       1.251464       1.284648       1.295711
+       1.334862       1.378855       1.411469       1.448677       1.482277
+       1.500738       1.561406       1.651219       1.708602       1.791471
+       1.859838       1.908871       1.943371       2.015881       2.080841
+        2.11878        2.17329       2.209409       2.259175       2.276706
+       2.308877       2.327642       2.347657       2.379079       2.389822
+       2.389822       2.389822       2.389822
+
+type  = float-attribute
+name  = FDRCURVE_000018
+count = 103
+      0.1508099    0.009120729   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174   0.0001278174   0.0001278174
+   0.0001278174   0.0001278174   0.0001278174
+
+type  = float-attribute
+name  = FDRCURVE_000020
+count = 103
+      0.7878918   -0.005685311   0.0001328972   0.0001328972   0.0001328972
+   0.0001328972   0.0001328972   0.0001328972   0.0001328972   0.0001328972
+   0.0001328972   0.0001328972   0.0001328972   0.0001328972   0.0001328972
+   0.0001328972   0.0001328973   0.0001328972   0.0001328973   0.0001328972
+   0.0001328972   0.0001328972   0.0001328972   0.0001328972   0.0001328972
+   0.0001328973   0.0001328972   0.0001328972   0.0001328972   0.0001328972
+   0.0001328972   0.0001328972   0.0001328973   0.0001328973   0.0001328972
+   0.0001328973   0.0001328972   0.0001328972   0.0001328972   0.0001328972
+   0.0001328972   0.0001328972   0.0001328973   0.0001328972   0.0001328972
+   0.0001328972   0.0001328972   0.0001328973   0.0001328972   0.0001328972
+   0.0001328972   0.0001328973   0.0001328972   0.0001328972   0.0001328973
+   0.0001328972   0.0001328972   0.0001328973   0.0001328972   0.0001328972
+   0.0001328973   0.0001328972   0.0001328972   0.0001328972   0.0001328972
+   0.0001328972   0.0001328972   0.0001328973   0.0001328972   0.0001328972
+   0.0001328972   0.0001328973   0.0001328972   0.0001328972   0.0001328973
+   0.0001328973   0.0001328972   0.0001328973   0.0001328972   0.0001328973
+   0.0001328973   0.0001328972   0.0001328973   0.0001328972   0.0001328973
+   0.0001328973   0.0001328972   0.0001328972   0.0001328973   0.0001328972
+   0.0001328973   0.0001328973   0.0001328972   0.0001328972   0.0001328973
+   0.0001328972   0.0001328973   0.0001328972   0.0001328972   0.0001328973
+   0.0001328972   0.0001328972   0.0001328972
+
+type  = float-attribute
+name  = FDRCURVE_000022
+count = 103
+      0.5773982   -0.005204226   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704   0.0001270704   0.0001270704
+   0.0001270704   0.0001270704   0.0001270704
+
+type  = float-attribute
+name  = FDRCURVE_000024
+count = 103
+   0.0001257442    0.001426829   0.0001257257   0.0001257293   0.0001257329
+   0.0001257366   0.0001257401   0.0001257438   0.0001257474    0.000125751
+   0.0001257546   0.0001257582   0.0001257618   0.0001257654    0.000125769
+   0.0001257726   0.0001257762   0.0001257798   0.0001257834    0.000125787
+   0.0001257907   0.0001257943   0.0001257979   0.0001258015   0.0001258051
+   0.0001258087   0.0001258123   0.0001258159   0.0001258195   0.0001258231
+   0.0001258267   0.0001258303   0.0001258339   0.0001258375   0.0001258412
+   0.0001258448   0.0001258484    0.000125852   0.0001258556   0.0001258592
+   0.0001258628   0.0001258664     0.00012587   0.0001258736   0.0001258772
+   0.0001258808   0.0001258844   0.0001258881   0.0001258917   0.0001258953
+   0.0001258989   0.0001259025   0.0001259061   0.0001259097   0.0001259133
+   0.0001259169   0.0001259205   0.0001259241   0.0001259277   0.0001259313
+    0.000125935   0.0001259385   0.0001259422   0.0001259458   0.0001259494
+    0.000125953   0.0001259566   0.0001259602   0.0001259638   0.0001259674
+    0.000125971   0.0001259746   0.0001259782   0.0001259818   0.0001259854
+   0.0001259891   0.0001259927   0.0001259963   0.0001259999   0.0001260035
+   0.0001260071   0.0001260107   0.0001260143   0.0001260179   0.0001260215
+   0.0001260251   0.0001260287   0.0001260323   0.0001260359   0.0001260396
+   0.0001260432   0.0001260468   0.0001260504    0.000126054   0.0001260576
+   0.0001260612   0.0001260648   0.0001260684    0.000126072   0.0001260756
+   0.0001260792   0.0001260828   0.0001273692
+
+type  = float-attribute
+name  = FDRCURVE_000026
+count = 103
+      0.4265884    0.005793188   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044   0.0001311044   0.0001311044
+   0.0001311044   0.0001311044   0.0001311044
+
+type  = float-attribute
+name  = FDRCURVE_000028
+count = 103
+   0.0001301169     0.02869913    0.000127668    0.001754558     0.00393675
+    0.005711384    0.006877095    0.008679858     0.01072732     0.01273167
+     0.01433472     0.01660056     0.01847981     0.01957024     0.02106237
+     0.02206293     0.02313554     0.02412004     0.02412066     0.02412128
+     0.02429601     0.02454576     0.02454747     0.02454918      0.0245509
+     0.02455261     0.02455432     0.02455604     0.02455775     0.02455946
+     0.02456118     0.02456289     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02456433     0.02456433     0.02456433     0.02456433     0.02456433
+     0.02545186     0.02545186     0.02545186     0.02545186     0.02563812
+     0.03023623     0.04098004     0.04098948     0.04099891     0.04100835
+     0.04101779     0.04102722     0.04137138
+
+type  = float-attribute
+name  = FDRCURVE_000030
+count = 103
+   0.0001533681     0.04378404      0.1033313      0.1076442      0.1118739
+      0.1172488       0.122999      0.1285395      0.1341144      0.1402682
+      0.1467669      0.1537507       0.161467      0.1687308      0.1760417
+      0.1847022      0.1931286      0.2037206      0.2137144      0.2228726
+      0.2329907      0.2439953      0.2556176      0.2686923      0.2809521
+      0.2940544       0.307114      0.3196681      0.3323289      0.3462853
+      0.3612534      0.3759592      0.3913477        0.40609      0.4212265
+      0.4370354      0.4525943      0.4715174      0.4886562      0.5063039
+      0.5223117       0.539525      0.5578749      0.5767987      0.5953614
+      0.6153822      0.6345625      0.6529058      0.6721744      0.6927783
+      0.7123396      0.7262959      0.7427353      0.7593067      0.7790151
+      0.7958934      0.8094681       0.824332      0.8379098      0.8486901
+      0.8665619      0.8914413      0.9064348      0.9226253      0.9391381
+      0.9473052      0.9576519      0.9733003       0.991258       1.012006
+       1.021424       1.037197       1.050058       1.070218       1.096516
+       1.109387        1.12979       1.148557       1.165756        1.18632
+       1.211664       1.241848       1.261599       1.297639       1.328026
+       1.352968       1.392879        1.41931       1.460008       1.467611
+       1.512716       1.552216       1.564374       1.604533       1.613029
+       1.629768       1.663544       1.696182       1.710611       1.730654
+       1.746832       1.754245       1.770541
+
+type  = float-attribute
+name  = FDRCURVE_000032
+count = 103
+    0.000130851     0.04745044      0.2140912      0.2262312      0.2381638
+      0.2513652      0.2645319      0.2787918      0.2928952      0.3086644
+      0.3243875      0.3402131      0.3557895      0.3724799      0.3887059
+      0.4062132      0.4229448      0.4395583      0.4572504      0.4749723
+      0.4949915      0.5138805      0.5338339       0.554336      0.5747191
+      0.5960035      0.6175069       0.636963      0.6591722      0.6799062
+      0.7028743      0.7241981      0.7454351      0.7678612       0.789704
+      0.8111391      0.8335543      0.8531076      0.8743189      0.8965005
+      0.9190228      0.9410636      0.9637799      0.9860825       1.007292
+       1.028992       1.048388       1.067783        1.08631       1.107857
+       1.127178       1.147278       1.165019       1.181405       1.198831
+       1.216155       1.236288       1.250304       1.265266       1.277978
+       1.293629       1.309376       1.325398       1.337406       1.354065
+       1.374874       1.390782       1.406311       1.421206       1.440245
+       1.462111       1.482907       1.507177       1.533241       1.553177
+       1.583492       1.609707       1.641609       1.659858       1.687095
+       1.721092       1.750695       1.767117       1.794261       1.825513
+       1.856081        1.87556       1.890252       1.912694       1.921404
+       1.934591       1.955067       1.999258       2.001085       2.015528
+        2.02283       2.026539        2.03048       2.036134       2.036134
+       2.096549       2.123153       2.163658
+
+type  = float-attribute
+name  = FDRCURVE_000034
+count = 103
+   0.0001285835    0.001546237   0.0001285645   0.0001344078   0.0001344248
+   0.0001344419   0.0001344589    0.000134476    0.000134493   0.0001345101
+   0.0001345271   0.0001345442   0.0001345613   0.0001345783   0.0001345954
+   0.0001346124   0.0001346295   0.0001346465   0.0001346636   0.0001346806
+   0.0001346977   0.0001347147   0.0001347318   0.0001347489   0.0001347659
+    0.000134783      0.0001348   0.0001348171   0.0001348341   0.0001348512
+   0.0001348683   0.0001348853   0.0001349024   0.0001349194   0.0001349365
+   0.0001349535   0.0001349706   0.0001349876   0.0001350047   0.0001350217
+   0.0001350388   0.0001350558   0.0001350729     0.00013509    0.000135107
+   0.0001351241   0.0001351411   0.0001351582   0.0001351752   0.0001351923
+   0.0001352093   0.0001352264   0.0001352435   0.0001352605   0.0001352776
+   0.0001352946   0.0001353117   0.0001353287   0.0001353458   0.0001353628
+   0.0001353799   0.0001353969    0.000135414   0.0001354311   0.0001354481
+   0.0001354652   0.0001354822   0.0001354993   0.0001355163   0.0001355334
+   0.0001355505   0.0001355675   0.0001355846   0.0001356016   0.0001356187
+   0.0001356357   0.0001356528   0.0001356698   0.0001356869   0.0001357039
+    0.000135721   0.0001357381   0.0001357551   0.0001357721   0.0001357892
+   0.0001358063   0.0001358233   0.0001358404   0.0001358574   0.0001358745
+   0.0001358915   0.0001359086   0.0001359257   0.0001359427   0.0001359598
+   0.0001359768   0.0001359939   0.0001360109    0.000136028    0.000136045
+   0.0001360621   0.0001360791   0.0001378277
+
+type  = float-attribute
+name  = FDRCURVE_000036
+count = 103
+   0.0001349556     0.03036528   0.0001275186   0.0007112506    0.001915395
+    0.002144884    0.002296053    0.002662795    0.002787357    0.003796201
+    0.004200947    0.005056168    0.005774482    0.006492887    0.007496028
+    0.009263123     0.01081359      0.0120294     0.01361794     0.01562686
+     0.01648837     0.01750757     0.01909294     0.02126554     0.02306923
+     0.02525376     0.02639985     0.02825798     0.03083854     0.03213753
+     0.03354308     0.03627075     0.03961994     0.04184676     0.04475963
+     0.04756732      0.0505727      0.0517028     0.05462267     0.05880307
+     0.06261842     0.06699698     0.07126752     0.07493266     0.07982232
+     0.08459385      0.0903602     0.09562009     0.09868934      0.1042238
+      0.1109799      0.1175959      0.1241471      0.1285683      0.1349497
+      0.1399317      0.1455898      0.1539676      0.1613721      0.1665999
+      0.1726906      0.1819412      0.1885455      0.1952121       0.202972
+      0.2090716      0.2170126      0.2247394      0.2336047      0.2426276
+      0.2495086      0.2577052      0.2633977      0.2724806      0.2750361
+      0.2837983      0.2917247      0.2918129      0.2966026      0.3053522
+      0.3097768      0.3140101      0.3168246       0.318654      0.3194749
+      0.3212146      0.3215145      0.3218145      0.3219471      0.3272881
+      0.3277821      0.3281722      0.3285624      0.3289526      0.3292485
+      0.3389481      0.3389817      0.3459373      0.3460624      0.3461875
+      0.3463126      0.3464377      0.3485492
+
+type  = float-attribute
+name  = FDRCURVE_000038
+count = 103
+    0.000133209     0.01136434   0.0001296103   0.0001381888   0.0001384763
+   0.0001387639   0.0001390514    0.000139339   0.0001396265   0.0001399141
+   0.0001402016   0.0001404892   0.0001407767   0.0001410643   0.0001413518
+   0.0001416393   0.0001419269   0.0001422144    0.000142502   0.0001427895
+   0.0001430771   0.0001433646   0.0001436522   0.0001439397   0.0001442273
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016   0.0001444016   0.0001444016
+   0.0001444016   0.0001444016   0.0001444016
+
+type  = float-attribute
+name  = FDRCURVE_000040
+count = 103
+   0.0001642636     0.01540399   0.0001313285   0.0001356105   0.0001357094
+   0.0001358082    0.000135907   0.0001360059   0.0001361047   0.0001362036
+   0.0001363024   0.0001364013   0.0001365001   0.0001365989   0.0001366978
+   0.0001367966   0.0001368955   0.0001369943   0.0001370931    0.000137192
+   0.0001372908   0.0001373897   0.0001374885   0.0001375874   0.0001376862
+    0.000137785   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277   0.0001378277   0.0001378277
+   0.0001378277   0.0001378277   0.0001378277
+
+type  = float-attribute
+name  = FDRCURVE_000042
+count = 103
+   0.0001290158     0.04592605   0.0001263234   0.0001272186   0.0001281142
+   0.0001290098   0.0001299054   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838   0.0001299838   0.0001299838   0.0001299838
+   0.0001299838   0.0001299838      0.1415047      0.1496809      0.1814921
+      0.2086645      0.2135717      0.3677635      0.4644778      0.5549408
+      0.6435645      0.7266507      0.7888406      0.7888407      0.7888407
+      0.7888407      0.7888407      0.7888407
+
+type  = float-attribute
+name  = MDFCURVE_000000
+count = 73
+            -15      0.2012904      0.9990019      0.9953587      0.9946257
+      0.9939411      0.9930446      0.9921166      0.9911391      0.9900017
+      0.9886516      0.9872568      0.9857475      0.9839584      0.9821998
+      0.9803376      0.9783142      0.9757732      0.9732857      0.9705827
+       0.967715      0.9648143      0.9615809      0.9584703      0.9547623
+      0.9510674      0.9469327      0.9424889      0.9381618      0.9334133
+      0.9283807      0.9234325      0.9181204      0.9122301      0.9060926
+      0.8990421      0.8919138      0.8845897      0.8766143      0.8678642
+       0.858606      0.8487147      0.8382692      0.8273162      0.8153268
+      0.8026389      0.7888211      0.7742605      0.7594228       0.743009
+      0.7247953      0.7058714      0.6860718      0.6646967      0.6422309
+      0.6180161      0.5929645      0.5663599      0.5381193       0.507442
+      0.4752062      0.4405759      0.4031311       0.362728      0.3207055
+      0.2771885      0.2325071      0.1843841      0.1358323     0.08848591
+       0.045691     0.01246236              0
+
+type  = float-attribute
+name  = MDFCURVE_000001
+count = 30
+       -6.76317      0.2027042      0.9991152      0.9982488      0.9971582
+      0.9956844      0.9942902       0.992615      0.9896014      0.9856468
+      0.9811345      0.9756458      0.9674772      0.9595972      0.9494304
+      0.9383759      0.9209837      0.8984557      0.8672471      0.8273171
+      0.7795354      0.7242653      0.6582015      0.5794568      0.4887064
+      0.3877341       0.274725       0.170207     0.05901647              0
+
+type  = float-attribute
+name  = MDFCURVE_000003
+count = 34
+      -7.862138      0.2065023      0.9993258      0.9990085      0.9978226
+      0.9970399      0.9965103      0.9963715      0.9958054       0.994854
+      0.9935793      0.9916271      0.9911038      0.9880578      0.9838687
+      0.9783316      0.9722018      0.9671406      0.9590049       0.950079
+      0.9406925      0.9218264      0.9016339      0.8724355       0.835466
+      0.7900257       0.721447      0.6487103      0.5401655      0.4236879
+       0.297401      0.1648436     0.04969501              0
+
+type  = float-attribute
+name  = MDFCURVE_000005
+count = 32
+      -6.691031      0.2039822      0.9990201      0.9986237      0.9984624
+      0.9981664       0.997779      0.9972321      0.9967424      0.9960235
+      0.9946923      0.9922665      0.9899657      0.9868823      0.9828193
+      0.9785769      0.9715788      0.9635624      0.9514578      0.9375747
+      0.9194398       0.895882      0.8618432      0.8203487      0.7666835
+      0.6943364      0.5986507      0.4822131      0.3382905       0.193327
+     0.05909869              0
+
+type  = float-attribute
+name  = MDFCURVE_000016
+count = 27
+      -5.557971      0.2079916      0.9990408      0.9987571      0.9984013
+      0.9980526      0.9977059      0.9975613      0.9961392      0.9948635
+      0.9931214      0.9896046      0.9845423       0.977576      0.9658002
+      0.9489143      0.9267424      0.8936532      0.8419298      0.7735965
+      0.6895755       0.582702       0.456214      0.3181672      0.1709853
+     0.05118083              0
+
+type  = float-attribute
+name  = MDFCURVE_000030
+count = 26
+      -5.216052      0.2031237      0.9990255      0.9983548      0.9973958
+      0.9960889      0.9946554      0.9922587      0.9895159      0.9861856
+      0.9813707      0.9762162      0.9678624      0.9551027      0.9367706
+      0.9132978      0.8752155      0.8220012      0.7560029      0.6611846
+      0.5442548      0.4086871      0.2739722      0.1334073     0.03372214
+              0
+
+type  = float-attribute
+name  = MDFCURVE_000032
+count = 25
+      -5.122294      0.2069397      0.9990187      0.9984457      0.9975929
+      0.9967133      0.9952064       0.992929      0.9903585       0.986625
+       0.981567      0.9753908      0.9662322       0.953253      0.9325279
+      0.9043251      0.8622144      0.8016297      0.7229866      0.6211657
+      0.4954571      0.3567009      0.2062949     0.06970002              0
+
+type = integer-attribute
+name = INT_CMAP
+count = 1
+ 0
+
+type = string-attribute
+name = BYTEORDER_STRING
+count = 10
+'LSB_FIRST~

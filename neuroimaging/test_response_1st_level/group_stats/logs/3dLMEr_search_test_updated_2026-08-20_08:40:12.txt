@@ -1,0 +1,206 @@
+
+Dimensions: 
+rows: 1424 | columns: 5
+
++* Warning: Each "Subj" does not have the same number of "InputFiles"!
+Most Subj have 24 InputFiles. The following Subj differ:
+ Subj  NumInputFiles
+ s7012 20           
+ s7026  8           
+ s7027 20           
+ s7028 20           
+ s7051 16           
+ s8003 20           
+ s8005  4           
+ s8014 20           
+ s8029 16           
+ s8045 12           
+ s8046 20           
+
+Data summary: 
+ Variable  Detected_Type Details                   
+ Subj      Subjects      Num Subjects=63           
+ Group     Categorical   Counts: PTSD=692 | TC=732 
+ Run       Categorical   Unique levels=6           
+ RespType  Categorical   Unique levels=4           
+ InputFile Data          Number of InputFiles=1424 
+
+++ Good: All InputFiles exist.
+
+++ Good: All InputFiles have exactly 1 volume.
+
+++ Good: All InputFiles are on the same grid.
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+1424 response values
+6 levels for factor Run : search1 search2 search3 search4 search5 search6 
+4 levels for factor RespType : baseline cc invalid sr 
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-5106.999, 5894.549]
+
+If the program hangs here for more than, for example, half an hour,
+kill the process because the model specification or something else
+is likely inappropriate.
+
+Loading required package: lme4
+Loading required package: Matrix
+Package lme4 loaded successfully!
+
+Loading required package: lmerTest
+
+Attaching package: ‘lmerTest’
+
+The following object is masked from ‘package:lme4’:
+
+    lmer
+
+The following object is masked from ‘package:stats’:
+
+    step
+
+Package lmerTest loaded successfully!
+
+Loading required package: phia
+Loading required package: car
+Loading required package: carData
+Registered S3 method overwritten by 'car':
+  method           from
+  na.action.merMod lme4
+Package phia loaded successfully!
+
+[1] "Great, test run passed at voxel (33, 33, 42)!"
+[1] "Start to compute 91 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "08/20/26 08:42:35.047"
+Loading required package: snow
+Package snow loaded successfully!
+
+Z slice # 1 done:  08/20/26 08:43:06.922 
+Z slice # 2 done:  08/20/26 08:43:37.524 
+Z slice # 3 done:  08/20/26 08:44:12.579 
+Z slice # 4 done:  08/20/26 08:44:54.226 
+Z slice # 5 done:  08/20/26 08:46:13.978 
+Z slice # 6 done:  08/20/26 08:48:56.639 
+Z slice # 7 done:  08/20/26 08:54:50.798 
+Z slice # 8 done:  08/20/26 09:03:19.080 
+Z slice # 9 done:  08/20/26 09:15:14.117 
+Z slice # 10 done:  08/20/26 09:29:28.852 
+Z slice # 11 done:  08/20/26 09:45:47.169 
+Z slice # 12 done:  08/20/26 10:06:24.547 
+Z slice # 13 done:  08/20/26 10:36:59.742 
+Z slice # 14 done:  08/20/26 11:16:05.084 
+Z slice # 15 done:  08/20/26 12:03:04.231 
+Z slice # 16 done:  08/20/26 12:56:53.660 
+Z slice # 17 done:  08/20/26 13:56:10.442 
+Z slice # 18 done:  08/20/26 14:59:54.237 
+Z slice # 19 done:  08/20/26 16:08:33.800 
+Z slice # 20 done:  08/20/26 17:21:56.214 
+Z slice # 21 done:  08/20/26 18:39:01.531 
+Z slice # 22 done:  08/20/26 20:03:04.137 
+Z slice # 23 done:  08/20/26 21:37:31.569 
+Z slice # 24 done:  08/20/26 23:18:20.858 
+Z slice # 25 done:  08/21/26 01:04:47.932 
+Z slice # 26 done:  08/21/26 02:55:48.322 
+Z slice # 27 done:  08/21/26 04:55:12.624 
+Z slice # 28 done:  08/21/26 07:07:58.120 
+Z slice # 29 done:  08/21/26 09:28:19.519 
+Z slice # 30 done:  08/21/26 11:52:05.088 
+Z slice # 31 done:  08/21/26 14:18:30.117 
+Z slice # 32 done:  08/21/26 16:47:40.366 
+Z slice # 33 done:  08/21/26 19:18:20.030 
+Z slice # 34 done:  08/21/26 21:49:30.276 
+Z slice # 35 done:  08/22/26 00:21:24.319 
+Z slice # 36 done:  08/22/26 02:54:42.229 
+Z slice # 37 done:  08/22/26 05:28:18.776 
+Z slice # 38 done:  08/22/26 08:02:00.438 
+Z slice # 39 done:  08/22/26 10:35:12.931 
+Z slice # 40 done:  08/22/26 13:08:19.224 
+Z slice # 41 done:  08/22/26 15:40:57.201 
+Z slice # 42 done:  08/22/26 18:12:38.600 
+Z slice # 43 done:  08/22/26 20:43:18.415 
+Z slice # 44 done:  08/22/26 23:11:59.816 
+Z slice # 45 done:  08/23/26 01:38:51.015 
+Z slice # 46 done:  08/23/26 04:03:59.768 
+Z slice # 47 done:  08/23/26 06:27:42.427 
+Z slice # 48 done:  08/23/26 08:49:45.975 
+Z slice # 49 done:  08/23/26 11:11:19.250 
+Z slice # 50 done:  08/23/26 13:31:16.677 
+Z slice # 51 done:  08/23/26 15:48:56.072 
+Z slice # 52 done:  08/23/26 18:03:45.423 
+Z slice # 53 done:  08/23/26 20:15:38.147 
+Z slice # 54 done:  08/23/26 22:24:18.439 
+Z slice # 55 done:  08/24/26 00:29:26.328 
+Z slice # 56 done:  08/24/26 02:31:14.796 
+Z slice # 57 done:  08/24/26 04:29:04.195 
+Z slice # 58 done:  08/24/26 06:22:46.592 
+Z slice # 59 done:  08/24/26 08:12:12.761 
+Z slice # 60 done:  08/24/26 09:56:48.472 
+Z slice # 61 done:  08/24/26 11:36:56.691 
+Z slice # 62 done:  08/24/26 13:12:13.641 
+Z slice # 63 done:  08/24/26 14:42:06.677 
+Z slice # 64 done:  08/24/26 16:06:16.807 
+Z slice # 65 done:  08/24/26 17:24:25.539 
+Z slice # 66 done:  08/24/26 18:37:03.039 
+Z slice # 67 done:  08/24/26 19:42:58.710 
+Z slice # 68 done:  08/24/26 20:42:02.721 
+Z slice # 69 done:  08/24/26 21:34:28.999 
+Z slice # 70 done:  08/24/26 22:20:06.091 
+Z slice # 71 done:  08/24/26 22:59:14.157 
+Z slice # 72 done:  08/24/26 23:31:41.777 
+Z slice # 73 done:  08/24/26 23:57:31.351 
+Z slice # 74 done:  08/25/26 00:16:24.677 
+Z slice # 75 done:  08/25/26 00:26:55.224 
+Z slice # 76 done:  08/25/26 00:32:05.885 
+Z slice # 77 done:  08/25/26 00:32:36.531 
+Z slice # 78 done:  08/25/26 00:32:37.051 
+Z slice # 79 done:  08/25/26 00:32:37.572 
+Z slice # 80 done:  08/25/26 00:32:38.088 
+Z slice # 81 done:  08/25/26 00:32:38.604 
+Z slice # 82 done:  08/25/26 00:32:39.125 
+Z slice # 83 done:  08/25/26 00:32:39.638 
+Z slice # 84 done:  08/25/26 00:32:40.242 
+Z slice # 85 done:  08/25/26 00:32:40.931 
+Z slice # 86 done:  08/25/26 00:32:41.449 
+Z slice # 87 done:  08/25/26 00:32:41.973 
+Z slice # 88 done:  08/25/26 00:32:42.624 
+Z slice # 89 done:  08/25/26 00:32:43.141 
+Z slice # 90 done:  08/25/26 00:32:43.657 
+Z slice # 91 done:  08/25/26 00:32:44.179 
+++ Smallest FDR q [0 Run Chi-sq] = 1.93208e-13
+++ Smallest FDR q [1 RespType Chi-sq] = 0.00449501
+[7m*+ WARNING:[0m Smallest FDR q [2 Group Chi-sq] = 0.999627 ==> few true single voxel detections
+++ Smallest FDR q [3 Run:RespType Chi-sq] = 0.000252552
+[7m*+ WARNING:[0m Smallest FDR q [4 Run:Group Chi-sq] = 0.175449 ==> few true single voxel detections
+++ Smallest FDR q [5 RespType:Group Chi-sq] = 0.000188426
+[7m*+ WARNING:[0m Smallest FDR q [6 Run:RespType:Group Chi-sq] = 0.219667 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [8 PTSD-TC Z] = 0.815978 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [10 cc-baseline Z] = 0.999899 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [12 sr-baseline Z] = 0.9999 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [14 cc-sr Z] = 0.999892 ==> few true single voxel detections
+++ Smallest FDR q [16 sr-invalid Z] = 0.0168566
+[7m*+ WARNING:[0m Smallest FDR q [18 cc-baseline_PTSD Z] = 0.999898 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [20 cc-baseline_TC Z] = 0.999894 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [22 sr-baseline_PTSD Z] = 0.999899 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [24 sr-baseline_TC Z] = 0.999898 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [26 cc-sr_PTSD Z] = 0.999895 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [28 cc-sr_TC Z] = 0.967 ==> few true single voxel detections
+++ Smallest FDR q [30 sr-inv_PTSD Z] = 0.076637
+++ Smallest FDR q [32 sr-inv_TC Z] = 0.0304906
+[7m*+ WARNING:[0m Smallest FDR q [34 PTSD-TC_early Z] = 0.99989 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [36 PTSD-TC_late Z] = 0.727428 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [38 PTSD-TC_cc Z] = 0.999885 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [40 PTSD-TC_baseline Z] = 0.99989 ==> few true single voxel detections
+[7m*+ WARNING:[0m Smallest FDR q [42 PTSD-TC_sr Z] = 0.430205 ==> few true single voxel detections
+[1] "Congratulations! You've got an output group_stats/afni_models/search_testResp_LME/3dLMEr_search_testResp+tlrc"

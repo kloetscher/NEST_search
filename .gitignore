@@ -39,3 +39,6 @@ venv/
 *.out
 slurm-*.*
 
+*.BRIK
+*.BRIK.gz
+*.HEAD
