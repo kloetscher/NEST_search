@@ -285,6 +285,7 @@ dat <- inner_join(beh, neuro, by = join_keys, relationship = "many-to-many") %>%
 
 dat %>% count(run, Group, roi, trialType, name = "n_subjects") %>% print(n = 60)
 ```
+
 ```{r}
 ## ---- 4. Plot function (generalized) ----------------------------------------
 make_run_panel <- function(this_run, this_group,
@@ -421,7 +422,7 @@ make_contrast_dat <- function(d = dat, defs = contrast_defs, rt = rt_mode) {
       transmute(
         Subject, Group, run, roi,
         contrast = cname,
-        meanBeta = .data[[ba]] - .data[[bb]],
+        meanBeta = .data[[ba]],                                    # <- condition beta, not a difference
         meanRT   = if (rt == "contrast") .data[[ra]] - .data[[rb]] else .data[[ra]]
       )
   })
@@ -453,7 +454,7 @@ plots_diff <- setNames(
   Map(function(r, g) make_run_panel(
         r, g, d = dat_diff, facet_col = "contrast",
         x_lab = if (rt_mode == "contrast") "\u0394 Mean search RT (ms)" else "Mean search RT (ms)",
-        y_lab = "\u0394 Mean ROI beta", tag = "diff"),
+        y_lab = "Condition Mean ROI beta", tag = "diff"),
       grid$run, grid$Group),
   paste("diff", grid$run, grid$Group, sep = "_"))
 ```
