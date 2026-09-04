@@ -41,7 +41,9 @@ save_figs_path <- file.path(proj_dir, 'figs/')
 ```{r}
 search_merge <- read.csv(file.path(processed_behavioral_dir, "search_behavioral_data_processed.csv"))
 self_report_data <- read.csv(file.path(processed_selfreport_dir, "NEST_self_report_data_with_scanners_processed.csv"))
-neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_standard_long.csv"))
+#neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_standard_long.csv"))
+neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_native.csv"))
+
 ```
 
 ## Setup: Set Subjects
