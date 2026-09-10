@@ -20,4 +20,4 @@ now=`date +%Y-%m-%d_%H:%M:%S`
 
 # run, save output
 #bash scripts/search_trialtype_glm_perrun.sh $sub >>${LOG_DIR}/search_trialtype_glm_$sub_$now.txt 2>&1 
-bash search_trialtype_glm_perrun.sh "$sub" >> "search_trialtype_glm_${sub}_${now}.txt" 2>&1
+bash search_trialtype_8context_glm_perrun.sh "$sub" >> "search_trialtype_glm_${sub}_${now}.txt" 2>&1
