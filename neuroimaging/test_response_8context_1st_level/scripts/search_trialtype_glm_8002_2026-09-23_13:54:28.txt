@@ -1,0 +1,26 @@
+Source the FSL configuration script using:
+     . /gpfs/milgram/apps/hpc.rhel7/software/FSL/6.0.3-centos7_64/etc/fslconf/fsl.sh To use FSLeyes GUI, load the separate FSLeyes module.
+concatenating nuissance regs for sub_8002_search_1
+creating design file for sub_8002_search_1
+[2026-09-23 13:54:29] running test response glm for sub_8002_search_1
+[2026-09-23 14:00:25] test_response glm complete for sub_8002_search_1
+concatenating nuissance regs for sub_8002_search_2
+creating design file for sub_8002_search_2
+[2026-09-23 14:00:25] running test response glm for sub_8002_search_2
+[2026-09-23 14:06:22] test_response glm complete for sub_8002_search_2
+concatenating nuissance regs for sub_8002_search_3
+creating design file for sub_8002_search_3
+[2026-09-23 14:06:22] running test response glm for sub_8002_search_3
+[2026-09-23 14:11:46] test_response glm complete for sub_8002_search_3
+concatenating nuissance regs for sub_8002_search_4
+creating design file for sub_8002_search_4
+[2026-09-23 14:11:46] running test response glm for sub_8002_search_4
+[2026-09-23 14:16:54] test_response glm complete for sub_8002_search_4
+concatenating nuissance regs for sub_8002_search_5
+creating design file for sub_8002_search_5
+[2026-09-23 14:16:54] running test response glm for sub_8002_search_5
+[2026-09-23 14:21:53] test_response glm complete for sub_8002_search_5
+concatenating nuissance regs for sub_8002_search_6
+creating design file for sub_8002_search_6
+[2026-09-23 14:21:54] running test response glm for sub_8002_search_6
+[2026-09-23 14:26:31] test_response glm complete for sub_8002_search_6

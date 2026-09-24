@@ -36,7 +36,7 @@ set fmri(outputdir) "outdir"
 set fmri(tr) 1.000000 
 
 # Total volumes
-set fmri(npts) 426
+set fmri(npts) vols
 
 # Delete volumes
 set fmri(ndelete) 0

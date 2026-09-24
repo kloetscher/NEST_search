@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=test_response_subj
+#SBATCH --job-name=test_response_8context_subj
 #SBATCH --ntasks=1 --nodes=1
 #SBATCH --mem-per-cpu=30000
 #SBATCH --time=22:00:00
@@ -8,6 +8,7 @@
 
 #sub='7012"
 sub="$1"
+#sub="7002"
 
 # initialize subject info
 #source run_scripts/globals.sh
