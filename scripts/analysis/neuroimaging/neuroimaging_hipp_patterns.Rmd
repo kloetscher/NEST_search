@@ -1,0 +1,112 @@
+## ---------------------------------------------------------------------------
+## cc pattern variance (representation strength) vs. correct cc RT, by group
+## Unit: subject x run x ROI.  Pattern variance = for each voxel, variance of
+## its beta across the 8 cc context patterns, averaged over voxels.
+## ---------------------------------------------------------------------------
+```{r}
+## ---------------------------------------------------------------------------
+## cc pattern variance (representation strength) vs. correct cc RT, by group
+## Unit: subject x run x ROI.  Pattern variance = for each voxel, variance of
+## its beta across the 8 cc context patterns, averaged over voxels.
+## ---------------------------------------------------------------------------
+
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggplot2)
+library(lmerTest)
+
+## ---- 0. CONFIG -------------------------------------------------------------
+voxel_root      <- "<path1>"   # dir that contains {subj}/native_masked_pe_files/
+rois            <- c("caudate", "putamen", "hippocampus")
+runs            <- paste0("search_", 1:6)
+cc_conds        <- paste0("cc", 1:8)
+center_patterns <- TRUE        # subtract each pattern's mean across voxels, so
+                               # univariate context differences don't count as "variance"
+
+## ---- 1. Pattern variance per subject x run x ROI ---------------------------
+subjects <- list.dirs(voxel_root, recursive = FALSE, full.names = FALSE)
+subjects <- subjects[grepl("^[0-9]+$", subjects)]
+
+pattern_var_one <- function(subject, run, roi) {
+  files <- file.path(voxel_root, subject, "native_masked_pe_files",
+                     sprintf("masked_pe_%s_%s_%s.csv", cc_conds, run, roi))
+  if (!all(file.exists(files))) return(NULL)
+  pats <- sapply(files, function(f) scan(f, skip = 1, quiet = TRUE))  # voxels x 8
+  if (!is.matrix(pats)) return(NULL)                                  # unequal voxel counts
+  if (center_patterns) pats <- sweep(pats, 2, colMeans(pats))
+  tibble(subject = subject, run = run, roi = roi,
+         pattern_var = mean(apply(pats, 1, var)),
+         n_vox = nrow(pats))
+}
+
+grid <- expand_grid(subject = subjects, run = runs, roi = rois)
+pvar <- pmap_dfr(grid, pattern_var_one)
+cat(nrow(grid) - nrow(pvar), "subject x run x ROI combos dropped (missing files or voxel mismatch)\n")
+
+## ---- 2. Correct cc RT per subject x run ------------------------------------
+rt <- search_merge.test %>%
+  ungroup() %>%                              # search_merge.test is rowwise
+  filter(trialType == "cc", Accuracy == 1, excl_trial == 0, !is.na(searchRT)) %>%
+  group_by(Subject, Epoch) %>%
+  summarise(mean_rt = mean(searchRT), n_trials = n(), .groups = "drop") %>%
+  mutate(subject = as.character(Subject), run = paste0("search_", Epoch)) %>%
+  select(subject, run, mean_rt, n_trials)
+
+## ---- 3. Join -----------------------------------------------------------------
+dat <- pvar %>%
+  inner_join(rt, by = c("subject", "run")) %>%
+  mutate(Group = factor(ifelse(substr(subject, 1, 1) == "8", "PTSD", "TC"),
+                        levels = c("TC", "PTSD")),
+         run = factor(run, levels = runs))
+
+dat %>% distinct(subject, Group) %>% count(Group)
+
+## ---- 4. Stage 1: between-subject correlation, per group x ROI x run --------
+run_cors <- dat %>%
+  group_by(Group, roi, run) %>%
+  summarise(n = n(),
+            r = cor(pattern_var, mean_rt),
+            p = cor.test(pattern_var, mean_rt)$p.value,
+            .groups = "drop") %>%
+  mutate(p_bonf = p.adjust(p, "bonferroni"))   # across all 36 tests
+print(run_cors, n = Inf)
+
+## ---- 5. Stage 2: all runs pooled, per group x ROI --------------------------
+## pattern_var z-scored within ROI, then split into between-subject (subject mean)
+## and within-subject (run deviation) parts; run in the model soaks up learning.
+dat <- dat %>%
+  group_by(roi) %>%
+  mutate(pvar_z = as.numeric(scale(pattern_var))) %>%
+  group_by(roi, subject) %>%
+  mutate(pvar_between = mean(pvar_z),
+         pvar_within  = pvar_z - pvar_between) %>%
+  ungroup()
+
+mm_results <- expand_grid(g = c("TC", "PTSD"), r = rois) %>%
+  pmap_dfr(function(g, r) {
+    d <- dat %>% filter(Group == g, roi == r)
+    m <- lmer(mean_rt ~ pvar_within + pvar_between + run + (1 | subject), data = d)
+    cf <- summary(m)$coefficients[c("pvar_within", "pvar_between"), ]
+    tibble(Group = g, roi = r, term = rownames(cf),
+           estimate = cf[, "Estimate"], se = cf[, "Std. Error"],
+           df = cf[, "df"], p = cf[, "Pr(>|t|)"])
+  }) %>%
+  mutate(p_bonf = p.adjust(p, "bonferroni"))
+print(mm_results)
+
+## ---- 6. Plots: one figure per ROI, Group x run -----------------------------
+for (r in rois) {
+  p <- ggplot(filter(dat, roi == r), aes(x = pattern_var, y = mean_rt)) +
+    geom_point(aes(fill = Group), shape = 21, color = "black", size = 2) +
+    geom_smooth(method = "lm", se = TRUE, color = "black", linewidth = 0.6) +
+    scale_fill_manual(values = c(TC = "white", PTSD = "black")) +
+    facet_grid(Group ~ run, scales = "free_x") +
+    labs(x = "Pattern variance across cc contexts",
+         y = "Mean correct cc RT (ms)", title = r) +
+    theme_classic(base_size = 12) +
+    theme(legend.position = "none")
+  print(p)
+}
+```
+```

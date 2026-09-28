@@ -1,0 +1,301 @@
+---
+title: "more_neuroimaging_analysis"
+output: html_document
+date: "2026-09-24"
+---
+
+## Setup: Environment
+```{r, message=FALSE, warning=FALSE}
+# Clear environment
+rm(list=ls())
+
+# Load necessary packages
+library(tidyverse)
+library(ggplot2)
+library(scales)
+library(nlme)
+library(psych)
+library(emmeans)
+library(lme4)
+library(zoo)
+library(sjstats)
+library(pwr)
+library(gridExtra)
+library(patchwork)
+library(Hmisc)
+library(reshape)
+library(broom)
+```
+
+## Setup: Set directories
+```{r}
+# ---- Set raw behavioral data home directory ----
+proj_dir <- '~/Projects/NEST_search/'
+processed_behavioral_dir <- file.path(proj_dir, 'data/processed/behavioral/')
+processed_selfreport_dir <- file.path(proj_dir, 'data/processed/self_report/')
+processed_neuroimaging_data_dir <- '/Users/kbl26/Desktop/tmp_neuroimaging/search_test_response_8context_trace_masked_native'
+save_figs_path <- file.path(proj_dir, 'figs/')
+```
+
+## Setup: Load processed behavioral and self report data
+```{r}
+search_merge <- read.csv(file.path(processed_behavioral_dir, "search_behavioral_data_processed.csv"))
+self_report_data <- read.csv(file.path(processed_selfreport_dir, "NEST_self_report_data_with_scanners_processed.csv"))
+#neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_standard_long.csv"))
+#neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_native.csv"))
+```
+
+## Add stimulus onset times
+```{r}
+search_merge <- search_merge %>%
+  mutate(onset = round(stimOn - runStart))
+```
+
+## Setup: Set Subjects
+```{r}
+nest_sublist <- unique(search_merge$Subject)
+
+# ---- Exclude subjects with unusable behavioral data ----
+  # NEST:
+    # 7015: Didn't comprehend task
+    # 7041: Panicked, no data for Search
+    # 8039: bathroom, but unclear when. Scans/TRs are confusing.
+    # 8006: Unexplained steep drop in performance midway through experiment
+    # 8015: below chance for 10/24 blocks
+
+# --- remove behavioral exclusions ---- #
+excl_behav_subs <- c(7041,7015,8039,8006,8015)
+search_merge <- search_merge[!search_merge$Subject %in% excl_behav_subs, ]
+
+# ---- Print out N subjects after exclusions ---- #
+included_subjects <- unique(search_merge$Subject)
+n_tc   <- sum(included_subjects >= 7000 & included_subjects < 8000)
+n_ptsd <- sum(included_subjects >= 8000 & included_subjects < 9000)
+cat("N TC:  ", n_tc, "\nN PTSD:", n_ptsd, "\n")
+
+
+# ---- Incomplete behavioral data ---- #
+# 7005: No Mem2; ran out of time
+# 7051: No data after Search 4; ran out of time.
+# 8044: No data after Search 6; got uncomfortable in scanner
+# 8045: No data after Search 3; ran out of time.
+# 8046: No data after Mem2; ran out of time.
+
+# ---- Phase Block/Trial design ---- #
+# -- TEST PHASE: Learn (implicitly) to use CC and SR cues to guide attention
+# 24 Blocks (1-24)
+#   24 Trials per Block     --> 576 Total Trials
+# Run/Epoch = 4 Blocks
+#
+# -trial breakdown-
+# 120 *SR* trials
+  # 96 valid for 1 quadrant
+  # 24 invalid (invalid quadrant AND direction)
+    # 8 trials per 3 (invalid) quadrants
+# 192 *CC* trials
+  # 48 trials per 4 quadrants 
+    # 20-25 trials per direction per 4 quadrants
+# 264 *baseline* trials
+  #  88 trials per 3 quadrants
+#
+# -- RECOG PHASE (Mem): Can you remember which quadrant the T was in?
+# 2 Blocks (25-26)
+#   24 Trials per Block     --> 48 Total Trials
+# Block 1: remember quadrant
+# Block 2: remember direction
+# 
+# NOTE: RTs are not meaningful for this phase
+#
+# -- MULT-Ts PHASE: Which (of 2) Ts do you recognize faster?
+# 2 Blocks (27-28)
+#   20 Trials per Block     --> 40 Total Trials 
+      # 12 trials baseline_samequad
+          # acc
+            # 0 (incorrect)
+            # 3 (correct)
+      # 12 trials baseline_diffquad
+            # acc
+            # 0 (incorrect)
+            # 4 (response target 1)
+            # 5 (response target 2)
+      # 12 trials CC vs SR (4 trials in each of 3 quadrants)
+          # acc
+            # 0 (incorrect)
+            # 4 ( CC )
+            # 5 ( SR )
+      # 4  trials CC + SR  (4 trials in 1 quadrant)
+          # acc
+            # 0 (incorrect)
+            # 3 (correct)
+# Run = 2 Blocks
+#
+# trialType:
+# baseline_samequad : no cue present, both Ts are in the same quadrant
+# baseline_diffquad : no cue present, both Ts are in different quadrants
+# CC + SR           : CC and SR cue both present, cues indicate same T direction
+#                     --> CC cues used are ones that have Ts that face same direction and point to same quadrant as the SR cues)
+# CC vs SR          : CC and SR cue both present, cues indicate different T directions
+#                     --> CC cues used are ones that have Ts that face opposite directions as the SR cues)
+#----------> 576+48+40 = 664 Total trials for experiment
+```
+
+## Setup: Set plotting colors 
+```{r}
+# ---- Plotting colors ---- #
+baseline_col <- "#44AA99"   # grey
+cc_col       <- "#88CCEE"   # light blue
+sr_col       <- "#882255"   #red
+incorrect_col <- "gray"
+  
+color_labels <- c("baseline_col", "cc_col", "sr_col")
+color_values <- c(baseline_col, cc_col, sr_col)
+
+df_colors <- data.frame(
+  label = factor(color_labels, levels = color_labels),
+  color = color_values)
+
+ggplot(df_colors, aes(x = label, y = 1, fill = color)) +
+  geom_tile(color = "black") + scale_fill_identity() + theme_minimal() +
+  theme(axis.text.y = element_blank(), axis.ticks = element_blank(), axis.title = element_blank(),
+        axis.text.x = element_text(angle = 45, hjust = 1))
+
+# ---- Figure settings ---- #
+axes_labels_size <- 6   # axis titles (x/y labels)
+axes_tick_size   <- 5   # tick labels + legend text
+
+```
+
+# Preproc TEST: Add column for outlier RTs
+```{r}
+# remove outlier RTs
+search_merge_persubj <- search_merge %>%
+  filter(Phase=="Test" & Accuracy == 1) %>% 
+  group_by(Subject, trialType) %>% 
+  summarise(searchRT_m = mean(searchRT, na.rm = T), searchRT_sd = sd(searchRT, na.rm = T)) %>% 
+  mutate(searchRT_high = searchRT_m + 3*searchRT_sd, searchRT_low = searchRT_m - 3*searchRT_sd) %>% 
+  ungroup()
+
+search_merge.test <- merge(search_merge, search_merge_persubj, by = c("Subject", "trialType")) %>% 
+  filter(Phase=="Test") %>%
+  rowwise() %>%
+  mutate(excl_trial = ifelse(searchRT > searchRT_high, 1, 
+                             ifelse(searchRT < searchRT_low, 1, 0)))
+
+# how many trials?
+#table(search_merge.test$Subject, search_merge.test$excl_trial)
+```
+
+## Add gorup columns
+```{r}
+## ---- Add Group to source data ----------------------------------------------
+search_merge.test <- search_merge.test %>%
+  mutate(Group = ifelse(substr(as.character(Subject), 1, 1) == "8", "PTSD", "TC"))
+```
+
+## Extract trial-level ROI amplitudes at stimulus onset
+```{r}
+## Extract previous same-type trial ROI amplitude (HRF-shifted)
+TR <- 1   # seconds per volume; set to your acquisition TR
+
+# ---- load all subject trace files, reshape to long (one row per volume) ---- #
+trace_files <- list.files(processed_neuroimaging_data_dir,
+                          pattern = "_meansub_filtered_func_native\\.csv$",
+                          full.names = TRUE)
+
+trace_long <- map_dfr(trace_files, read.csv) %>%
+  select(-n_voxels, -n_vols) %>%
+  pivot_longer(starts_with("vol_"),
+               names_to = "vol", names_prefix = "vol_",
+               names_transform = list(vol = as.integer),
+               values_to = "amplitude")
+
+# ---- for each volume, mean amplitude 4 and 5 TRs later ---- #
+trace_hrf <- trace_long %>%
+  group_by(subject, run, roi) %>%
+  arrange(vol, .by_group = TRUE) %>%
+  mutate(amp_hrf = (lead(amplitude, 4) + lead(amplitude, 5)) / 2) %>%
+  ungroup() %>%
+  select(subject, run, roi, vol, amp_hrf)
+
+# ---- for each trial, locate most recent previous trial of the same type (within run) ---- #
+trial_df <- search_merge.test %>%
+  ungroup() %>%
+  select(Subject, Group, Epoch, Block, Trial, trialType, onset, searchRT, Accuracy, excl_trial) %>%
+  filter(Accuracy == 1) %>%
+  mutate(run = paste0("search_", Epoch),
+         vol = as.integer(floor(onset / TR)) + 1L) %>%
+  group_by(Subject, Epoch, trialType) %>%
+  arrange(Block, Trial, .by_group = TRUE) %>%
+  mutate(prev_vol = lag(vol)) %>%
+  ungroup()
+
+# ---- attach previous-trial amplitude: one row per trial x roi ---- #
+trial_amp <- trial_df %>%
+  expand_grid(roi = unique(trace_long$roi)) %>%
+  left_join(trace_hrf,
+            by = c("Subject" = "subject", "run",
+                   "roi", "prev_vol" = "vol")) %>%
+  arrange(Subject, Epoch, Block, Trial)
+```
+
+
+## Subsequent RT analysis: within-subject correlations + figure
+```{r}
+# ---- within-subject correlation: prior same-type amplitude vs current RT ---- #
+rt_corrs <- trial_amp %>%
+  filter(trialType %in% c("cc", "s-r"),
+         Accuracy == 1, excl_trial == 0,
+         !is.na(amp_hrf), !is.na(searchRT)) %>%
+  group_by(Subject, Group, roi, trialType) %>%
+  summarise(r = cor(amp_hrf, searchRT), n_trials = n(), .groups = "drop")
+
+# ---- summarise across subjects: mean r and SEM ---- #
+rt_corrs_summary <- rt_corrs %>%
+  filter(!is.na(r)) %>%
+  group_by(Group, roi, trialType) %>%
+  summarise(mean_r = mean(r), sem = sd(r) / sqrt(n()), n_subj = n(),
+            .groups = "drop") %>%
+  mutate(roi = factor(roi, levels = c("putamen", "caudate", "hippocampus")),
+         trialType = factor(trialType, levels = c("cc", "s-r"),
+                            labels = c("Context", "S-R")),
+         Group = factor(Group, levels = c("TC", "PTSD")))
+
+# ---- figure ---- #
+# ---- shared y-limits across groups ---- #
+y_lims <- range(c(rt_corrs_summary$mean_r - rt_corrs_summary$sem,
+                  rt_corrs_summary$mean_r + rt_corrs_summary$sem, 0))
+
+roi_cols <- c("putamen" = "#AA4499", "caudate" = "#332288", "hippocampus" = "#6699CC")
+
+plot_group <- function(g) {
+  rt_corrs_summary %>%
+    filter(Group == g) %>%
+    ggplot(aes(x = roi, y = mean_r, fill = roi)) +
+    geom_col(width = 0.8) +
+    geom_errorbar(aes(ymin = mean_r - sem, ymax = mean_r + sem),
+                  width = 0, colour = "grey40", linewidth = 0.3) +
+    geom_hline(yintercept = 0, linewidth = 0.3) +
+    geom_vline(data = data.frame(trialType = factor("S-R", levels = c("Context", "S-R"))),
+               aes(xintercept = 0.4), colour = "grey60", linewidth = 0.3) +
+    facet_grid(~ trialType) +
+    scale_y_continuous(limits = y_lims) +
+    scale_fill_manual(values = roi_cols) +
+    labs(title = g, x = NULL, y = "Within-subject r (prior amplitude, RT)") +
+    theme_classic() +
+    theme(legend.position  = "none",
+          strip.background = element_blank(),
+          strip.text       = element_text(size = axes_labels_size),
+          panel.spacing    = unit(0, "pt"),
+          plot.title       = element_text(size = axes_labels_size, hjust = 0.5),
+          axis.title       = element_text(size = axes_labels_size),
+          axis.text        = element_text(size = axes_tick_size),
+          axis.text.x      = element_text(angle = 45, hjust = 1))
+}
+
+plot_group("TC") | plot_group("PTSD")
+```
+
+
+
+
+
