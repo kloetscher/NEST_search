@@ -1,0 +1,182 @@
+---
+title: "generate GLM timing files (LSS 1 vs 95 version)"
+output: html_document
+date: "2026-09-09"
+---
+
+## Setup: Environment
+```{r, message=FALSE, warning=FALSE}
+# Clear environment
+rm(list=ls())
+
+# Load necessary packages
+library(tidyverse)
+```
+
+## Setup: Set directories
+```{r}
+# ---- Set raw behavioral data home directory ----
+proj_dir <- '~/Projects/NEST_search/'
+processed_behavioral_dir <- file.path(proj_dir, 'data/processed/behavioral/')
+save_timing_files_dir <- file.path(proj_dir, 'neuroimaging/test_response_LSS_1st_level/timing_files')
+```
+
+## Setup: Load processed behavioral and self report data
+```{r}
+search_merge <- read.csv(file.path(processed_behavioral_dir, "search_behavioral_data_processed.csv"))
+```
+
+## Setup: Set Subjects
+```{r}
+nest_sublist <- unique(search_merge$Subject)
+
+# ---- Exclude subjects with unusable behavioral data ----
+  # NEST:
+    # 7015: Didn't comprehend task
+    # 7041: Panicked, no data for Search
+    # 8039: bathroom, but unclear when. Scans/TRs are confusing.
+    # 8006: Unexplained steep drop in performance midway through experiment
+    # 8015: below chance for 10/24 blocks
+
+# --- remove behavioral exclusions ---- #
+excl_behav_subs <- c(7041,7015,8039,8006,8015)
+search_merge <- search_merge[!search_merge$Subject %in% excl_behav_subs, ]
+
+# ---- Print out N subjects after exclusions ---- #
+included_subjects <- unique(search_merge$Subject)
+n_tc   <- sum(included_subjects >= 7000 & included_subjects < 8000)
+n_ptsd <- sum(included_subjects >= 8000 & included_subjects < 9000)
+cat("N TC:  ", n_tc, "\nN PTSD:", n_ptsd, "\n")
+
+# ---- Incomplete behavioral data ---- #
+# 7005: No Mem2; ran out of time
+# 7051: No data after Search 4; ran out of time.
+# 8044: No data after Search 6; got uncomfortable in scanner
+# 8045: No data after Search 3; ran out of time.
+# 8046: No data after Mem2; ran out of time.
+
+# ---- Neuroimaging Exclusions ---- #
+# -- Motion
+  # 8029: Search 3, 5
+  # 8046: Search 5
+  # 8014: Search 6, MultTs
+  # 8013: mem1, mem2
+  # 8006: Search 3
+  # 8005: Search 1,3,4,5,6, MultTs
+  # 8003: Search 3
+  # 7028: Search 1
+  # 7027: Search 1
+  # 7026: Search 2,3,4,5, mem 1,2, MultTs
+  # 7012: Search 6
+
+exclusions <- list(
+  "8029" = c(3, 5),
+  "8046" = 5,
+  "8014" = 6,
+  "8006" = 3,
+  "8005" = c(1, 3, 4, 5, 6),
+  "8003" = 3,
+  "7028" = 1,
+  "7027" = 1,
+  "7026" = c(2, 3, 4, 5),
+  "7012" = 6
+)
+
+exclude_df <- data.frame(
+  Subject = as.integer(rep(names(exclusions), lengths(exclusions))),
+  Epoch   = unlist(exclusions, use.names = FALSE)
+)
+
+search_merge.clean <- anti_join(search_merge, exclude_df,
+                                by = c("Subject", "Epoch"))
+```
+
+# Preproc TEST: Add column for outlier RTs
+```{r}
+# remove outlier RTs
+search_merge_persubj <- search_merge.clean %>%
+  filter(Phase=="Test" & Accuracy == 1) %>% 
+  group_by(Subject, trialType) %>% 
+  summarise(searchRT_m = mean(searchRT, na.rm = T), searchRT_sd = sd(searchRT, na.rm = T)) %>% 
+  mutate(searchRT_high = searchRT_m + 3*searchRT_sd, searchRT_low = searchRT_m - 3*searchRT_sd) %>% 
+  ungroup()
+
+search_merge.test <- merge(search_merge.clean, search_merge_persubj, by = c("Subject", "trialType")) %>% 
+  filter(Phase=="Test") %>%
+  rowwise() %>%
+  mutate(excl_trial = ifelse(searchRT > searchRT_high, 1, 
+                             ifelse(searchRT < searchRT_low, 1, 0)))
+
+search_merge.test <- search_merge.test %>% arrange(Subject,Epoch,Block,Trial)
+```
+
+# Generate per-run LSS (1 vs 95) timing files
+```{r}
+# ---- config ---- #
+int         <- 1
+subjects    <- unique(search_merge.clean$Subject)
+runs        <- 1:6
+n_trials    <- 96                                          # trial slots per run
+trial_types <- c("cc", "s-r", "baseline", "invalidcue")   # all search trial types
+
+# ---- For each subject × run × trial slot, write 2 files: ---- #
+#   {subj}_{run}_trial{NN}_{cond}.txt        -> EV1: trial of interest
+#   {subj}_{run}_trial{NN}_{cond}_other.txt  -> EV2: all other trials in the run
+#   {cond} = cc / sr / invalid / baseline / incorrect (or "empty" for placeholder slots)
+# Trials are numbered by onset order within the run. All trials are included
+# regardless of accuracy (1 vs 95: incorrect trials get their own EV1 model
+# and sit in EV2 for every other model).
+for (subject in subjects) {
+  for (run in runs) {
+
+    subj_dir <- file.path(save_timing_files_dir, subject)
+    dir.create(subj_dir, showWarnings = FALSE, recursive = TRUE)
+
+    subj_run_df <- search_merge.clean %>%
+      filter(Subject == subject, Epoch == run,
+             trialType %in% trial_types) %>%
+      arrange(stimOn)
+
+    if (nrow(subj_run_df) == 0) next    # not all subjects have all 6 runs
+
+    onsets     <- round(subj_run_df$stimOn - subj_run_df$runStart)
+    durations  <- pmax(round(subj_run_df$searchRT / 1000), 1)   # floor at 1s
+    all_timing <- cbind(onsets, durations, rep(int, length(onsets)))
+
+    # condition label per trial: incorrect overrides trial type
+    trial_labels <- ifelse(subj_run_df$Accuracy == 0, "incorrect",
+                           recode(subj_run_df$trialType,
+                                  "s-r" = "sr", "invalidcue" = "invalid"))
+
+    for (i in 1:n_trials) {
+      trial_id <- sprintf("%02d", i)
+
+      if (i <= nrow(all_timing)) {
+        trial_timing <- all_timing[i, , drop = FALSE]
+        other_timing <- all_timing[-i, , drop = FALSE]
+        cond_label   <- trial_labels[i]
+      } else {
+        # trial slot empty this run: 0s placeholder EV1 so FEAT still runs
+        trial_timing <- matrix(c(0, 0, 0), nrow = 1)
+        other_timing <- all_timing
+        cond_label   <- "empty"
+      }
+
+      file_stem <- paste0(subject, "_", run, "_trial", trial_id, "_", cond_label)
+
+      write.table(trial_timing,
+                  file.path(subj_dir, paste0(file_stem, ".txt")),
+                  row.names = FALSE, col.names = FALSE, quote = FALSE)
+      write.table(other_timing,
+                  file.path(subj_dir, paste0(file_stem, "_other.txt")),
+                  row.names = FALSE, col.names = FALSE, quote = FALSE)
+    }
+  }
+}
+
+```
+
+
+
+
+
