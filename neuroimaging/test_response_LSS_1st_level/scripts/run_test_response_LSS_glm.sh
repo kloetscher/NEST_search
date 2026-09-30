@@ -20,4 +20,4 @@ echo $(date)
 now=`date +%Y-%m-%d_%H:%M:%S`
  
 # run, save output
-bash search_LSS_glm_perrun.sh "$sub" "$run" >> "search_LSS_glm_${sub}_run${run}_${now}.txt" 2>&1
+bash search_trialtype_LSS_glm_perrun.sh "$sub" "$run" >> "search_trialtype_LSS_glm_${sub}_run${run}_${now}.txt" 2>&1

@@ -1,7 +1,7 @@
 #!/bin/bash -e -u
 # Author: Elizabeth Goldfarb,  Krystian L
 
-if [ $# -ne 1 ]; then
+if [ $# -ne 2 ]; then
 echo "
 usage: `basename $0` subj ID
 
