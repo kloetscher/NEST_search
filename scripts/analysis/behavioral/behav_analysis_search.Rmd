@@ -1401,9 +1401,13 @@ merged_df <- neuro_clean %>%
 
 score_vars <- c("PCL_score", "AUDIT_score", "LEC_score",
                 "pcl_clustB", "pcl_clustC", "pcl_clustD", "pcl_clustE")
+#score_vars <- c("PCL_score",
+#                "pcl_clustB", "pcl_clustC", "pcl_clustD", "pcl_clustE")
+
 
 # Subject-level RT: by trialType (averaged across epochs), and overall
 rt_subj_type <- behav_clean %>%
+  filter(trialType != "invalidcue") %>%
   group_by(Subject, trialType) %>%
   summarise(mean_rt = mean(mean_rt), .groups = "drop")
 
@@ -1491,9 +1495,10 @@ p_corr_type_list$pcl_clustE
 ## post hocs on everything
 ```{r}
 clustE_sr <- corr_type %>% filter(score == "pcl_clustE", trialType != "invalidcue")
+clustE_model <- lmerTest::lmer(mean_rt ~ score_value * Group + (1 | Subject),
+                               data = clustE_sr)
 
-lm_sr <- lm(mean_rt ~ score_value * Group, data = clustE_sr)
-anova(lm_sr)
+anova(clustE_model)
 ```
 
 ```{r}
@@ -1502,6 +1507,7 @@ anova(lm_sr)
 # Subject-level RT by trialType (averaged across Epochs 1-3), and overall
 rt_subj_type_e123 <- behav_clean %>%
   filter(Epoch %in% 1:3) %>%
+  filter(trialType != "invalidcue") %>%
   group_by(Subject, trialType) %>%
   summarise(mean_rt = mean(mean_rt), .groups = "drop")
 
@@ -1613,7 +1619,7 @@ p_prop_sr
 ```{r}
 # ---- MultTs first response x self-report ----
 
-# Subject-level first response (from your reference code)
+# Subject-level first response 
 prop_ppl_multTs <- search_merge %>%
   filter(Phase == "MultTs") %>%
   filter(trialType == "CC vs SR") %>%
