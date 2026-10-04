@@ -1029,6 +1029,110 @@ plot_subject_traces("TC")
 plot_subject_traces("PTSD")
 ```
 
+
+## TEST: additions to TEST phase RT traces
+```{r}
+baseline_col <- "grey60"
+# Subject-level means, late Test
+rt_late <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0, Block > 13,
+         trialType %in% c("baseline", "cc")) %>%
+  group_by(Group, Subject, trialType) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop")
+
+# Mean + SEM across subjects
+rt_late_summary <- rt_late %>%
+  group_by(trialType) %>%
+  summarise(mean = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), .groups = "drop")
+
+p_late_cc <- ggplot(rt_late_summary, aes(x = trialType, y = mean, fill = trialType)) +
+  geom_col(width = 0.6) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
+  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col)) +
+  theme_classic() +
+  theme(legend.position = "none") +
+  labs(x = NULL, y = "Mean RT (ms)")
+
+p_late_cc
+
+# Stats: paired t-test (baseline vs cc, within subject)
+rt_late_wide <- rt_late %>%
+  pivot_wider(names_from = trialType, values_from = mean_rt)
+
+t.test(rt_late_wide$baseline, rt_late_wide$cc, paired = TRUE)
+
+# Effect size (Cohen's dz)
+with(rt_late_wide, mean(baseline - cc, na.rm = TRUE) / sd(baseline - cc, na.rm = TRUE))
+
+# Same comparison with Group in the model
+late_cc_model <- lmerTest::lmer(mean_rt ~ trialType * Group + (1 | Subject), data = rt_late)
+anova(late_cc_model)
+```
+## TEST: more additions to TEST phase RT traces
+```{r}
+# Per-subject slope of RT across late blocks
+slopes_late <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0, Block > 13,
+         trialType %in% c("baseline", "s-r")) %>%
+  group_by(Group, Subject, trialType, Block) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
+  group_by(Group, Subject, trialType) %>%
+  summarise(slope = coef(lm(mean_rt ~ Block))[2], .groups = "drop") %>%
+  mutate(abs_slope = abs(slope))
+
+# Mean + SEM per group x trialType
+slope_summary <- slopes_late %>%
+  group_by(Group, trialType) %>%
+  summarise(mean = mean(abs_slope), se = sd(abs_slope) / sqrt(n()), .groups = "drop") %>%
+  mutate(Group = factor(Group, levels = c("TC", "PTSD")),
+         trialType = factor(trialType, levels = c("baseline", "s-r")))
+
+pd <- position_dodge(width = 0.4)
+
+p_late_slope <- ggplot(slope_summary, aes(x = trialType, y = mean, color = Group, shape = Group)) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.08, position = pd) +
+  geom_point(size = 3, fill = "white", position = pd) +
+  scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+  scale_shape_manual(values = c(TC = 21, PTSD = 16)) +   # 21 = open circle with white fill, hides error bar behind it
+  expand_limits(y = 0) +
+  theme_classic() +
+  labs(x = NULL, y = "|Slope| (ms per block)")
+
+p_late_slope
+```
+
+
+```{r}
+search_learn_percdiff <- search_merge.test %>%
+  filter(Accuracy==1 & Phase=="Test" & Block %in% c(16:24)) %>% 
+  group_by(Subject, Group, trialType) %>% 
+  summarise(searchRT = mean(searchRT, na.rm = T)) %>% 
+  pivot_wider(names_from = trialType, values_from = searchRT)
+
+search_learn_percdiff <- search_learn_percdiff %>%
+  mutate(cc_percdiff     = (baseline - cc) / baseline,
+         sr_percdiff     = (baseline - `s-r`) / baseline,
+         sr_inv_percdiff = (invalidcue - `s-r`) / invalidcue)
+
+search_multTs_firsttrial_learnmag <- search_merge %>% 
+  filter(trialType=="CC vs SR" & Phase=="MultTs" & Block==1) %>%
+  group_by(Subject, Group) %>%
+  summarise(firstTrial = min(Trial)) %>%
+  merge(search_merge %>% 
+  filter(trialType=="CC vs SR" & Phase=="MultTs" & Block==1), by = c("Subject", "Group")) %>%
+  group_by(Subject, Group) %>%
+  filter(Trial==firstTrial) %>%
+  summarise(choice = ifelse(Accuracy==4, 'CC', 
+                            ifelse(Accuracy==5, 'SR', NA))) %>%
+  merge(search_learn_percdiff, by = c("Subject", "Group"))
+
+ggplot(search_multTs_firsttrial_learnmag %>% filter(!(is.na(choice))) %>% select(c(Group, Subject, choice, cc_percdiff, sr_percdiff)) %>% pivot_longer(c(4:5), names_to = "type", values_to = "mag"), aes(x = Group, y = mag, fill = choice)) + stat_summary(fun = mean, geom = "bar", position = "dodge") + stat_summary(fun.data = mean_se, geom = "errorbar", width = 0, position = position_dodge(0.9)) + facet_grid(.~type)
+
+t.test(cc_percdiff ~ Group, data = search_learn_percdiff)
+```
+
+
+
 ## RECOG: ACC
 ```{r}
 # ---- Count number for each trial type for a given subject ---- #
@@ -1405,13 +1509,25 @@ score_vars <- c("PCL_score", "AUDIT_score", "LEC_score",
 #                "pcl_clustB", "pcl_clustC", "pcl_clustD", "pcl_clustE")
 
 
-# Subject-level RT: by trialType (averaged across epochs), and overall
-rt_subj_type <- behav_clean %>%
+# Subject-level RT: raw condition means (averaged across epochs)
+rt_subj_raw <- behav_clean %>%
   filter(trialType != "invalidcue") %>%
   group_by(Subject, trialType) %>%
   summarise(mean_rt = mean(mean_rt), .groups = "drop")
 
-rt_subj_overall <- rt_subj_type %>%
+# Baseline as-is; s-r and cc as differences from baseline
+rt_subj_type <- rt_subj_raw %>%
+  pivot_wider(names_from = trialType, values_from = mean_rt) %>%
+  transmute(Subject,
+            baseline         = baseline,
+            `cc - baseline`  = cc - baseline,
+            `s-r - baseline` = `s-r` - baseline) %>%
+  pivot_longer(-Subject, names_to = "trialType", values_to = "mean_rt") %>%
+  mutate(trialType = factor(trialType,
+                            levels = c("baseline", "cc - baseline", "s-r - baseline")))
+
+# Overall: raw mean RT across the three conditions
+rt_subj_overall <- rt_subj_raw %>%
   group_by(Subject) %>%
   summarise(mean_rt = mean(mean_rt), .groups = "drop")
 
@@ -1472,8 +1588,8 @@ p_corr_overall
 p_corr_type_list <- map(score_vars, function(s) {
   plot_corr(corr_type %>% filter(score == s),
             stats_type %>% filter(score == s),
-            facet_wrap(~ trialType, nrow = 1)) +
-    labs(x = s, title = s)
+            facet_wrap(~ trialType, nrow = 1, scales = "free_y")) +
+    labs(x = s, title = s, y = "RT / RT difference from baseline (ms)")
 }) %>%
   set_names(score_vars)
 
