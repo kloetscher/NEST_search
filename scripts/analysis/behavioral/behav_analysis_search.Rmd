@@ -699,6 +699,356 @@ anova(rt_bar_model_last2epochs)
 emmeans(rt_bar_model_last2epochs, pairwise ~ trialType)
 ```
 
+## TEST: RT differences 
+```{r}
+# ---- Last 2 Epochs Test: RT benefits (positive = faster than comparison) ---- #
+
+# Subject-level benefits
+rt_diff_last2epochs_df <- search_merge.test %>%
+  filter(Phase == "Test") %>%
+  filter(excl_trial == 0) %>%
+  filter(Accuracy == 1) %>%
+  filter(Epoch > 4) %>%
+  #filter(Block > 15) %>%
+  group_by(Group, Subject, trialType) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
+  pivot_wider(names_from = trialType, values_from = mean_rt) %>%
+  transmute(Group, Subject,
+            cc_base = baseline - cc,
+            sr_base = baseline - `s-r`,
+            sr_inv  = invalidcue - `s-r`) %>%
+  pivot_longer(c(cc_base, sr_base, sr_inv), names_to = "diff", values_to = "rt_diff") %>%
+  filter(!is.na(rt_diff)) %>%
+  mutate(Group = factor(Group, levels = c("TC", "PTSD")),
+         diff  = factor(diff, levels = c("cc_base", "sr_base", "sr_inv")))
+
+# Plot
+diff_cols <- c(cc_base = cc_col, sr_base = sr_col, sr_inv = sr_col)
+
+rt_diff_bar_last2epochs <- rt_diff_last2epochs_df %>%
+  group_by(Group, diff) %>%
+  summarise(m = mean(rt_diff), se = sd(rt_diff) / sqrt(n()), .groups = "drop") %>%
+  mutate(fill_key = if_else(Group == "TC", "TC", as.character(diff))) %>%   # TC = open, PTSD = filled
+  ggplot(aes(x = diff, y = m, group = Group)) +
+  geom_col(aes(fill = fill_key, color = diff), width = 0.7, alpha = 0.7,
+           position = position_dodge(0.8)) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se, color = diff), width = 0.15,
+                position = position_dodge(0.8)) +
+  geom_hline(yintercept = 0, linewidth = 0.3) +
+  scale_fill_manual(values = c(TC = "white", diff_cols)) +
+  scale_color_manual(values = diff_cols) +
+  scale_x_discrete(labels = c(cc_base = "CC vs Baseline",
+                              sr_base = "S-R vs Baseline",
+                              sr_inv  = "S-R vs Invalid")) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size),
+        legend.position = "none") +
+  labs(x = NULL, y = "RT benefit (ms)")
+
+rt_diff_bar_last2epochs; #ggsave(file.path(save_figs_path,"rt_diff_bar_last2epochs.png"), rt_diff_bar_last2epochs, width = 10, height = 6, units = "cm", dpi = 300)
+
+# Stats
+rt_diff_model_last2epochs <- lmerTest::lmer(rt_diff ~ Group * diff + (1 | Subject),
+                                            data = rt_diff_last2epochs_df)
+anova(rt_diff_model_last2epochs)
+
+tester <- rt_diff_last2epochs_df %>% filter(diff == "cc_base")
+t.test(rt_diff ~ Group, data = tester)
+
+rt_diff_emm <- emmeans(rt_diff_model_last2epochs, ~ Group | diff)
+test(rt_diff_emm)                                          # each group's benefit vs 0
+summary(pairs(rt_diff_emm), by = NULL, adjust = "holm")    # TC vs PTSD within each benefit, corrected across the 3
+```
+## TEST: RT differences (perc)
+```{r}
+# ---- Last 2 Epochs Test: percent RT differences ---- #
+
+# Subject-level percent differences (positive = faster than comparison)
+rt_percdiff_last2epochs_df <- search_merge.test %>%
+  filter(Phase == "Test") %>%
+  filter(excl_trial == 0) %>%
+  filter(Accuracy == 1) %>%
+  #filter(Epoch > 4) %>%
+  filter(Block > 15) %>%
+  group_by(Group, Subject, trialType) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
+  pivot_wider(names_from = trialType, values_from = mean_rt) %>%
+  transmute(Group, Subject,
+            cc_base = (baseline - cc) / baseline,
+            sr_base = (baseline - `s-r`) / baseline,
+            sr_inv  = (invalidcue - `s-r`) / invalidcue) %>%
+  pivot_longer(c(cc_base, sr_base, sr_inv), names_to = "diff", values_to = "percdiff") %>%
+  filter(!is.na(percdiff)) %>%
+  mutate(Group = factor(Group, levels = c("TC", "PTSD")),
+         diff  = factor(diff, levels = c("cc_base", "sr_base", "sr_inv")))
+
+# Plot
+diff_cols <- c(cc_base = cc_col, sr_base = sr_col, sr_inv = sr_col)
+
+rt_percdiff_bar_last2epochs <- rt_percdiff_last2epochs_df %>%
+  group_by(Group, diff) %>%
+  summarise(m = mean(percdiff), se = sd(percdiff) / sqrt(n()), .groups = "drop") %>%
+  mutate(fill_key = if_else(Group == "TC", "TC", as.character(diff))) %>%   # TC = open, PTSD = filled
+  ggplot(aes(x = diff, y = m, group = Group)) +
+  geom_col(aes(fill = fill_key, color = diff), width = 0.7, alpha = 0.7,
+           position = position_dodge(0.8)) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se, color = diff), width = 0.15,
+                position = position_dodge(0.8)) +
+  geom_hline(yintercept = 0, linewidth = 0.3) +
+  scale_fill_manual(values = c(TC = "white", diff_cols)) +
+  scale_color_manual(values = diff_cols) +
+  scale_x_discrete(labels = c(cc_base = "CC vs Baseline",
+                              sr_base = "S-R vs Baseline",
+                              sr_inv  = "S-R vs Invalid")) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size),
+        legend.position = "none") +
+  labs(x = NULL, y = "RT benefit (%)")
+
+rt_percdiff_bar_last2epochs; #ggsave(file.path(save_figs_path,"rt_percdiff_bar_last2epochs.png"), rt_percdiff_bar_last2epochs, width = 10, height = 6, units = "cm", dpi = 300)
+
+# Stats
+rt_percdiff_model_last2epochs <- lmerTest::lmer(percdiff ~ Group * diff + (1 | Subject),
+                                                data = rt_percdiff_last2epochs_df)
+anova(rt_percdiff_model_last2epochs)
+
+rt_percdiff_emm <- emmeans(rt_percdiff_model_last2epochs, ~ Group | diff)
+test(rt_percdiff_emm)                                          # each group's benefit vs 0
+summary(pairs(rt_percdiff_emm), by = NULL, adjust = "holm")    # TC vs PTSD within each benefit, corrected across the 3
+```
+## TEST: RT CC diff traces
+```{r}
+# ---- CC benefit (%) learning traces by group ---- #
+
+# Subject x block CC benefit
+cc_trace_df <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0, Accuracy == 1,
+         trialType %in% c("baseline", "cc")) %>%
+  group_by(Group, Subject, Block, trialType) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
+  pivot_wider(names_from = trialType, values_from = mean_rt) %>%
+  mutate(cc_percdiff = (baseline - cc) / baseline) %>%
+  filter(!is.na(cc_percdiff)) %>%
+  mutate(Group = factor(Group, levels = c("TC", "PTSD")))
+
+# Group mean + SEM per block
+cc_trace_summary <- cc_trace_df %>%
+  group_by(Group, Block) %>%
+  summarise(m = mean(cc_percdiff), se = sd(cc_percdiff) / sqrt(n()), .groups = "drop")
+
+# Plot
+pd <- position_dodge(width = 0.4)
+
+p_cc_trace <- ggplot(cc_trace_summary, aes(x = Block, y = m, color = Group, shape = Group)) +
+  geom_hline(yintercept = 0, linewidth = 0.3, linetype = "dashed") +
+  geom_line(linewidth = 0.6, position = pd) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0, position = pd) +
+  geom_point(size = 2, fill = "white", position = pd) +
+  scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+  scale_shape_manual(values = c(TC = 21, PTSD = 16)) +   # 21 = open circle with white fill
+  scale_y_continuous(labels = scales::percent_format()) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size)) +
+  labs(x = "Block", y = "CC benefit (%)", color = NULL, shape = NULL)
+
+p_cc_trace; #ggsave(file.path(save_figs_path,"cc_benefit_trace.png"), p_cc_trace, width = 12, height = 7, units = "cm", dpi = 300)
+
+# ---- Stats: whole traces ---- #
+
+# Block as a continuous trend (centered so the Group effect is at the middle of learning)
+cc_trace_model <- lmerTest::lmer(cc_percdiff ~ Group * Block + (1 | Subject),
+                                 data = cc_trace_df)
+anova(cc_trace_model)
+
+# Learning slope per group, and the group difference in slope
+emtrends(cc_trace_model, pairwise ~ Group, var = "Block")
+
+# Block as a factor
+cc_trace_model_f <- lmerTest::lmer(cc_percdiff ~ Group * factor(Block) + (1 | Subject),
+                                   data = cc_trace_df)
+anova(cc_trace_model_f)
+```
+## TEST: RT CC dif (CC-SR) traces
+```{r}
+# ---- Relative CC advantage (CC vs S-R, %) learning traces by group ---- #
+
+# Subject x block relative CC advantage: (S-R - CC) / baseline = CC benefit (%) - S-R benefit (%)
+cc_sr_trace_df <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0, Accuracy == 1,
+         trialType %in% c("baseline", "cc", "s-r")) %>%
+  group_by(Group, Subject, Block, trialType) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop") %>%
+  pivot_wider(names_from = trialType, values_from = mean_rt) %>%
+  mutate(cc_vs_sr = (`s-r` - cc) / baseline) %>%
+  filter(!is.na(cc_vs_sr)) %>%
+  mutate(Group = factor(Group, levels = c("TC", "PTSD")))
+
+# Group mean + SEM per block
+cc_sr_trace_summary <- cc_sr_trace_df %>%
+  group_by(Group, Block) %>%
+  summarise(m = mean(cc_vs_sr), se = sd(cc_vs_sr) / sqrt(n()), .groups = "drop")
+
+# Plot
+pd <- position_dodge(width = 0.4)
+
+p_cc_sr_trace <- ggplot(cc_sr_trace_summary, aes(x = Block, y = m, color = Group, shape = Group)) +
+  geom_hline(yintercept = 0, linewidth = 0.3, linetype = "dashed") +
+  geom_line(linewidth = 0.6, position = pd) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0, position = pd) +
+  geom_point(size = 2, fill = "white", position = pd) +
+  scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+  scale_shape_manual(values = c(TC = 21, PTSD = 16)) +   # 21 = open circle with white fill
+  scale_y_continuous(labels = scales::percent_format()) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size)) +
+  labs(x = "Block", y = "CC advantage over S-R (%)", color = NULL, shape = NULL)
+
+p_cc_sr_trace; #ggsave(file.path(save_figs_path,"cc_vs_sr_trace.png"), p_cc_sr_trace, width = 12, height = 7, units = "cm", dpi = 300)
+
+# ---- Stats: whole traces ---- #
+
+# Block as a continuous trend (centered so the Group effect is at the middle of learning)
+cc_sr_trace_model <- lmerTest::lmer(cc_vs_sr ~ Group * Block + (1 | Subject),
+                                    data = cc_sr_trace_df)
+anova(cc_sr_trace_model)
+
+# Learning slope per group, and the group difference in slope
+emtrends(cc_sr_trace_model, pairwise ~ Group, var = "Block")
+
+# Block as a factor
+cc_sr_trace_model_f <- lmerTest::lmer(cc_vs_sr ~ Group * factor(Block) + (1 | Subject),
+                                      data = cc_sr_trace_df)
+anova(cc_sr_trace_model_f)
+```
+
+## TEST: CC points and accuracy 
+```{r}
+# ---- Points and accuracy: overall Test phase ---- #
+
+test_trials <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0,
+         trialType %in% c("baseline", "cc")) %>%
+  filter(Block > 15) %>%
+  mutate(correct = as.integer(Accuracy == 1),
+         Group   = factor(Group, levels = c("TC", "PTSD")))
+
+# Subject-level means
+subj_pts_acc <- test_trials %>%
+  group_by(Group, Subject, trialType) %>%
+  summarise(points = mean(Points), accuracy = mean(correct), .groups = "drop")
+
+# Bar plot: TC open, PTSD filled
+plot_group_bars <- function(df, var, ylab) {
+  df %>%
+    group_by(Group, trialType) %>%
+    summarise(m = mean(.data[[var]]), se = sd(.data[[var]]) / sqrt(n()), .groups = "drop") %>%
+    mutate(fill_key = if_else(Group == "TC", "TC", trialType)) %>%
+    ggplot(aes(x = trialType, y = m, group = Group)) +
+    geom_col(aes(fill = fill_key, color = trialType), width = 0.6, alpha = 0.7,
+             position = position_dodge(0.7)) +
+    geom_errorbar(aes(ymin = m - se, ymax = m + se, color = trialType), width = 0.15,
+                  position = position_dodge(0.7)) +
+    scale_fill_manual(values = c(TC = "white", baseline = "grey60", cc = cc_col)) +
+    scale_color_manual(values = c(baseline = "grey60", cc = cc_col)) +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+    theme_classic(base_size = axes_tick_size) +
+    theme(axis.title = element_text(size = axes_labels_size),
+          axis.text  = element_text(size = axes_tick_size),
+          legend.position = "none") +
+    labs(x = NULL, y = ylab)
+}
+
+p_points_test <- plot_group_bars(subj_pts_acc, "points", "Mean points per trial")
+p_acc_test    <- plot_group_bars(subj_pts_acc, "accuracy", "Accuracy") +
+  scale_y_continuous(labels = scales::percent_format())
+
+p_points_test
+p_acc_test
+
+# ---- Stats: points ---- #
+points_model <- lmerTest::lmer(points ~ Group * trialType + (1 | Subject), data = subj_pts_acc)
+anova(points_model)
+emmeans(points_model, pairwise ~ Group | trialType)       # TC vs PTSD on baseline and on CC
+emmeans(points_model, pairwise ~ trialType | Group)       # CC vs baseline within each group
+
+# ---- Stats: accuracy ---- #
+acc_model <- lmerTest::lmer(accuracy ~ Group * trialType + (1 | Subject), data = subj_pts_acc)
+anova(acc_model)
+emmeans(acc_model, pairwise ~ Group | trialType)
+emmeans(acc_model, pairwise ~ trialType | Group)
+```
+## TEST: cc errors
+```{r}
+# ---- CC trial errors by group: overall Test phase ---- #
+
+cc_errors <- search_merge.test %>%
+  filter(Phase == "Test", trialType == "cc") %>%
+  mutate(outcome = case_when(Points == 0   ~ "skipped",
+                             Points == -10 ~ "incorrect",
+                             TRUE          ~ "correct"),
+         Group = factor(Group, levels = c("TC", "PTSD")))
+
+# Sanity check: counts by group and outcome
+table(cc_errors$Group, cc_errors$outcome)
+
+# Subject-level error rates (out of all CC trials) and error composition
+cc_err_subj <- cc_errors %>%
+  group_by(Group, Subject) %>%
+  summarise(n_trials       = n(),
+            prop_skipped   = mean(outcome == "skipped"),
+            prop_incorrect = mean(outcome == "incorrect"),
+            n_errors       = sum(outcome != "correct"),
+            skip_share     = if_else(n_errors > 0, sum(outcome == "skipped") / n_errors, NA_real_),
+            .groups = "drop")
+
+cc_err_long <- cc_err_subj %>%
+  pivot_longer(c(prop_skipped, prop_incorrect), names_to = "error_type", values_to = "prop") %>%
+  mutate(error_type = factor(error_type, levels = c("prop_skipped", "prop_incorrect"),
+                             labels = c("Skipped", "Incorrect")))
+
+# Plot: error rates by type, TC open / PTSD filled
+p_cc_errors <- cc_err_long %>%
+  group_by(Group, error_type) %>%
+  summarise(m = mean(prop), se = sd(prop) / sqrt(n()), .groups = "drop") %>%
+  ggplot(aes(x = error_type, y = m, group = Group)) +
+  geom_col(aes(fill = Group), color = cc_col, width = 0.6, alpha = 0.7,
+           position = position_dodge(0.7)) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se), color = cc_col, width = 0.15,
+                position = position_dodge(0.7)) +
+  scale_fill_manual(values = c(TC = "white", PTSD = cc_col)) +
+  scale_y_continuous(labels = scales::percent_format(), expand = expansion(mult = c(0, 0.05))) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size),
+        legend.position = "none") +
+  labs(x = NULL, y = "Proportion of CC trials")
+
+p_cc_errors
+
+# ---- Stats ---- #
+
+# 1) Does each error rate differ between groups? (rank-based: error rates are skewed with many zeros)
+wilcox.test(prop_skipped ~ Group, data = cc_err_subj)
+wilcox.test(prop_incorrect ~ Group, data = cc_err_subj)
+
+# 2) Do groups differ in their pattern of errors? (Group x error type)
+cc_err_model <- lmerTest::lmer(prop ~ Group * error_type + (1 | Subject), data = cc_err_long)
+anova(cc_err_model)
+emmeans(cc_err_model, pairwise ~ Group | error_type)
+
+# 3) Error composition: of the errors each person made, what share were skips?
+cc_err_subj %>%
+  group_by(Group) %>%
+  summarise(mean_skip_share = mean(skip_share, na.rm = TRUE),
+            n_with_errors   = sum(!is.na(skip_share)))
+wilcox.test(skip_share ~ Group, data = cc_err_subj)
+```
+
 ## TEST: S-R RTs valid vs invalid
 ```{r}
 # Collapse across blocks - subject level means
@@ -993,14 +1343,14 @@ rt_power_plot <- rt_group_avg %>%
   scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
   facet_grid(. ~ Group) +
   theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
+  theme(axis.title = element_text(size = 8),
         axis.text = element_text(size = axes_tick_size)) +
   labs(x = "Block", y = "RT", color = "Trial type") +
   guides(fill = "none")
 
 rt_power_plot
 
-#ggsave(file.path(save_figs_path,"rt_power_plot.png"), rt_power_plot, width = 15, height = 7, units = "cm", dpi = 300)
+ggsave(file.path(save_figs_path,"rt_power_plot.png"), rt_power_plot, width = 13, height = 9, units = "cm", dpi = 300)
 ```
 
 # TEST: visualize subject level RT traces
@@ -1032,7 +1382,6 @@ plot_subject_traces("PTSD")
 
 ## TEST: additions to TEST phase RT traces
 ```{r}
-baseline_col <- "grey60"
 # Subject-level means, late Test
 rt_late <- search_merge.test %>%
   filter(Phase == "Test", excl_trial == 0, Block > 13,
@@ -1040,20 +1389,26 @@ rt_late <- search_merge.test %>%
   group_by(Group, Subject, trialType) %>%
   summarise(mean_rt = mean(searchRT), .groups = "drop")
 
-# Mean + SEM across subjects
+# Mean + SEM across subjects, per group x trialType
 rt_late_summary <- rt_late %>%
-  group_by(trialType) %>%
-  summarise(mean = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), .groups = "drop")
+  group_by(Group, trialType) %>%
+  summarise(mean = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), .groups = "drop") %>%
+  mutate(Group    = factor(Group, levels = c("TC", "PTSD")),
+         fill_key = if_else(Group == "TC", "TC", trialType))   # TC = open (white), PTSD = filled
 
-p_late_cc <- ggplot(rt_late_summary, aes(x = trialType, y = mean, fill = trialType)) +
-  geom_col(width = 0.6) +
-  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.2) +
-  scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col)) +
+pd <- position_dodge(width = 0.7)
+
+p_late_cc <- ggplot(rt_late_summary, aes(x = trialType, y = mean, group = Group)) +
+  geom_col(aes(fill = fill_key, color = trialType), width = 0.6, position = pd) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.15, position = pd) +
+  scale_fill_manual(values = c(TC = "white", baseline = baseline_col, cc = cc_col)) +
+  scale_color_manual(values = c(baseline = baseline_col, cc = cc_col)) +
   theme_classic() +
   theme(legend.position = "none") +
   labs(x = NULL, y = "Mean RT (ms)")
 
 p_late_cc
+#ggsave(file.path(save_figs_path,"p_late_cc.png"), p_late_cc, width = 12, height = 7, units = "cm", dpi = 300)
 
 # Stats: paired t-test (baseline vs cc, within subject)
 rt_late_wide <- rt_late %>%
@@ -1068,6 +1423,7 @@ with(rt_late_wide, mean(baseline - cc, na.rm = TRUE) / sd(baseline - cc, na.rm =
 late_cc_model <- lmerTest::lmer(mean_rt ~ trialType * Group + (1 | Subject), data = rt_late)
 anova(late_cc_model)
 ```
+
 ## TEST: more additions to TEST phase RT traces
 ```{r}
 # Per-subject slope of RT across late blocks
@@ -1099,9 +1455,10 @@ p_late_slope <- ggplot(slope_summary, aes(x = trialType, y = mean, color = Group
   labs(x = NULL, y = "|Slope| (ms per block)")
 
 p_late_slope
+ggsave(file.path(save_figs_path,"p_late_slope.png"), p_late_slope, width = 8, height = 7, units = "cm", dpi = 300)
 ```
 
-
+## replicate liz
 ```{r}
 search_learn_percdiff <- search_merge.test %>%
   filter(Accuracy==1 & Phase=="Test" & Block %in% c(16:24)) %>% 
@@ -1126,18 +1483,386 @@ search_multTs_firsttrial_learnmag <- search_merge %>%
                             ifelse(Accuracy==5, 'SR', NA))) %>%
   merge(search_learn_percdiff, by = c("Subject", "Group"))
 
-ggplot(search_multTs_firsttrial_learnmag %>% filter(!(is.na(choice))) %>% select(c(Group, Subject, choice, cc_percdiff, sr_percdiff)) %>% pivot_longer(c(4:5), names_to = "type", values_to = "mag"), aes(x = Group, y = mag, fill = choice)) + stat_summary(fun = mean, geom = "bar", position = "dodge") + stat_summary(fun.data = mean_se, geom = "errorbar", width = 0, position = position_dodge(0.9)) + facet_grid(.~type)
+p_multts_test <- ggplot(search_multTs_firsttrial_learnmag %>%
+         filter(!is.na(choice)) %>%
+         select(Subject, choice, cc_percdiff, sr_percdiff) %>%
+         pivot_longer(c(cc_percdiff, sr_percdiff), names_to = "type", values_to = "mag"),
+       aes(x = type, y = mag, fill = choice)) +
+  stat_summary(fun = mean, geom = "bar", position = "dodge") +
+  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0, position = position_dodge(0.9)) +
+  scale_fill_manual(values = c(CC = cc_col, SR = sr_col)) +
+  scale_x_discrete(labels = c(cc_percdiff = "Benefit to CC trials",
+                              sr_percdiff = "Benefit to SR trials")) +
+  labs(x = NULL, y = "Magnitude of benefit", fill = "Preferred cue") + 
+  theme_classic()
 
+#ggsave(file.path(save_figs_path,"p_multts_test.png"), p_multts_test, width = 12, height = 7, units = "cm", dpi = 300)
 t.test(cc_percdiff ~ Group, data = search_learn_percdiff)
+
+learnmag_long <- search_multTs_firsttrial_learnmag %>%
+  filter(!is.na(choice)) %>%
+  select(Group, Subject, choice, cc_percdiff, sr_percdiff) %>%
+  pivot_longer(c(cc_percdiff, sr_percdiff), names_to = "type", values_to = "mag")
+
+learnmag_model <- lmerTest::lmer(mag ~ type * choice * Group + (1 | Subject), data = learnmag_long)
+anova(learnmag_model)
+emmeans(learnmag_model, pairwise ~ type | choice)
+emmeans(learnmag_model, pairwise ~ choice | type)
+
+```
+
+## ####### New versions #########
+```{r}
+p2_multTs_test <- ggplot(search_multTs_firsttrial_learnmag %>%
+         filter(!is.na(choice)) %>%
+         select(Subject, choice, cc_percdiff, sr_percdiff) %>%
+         pivot_longer(c(cc_percdiff, sr_percdiff), names_to = "type", values_to = "mag"),
+       aes(x = choice, y = mag, fill = type)) +
+  stat_summary(fun = mean, geom = "bar", position = "dodge") +
+  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0, position = position_dodge(0.9)) +
+  scale_x_discrete(labels = c(CC = "Chose CC first", SR = "Chose SR first")) +
+  scale_fill_manual(values = c(cc_percdiff = cc_col, sr_percdiff = sr_col),
+                    labels = c(cc_percdiff = "CC benefit", sr_percdiff = "S-R benefit")) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  geom_hline(yintercept = 0, linewidth = 0.3) +
+  theme_classic() +
+  labs(x = NULL, y = "RT benefit vs. baseline", fill = NULL) + 
+  theme_classic()
+
+ggsave(file.path(save_figs_path,"p2_multTs_test.png"), p2_multTs_test, width = 12, height = 7, units = "cm", dpi = 300)
+  
+learnmag_long <- search_multTs_firsttrial_learnmag %>%
+  filter(!is.na(choice)) %>%
+  select(Subject, Group, choice, cc_percdiff, sr_percdiff) %>%
+  pivot_longer(c(cc_percdiff, sr_percdiff), names_to = "type", values_to = "mag") %>%
+  mutate(Group = factor(Group, levels = c("TC", "PTSD")))
+
+# ---- Plot: split by group ----
+p_learnmag_group <- ggplot(learnmag_long, aes(x = choice, y = mag, fill = type)) +
+  stat_summary(fun = mean, geom = "bar", position = "dodge") +
+  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0, position = position_dodge(0.9)) +
+  scale_x_discrete(labels = c(CC = "Chose CC first", SR = "Chose SR first")) +
+  scale_fill_manual(values = c(cc_percdiff = cc_col, sr_percdiff = sr_col),
+                    labels = c(cc_percdiff = "CC benefit", sr_percdiff = "S-R benefit")) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  geom_hline(yintercept = 0, linewidth = 0.3) +
+  facet_grid(~ Group) +
+  theme_classic() +
+  labs(x = NULL, y = "RT benefit vs. baseline", fill = NULL)
+
+p_learnmag_group
+
+# ---- Stats: pooled version ----
+learnmag_model <- lmerTest::lmer(mag ~ type * choice + (1 | Subject), data = learnmag_long)
+anova(learnmag_model)
+emmeans(learnmag_model, pairwise ~ type | choice)   # CC vs S-R benefit within each choice group
+
+# ---- Stats: group-split version ----
+learnmag_model_grp <- lmerTest::lmer(mag ~ type * choice * Group + (1 | Subject), data = learnmag_long)
+anova(learnmag_model_grp)
+emmeans(learnmag_model_grp, pairwise ~ type | choice * Group)
+```
+
+## TEST: eccentricity and quadrant
+```{r}
+# ---- Effect of target eccentricity and quadrant on RT (all trial types) ---- #
+
+loc_df <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0, Accuracy == 1) %>%
+  mutate(Group    = factor(Group, levels = c("TC", "PTSD")),
+         TargEcc  = factor(TargEcc),
+         TargQuad = factor(TargQuad))
+
+# Trial counts per level (check nothing is sparse)
+table(loc_df$TargEcc)
+table(loc_df$TargQuad)
+
+# Subject-level means
+ecc_subj <- loc_df %>%
+  group_by(Group, Subject, TargEcc) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop")
+
+quad_subj <- loc_df %>%
+  group_by(Group, Subject, TargQuad) %>%
+  summarise(mean_rt = mean(searchRT), .groups = "drop")
+
+# Plot: mean RT by location, one line per group
+plot_loc <- function(df, xvar, xlab) {
+  df %>%
+    group_by(Group, .data[[xvar]]) %>%
+    summarise(m = mean(mean_rt), se = sd(mean_rt) / sqrt(n()), .groups = "drop") %>%
+    ggplot(aes(x = .data[[xvar]], y = m, color = Group, shape = Group, group = Group)) +
+    geom_line(linewidth = 0.6, position = position_dodge(0.3)) +
+    geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0, position = position_dodge(0.3)) +
+    geom_point(size = 2.5, fill = "white", position = position_dodge(0.3)) +
+    scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+    scale_shape_manual(values = c(TC = 21, PTSD = 16)) +
+    theme_classic(base_size = axes_tick_size) +
+    theme(axis.title = element_text(size = axes_labels_size),
+          axis.text  = element_text(size = axes_tick_size)) +
+    labs(x = xlab, y = "Mean RT (ms)", color = NULL, shape = NULL)
+}
+
+p_ecc  <- plot_loc(ecc_subj,  "TargEcc",  "Target eccentricity")
+p_quad <- plot_loc(quad_subj, "TargQuad", "Target quadrant")
+
+p_ecc
+p_quad
+
+# ---- Stats: eccentricity ---- #
+ecc_model <- lmerTest::lmer(mean_rt ~ TargEcc * Group + (1 | Subject), data = ecc_subj)
+anova(ecc_model)
+emmeans(ecc_model, pairwise ~ TargEcc, adjust = "bonferroni")
+
+# ---- Stats: quadrant ---- #
+quad_model <- lmerTest::lmer(mean_rt ~ TargQuad * Group + (1 | Subject), data = quad_subj)
+anova(quad_model)
+emmeans(quad_model, pairwise ~ TargQuad, adjust = "bonferroni")
+```
+
+## TEST: reward history and cc
+```{r}
+# ---- CC benefit by previous-trial feedback ---- #
+
+# Previous-trial outcome, computed on the full trial sequence before any filtering
+fb_all <- search_merge.test %>%
+  filter(Phase == "Test") %>%
+  group_by(Subject, Epoch) %>%
+  filter(Block < 15) %>%
+  arrange(Block, Trial, .by_group = TRUE) %>%
+  mutate(prev_points = lag(Points)) %>%
+  ungroup() %>%
+  mutate(prev_outcome = case_when(prev_points > 0  ~ "After correct",
+                                  prev_points < 0 ~ "After error/skip"),
+         prev_outcome = factor(prev_outcome, levels = c("After correct", "After error/skip")),
+         Group = factor(Group, levels = c("TC", "PTSD"))) %>%
+  filter(excl_trial == 0, Accuracy == 1, !is.na(prev_outcome))
+
+# Baseline and CC trials only, for the CC benefit
+fb_df <- fb_all %>% filter(trialType %in% c("baseline", "cc"))
+
+# Check how many post-error trials there are
+table(fb_df$Group, fb_df$prev_outcome, fb_df$trialType)
+
+# Subject-level CC benefit (%) after correct vs after error/skip
+fb_benefit <- fb_df %>%
+  group_by(Group, Subject, prev_outcome, trialType) %>%
+  summarise(rt = mean(searchRT), n = n(), .groups = "drop") %>%
+  pivot_wider(names_from = trialType, values_from = c(rt, n)) %>%
+  mutate(cc_benefit = (rt_baseline - rt_cc) / rt_baseline) %>%
+  filter(!is.na(cc_benefit))
+
+# Plot
+pd <- position_dodge(width = 0.3)
+
+p_fb_benefit <- fb_benefit %>%
+  group_by(Group, prev_outcome) %>%
+  summarise(m = mean(cc_benefit), se = sd(cc_benefit) / sqrt(n()), .groups = "drop") %>%
+  ggplot(aes(x = prev_outcome, y = m, color = Group, shape = Group, group = Group)) +
+  geom_hline(yintercept = 0, linewidth = 0.3, linetype = "dashed") +
+  geom_line(linewidth = 0.6, position = pd) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0, position = pd) +
+  geom_point(size = 2.5, fill = "white", position = pd) +
+  scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+  scale_shape_manual(values = c(TC = 21, PTSD = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size)) +
+  labs(x = NULL, y = "CC benefit (%)", color = NULL, shape = NULL)
+
+p_fb_benefit
+
+# ---- Stats: CC benefit ---- #
+fb_model <- lmerTest::lmer(cc_benefit ~ Group * prev_outcome + (1 | Subject), data = fb_benefit)
+anova(fb_model)
+emmeans(fb_model, pairwise ~ prev_outcome | Group)   # does feedback change the CC benefit within each group?
+emmeans(fb_model, pairwise ~ Group | prev_outcome)   # group difference after correct vs after error
+
+# ---- Post-error slowing (all trial types) ---- #
+pes_subj <- fb_all %>%
+  group_by(Group, Subject, prev_outcome) %>%
+  summarise(rt = mean(searchRT), .groups = "drop")
+
+pes_model <- lmerTest::lmer(rt ~ Group * prev_outcome + (1 | Subject), data = pes_subj)
+anova(pes_model)
+emmeans(pes_model, pairwise ~ prev_outcome | Group)
 ```
 
 
+```{r}
+# ---- A. Last time this CC configuration was seen ---- #
+
+config_var <- "CondNum"   # <- column identifying the specific repeated CC configuration; verify below
+
+cc_hist <- search_merge.test %>%
+  filter(Phase == "Test", trialType == "cc") %>%
+  mutate(config = .data[[config_var]]) %>%
+  group_by(Subject, config) %>%
+  arrange(Epoch, Block, Trial, .by_group = TRUE) %>%
+  mutate(prev_config_points = lag(Points)) %>%   # feedback on previous presentation of this configuration
+  ungroup()
+
+# Check: for one subject, each configuration should appear about once per block
+with(cc_hist %>% filter(Subject == first(Subject)), table(Block, config))
+
+cc_hist_df <- cc_hist %>%
+  mutate(prev_outcome = case_when(prev_config_points > 0  ~ "After correct",
+                                  prev_config_points <= 0 ~ "After error/skip"),
+         prev_outcome = factor(prev_outcome, levels = c("After correct", "After error/skip")),
+         Group = factor(Group, levels = c("TC", "PTSD"))) %>%
+  filter(excl_trial == 0, Accuracy == 1, !is.na(prev_outcome))
+
+table(cc_hist_df$Group, cc_hist_df$prev_outcome)
+
+cc_hist_subj <- cc_hist_df %>%
+  group_by(Group, Subject, prev_outcome) %>%
+  summarise(rt = mean(searchRT), n = n(), .groups = "drop")
+
+pd <- position_dodge(width = 0.3)
+
+p_cc_hist <- cc_hist_subj %>%
+  group_by(Group, prev_outcome) %>%
+  summarise(m = mean(rt), se = sd(rt) / sqrt(n()), .groups = "drop") %>%
+  ggplot(aes(x = prev_outcome, y = m, color = Group, shape = Group, group = Group)) +
+  geom_line(linewidth = 0.6, position = pd) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0, position = pd) +
+  geom_point(size = 2.5, fill = "white", position = pd) +
+  scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+  scale_shape_manual(values = c(TC = 21, PTSD = 16)) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size)) +
+  labs(x = "Outcome on previous presentation of this configuration",
+       y = "CC trial RT (ms)", color = NULL, shape = NULL)
+
+p_cc_hist
+
+cc_hist_model <- lmerTest::lmer(rt ~ Group * prev_outcome + (1 | Subject), data = cc_hist_subj)
+anova(cc_hist_model)
+emmeans(cc_hist_model, pairwise ~ prev_outcome | Group)
+
+
+# ---- B. All trial types: immediately preceding trial ---- #
+# (uses fb_all from before: previous-trial outcome, correct current trials, excl_trial == 0)
+
+fb_type_subj <- fb_all %>%
+  group_by(Group, Subject, trialType, prev_outcome) %>%
+  summarise(rt = mean(searchRT), .groups = "drop")
+
+p_fb_type <- fb_type_subj %>%
+  group_by(Group, trialType, prev_outcome) %>%
+  summarise(m = mean(rt), se = sd(rt) / sqrt(n()), .groups = "drop") %>%
+  ggplot(aes(x = prev_outcome, y = m, color = Group, shape = Group, group = Group)) +
+  geom_line(linewidth = 0.6, position = pd) +
+  geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0, position = pd) +
+  geom_point(size = 2.5, fill = "white", position = pd) +
+  scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+  scale_shape_manual(values = c(TC = 21, PTSD = 16)) +
+  facet_wrap(~ trialType, nrow = 1) +
+  theme_classic(base_size = axes_tick_size) +
+  theme(axis.title = element_text(size = axes_labels_size),
+        axis.text  = element_text(size = axes_tick_size),
+        axis.text.x = element_text(angle = 30, hjust = 1)) +
+  labs(x = NULL, y = "RT (ms)", color = NULL, shape = NULL)
+
+p_fb_type
+
+fb_type_model <- lmerTest::lmer(rt ~ Group * prev_outcome * trialType + (1 | Subject),
+                                data = fb_type_subj)
+anova(fb_type_model)
+emmeans(fb_type_model, pairwise ~ prev_outcome | Group * trialType)
+```
+## TEST: cc after invalid
+```{r}
+# ---- RT after invalid-cue trials ---- #
+
+inv_seq <- search_merge.test %>%
+  filter(Phase == "Test") %>%
+  group_by(Subject, Epoch) %>%
+  arrange(Block, Trial, .by_group = TRUE) %>%
+  mutate(after_inv_immediate = lag(trialType) == "invalidcue",
+         cum_inv      = cumsum(trialType == "invalidcue"),
+         cum_inv_prev = cum_inv - (trialType == "invalidcue")) %>%     # invalid trials strictly before this one
+  group_by(Subject, Epoch, trialType) %>%
+  mutate(after_inv_since_same = (cum_inv_prev - lag(cum_inv)) > 0) %>%  # any invalid since last same-type trial
+  ungroup() %>%
+  mutate(across(c(after_inv_immediate, after_inv_since_same),
+                ~ factor(if_else(.x, "After invalid", "Not after invalid"),
+                         levels = c("Not after invalid", "After invalid"))),
+         Group = factor(Group, levels = c("TC", "PTSD"))) %>%
+  filter(excl_trial == 0, Accuracy == 1)
+
+# Check how many trials follow an invalid trial
+table(inv_seq$trialType, inv_seq$after_inv_immediate)
+table(inv_seq$trialType, inv_seq$after_inv_since_same)
+
+# Subject-level means
+summ_after <- function(df, var, by_type = TRUE) {
+  df %>%
+    filter(!is.na(.data[[var]])) %>%
+    group_by(across(all_of(c("Group", "Subject", var, if (by_type) "trialType")))) %>%
+    summarise(rt = mean(searchRT), n = n(), .groups = "drop")
+}
+
+# Plot
+plot_after <- function(subj_df, var, by_type = TRUE, title = NULL) {
+  pd <- position_dodge(width = 0.3)
+  p <- subj_df %>%
+    group_by(across(all_of(c("Group", var, if (by_type) "trialType")))) %>%
+    summarise(m = mean(rt), se = sd(rt) / sqrt(n()), .groups = "drop") %>%
+    ggplot(aes(x = .data[[var]], y = m, color = Group, shape = Group, group = Group)) +
+    geom_line(linewidth = 0.6, position = pd) +
+    geom_errorbar(aes(ymin = m - se, ymax = m + se), width = 0, position = pd) +
+    geom_point(size = 2.5, fill = "white", position = pd) +
+    scale_color_manual(values = c(TC = "grey60", PTSD = "black")) +
+    scale_shape_manual(values = c(TC = 21, PTSD = 16)) +
+    theme_classic(base_size = axes_tick_size) +
+    theme(axis.title = element_text(size = axes_labels_size),
+          axis.text  = element_text(size = axes_tick_size),
+          axis.text.x = element_text(angle = 30, hjust = 1)) +
+    labs(x = NULL, y = "RT (ms)", color = NULL, shape = NULL, title = title)
+  if (by_type) p <- p + facet_wrap(~ trialType, nrow = 1)
+  p
+}
+
+# ---- All trial types ---- #
+inv_imm_all  <- summ_after(inv_seq, "after_inv_immediate")
+inv_same_all <- summ_after(inv_seq, "after_inv_since_same")
+
+plot_after(inv_imm_all,  "after_inv_immediate",  title = "Immediately preceding trial")
+plot_after(inv_same_all, "after_inv_since_same", title = "Since last trial of same type")
+
+m_inv_imm_all <- lmerTest::lmer(rt ~ Group * after_inv_immediate * trialType + (1 | Subject), data = inv_imm_all)
+anova(m_inv_imm_all)
+emmeans(m_inv_imm_all, pairwise ~ after_inv_immediate | Group * trialType)
+
+m_inv_same_all <- lmerTest::lmer(rt ~ Group * after_inv_since_same * trialType + (1 | Subject), data = inv_same_all)
+anova(m_inv_same_all)
+emmeans(m_inv_same_all, pairwise ~ after_inv_since_same | Group * trialType)
+
+# ---- CC trials only ---- #
+inv_seq_cc  <- inv_seq %>% filter(trialType == "cc")
+inv_imm_cc  <- summ_after(inv_seq_cc, "after_inv_immediate",  by_type = FALSE)
+inv_same_cc <- summ_after(inv_seq_cc, "after_inv_since_same", by_type = FALSE)
+
+plot_after(inv_imm_cc,  "after_inv_immediate",  by_type = FALSE, title = "CC trials: immediately preceding")
+plot_after(inv_same_cc, "after_inv_since_same", by_type = FALSE, title = "CC trials: since last CC trial")
+
+m_inv_imm_cc <- lmerTest::lmer(rt ~ Group * after_inv_immediate + (1 | Subject), data = inv_imm_cc)
+anova(m_inv_imm_cc)
+emmeans(m_inv_imm_cc, pairwise ~ after_inv_immediate | Group)
+
+m_inv_same_cc <- lmerTest::lmer(rt ~ Group * after_inv_since_same + (1 | Subject), data = inv_same_cc)
+anova(m_inv_same_cc)
+emmeans(m_inv_same_cc, pairwise ~ after_inv_since_same | Group)
+```
 
 ## RECOG: ACC
 ```{r}
 # ---- Count number for each trial type for a given subject ---- #
 search_merge %>%
-  filter(Phase == "Recog", Block == 25, Subject == 7001) %>%
+  filter(Phase == "Recog", Block == 25) %>%
   count(trialType)
 
 # ---- Accuracy for Block 25 (Quadrant; chance = 25%) ---- #
@@ -1501,7 +2226,7 @@ merged_df <- neuro_clean %>%
 
 ## PLot everything together!
 ```{r}
-# ---- RT x self-report correlations ----
+# ---- RT x self-report correlations (Block > 15, % benefit) ----
 
 score_vars <- c("PCL_score", "AUDIT_score", "LEC_score",
                 "pcl_clustB", "pcl_clustC", "pcl_clustD", "pcl_clustE")
@@ -1509,22 +2234,23 @@ score_vars <- c("PCL_score", "AUDIT_score", "LEC_score",
 #                "pcl_clustB", "pcl_clustC", "pcl_clustD", "pcl_clustE")
 
 
-# Subject-level RT: raw condition means (averaged across epochs)
-rt_subj_raw <- behav_clean %>%
-  filter(trialType != "invalidcue") %>%
+# Subject-level RT: raw condition means, Block > 15
+rt_subj_raw <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0, Block > 15,
+         trialType != "invalidcue") %>%
   group_by(Subject, trialType) %>%
-  summarise(mean_rt = mean(mean_rt), .groups = "drop")
+  summarise(mean_rt = mean(searchRT), .groups = "drop")
 
-# Baseline as-is; s-r and cc as differences from baseline
+# Baseline as-is; s-r and cc as % benefit relative to baseline (positive = faster than baseline)
 rt_subj_type <- rt_subj_raw %>%
   pivot_wider(names_from = trialType, values_from = mean_rt) %>%
   transmute(Subject,
-            baseline         = baseline,
-            `cc - baseline`  = cc - baseline,
-            `s-r - baseline` = `s-r` - baseline) %>%
+            baseline            = baseline,
+            `cc benefit (%)`    = (baseline - cc) / baseline,
+            `s-r benefit (%)`   = (baseline - `s-r`) / baseline) %>%
   pivot_longer(-Subject, names_to = "trialType", values_to = "mean_rt") %>%
   mutate(trialType = factor(trialType,
-                            levels = c("baseline", "cc - baseline", "s-r - baseline")))
+                            levels = c("baseline", "cc benefit (%)", "s-r benefit (%)")))
 
 # Overall: raw mean RT across the three conditions
 rt_subj_overall <- rt_subj_raw %>%
@@ -1589,22 +2315,24 @@ p_corr_type_list <- map(score_vars, function(s) {
   plot_corr(corr_type %>% filter(score == s),
             stats_type %>% filter(score == s),
             facet_wrap(~ trialType, nrow = 1, scales = "free_y")) +
-    labs(x = s, title = s, y = "RT / RT difference from baseline (ms)")
+    labs(x = s, title = s, y = "Baseline RT (ms) / benefit (proportion)")
 }) %>%
   set_names(score_vars)
 
 p_corr_type_list$PCL_score
 p_corr_type_list$AUDIT_score
 p_corr_type_list$LEC_score
-p_corr_type_list$pcl_clustB
+p_clustB_rtbenefit <- p_corr_type_list$pcl_clustB
 p_corr_type_list$pcl_clustC
 p_corr_type_list$pcl_clustD
 p_corr_type_list$pcl_clustE
 
 # Save
-#ggsave(file.path(save_figs_path, "rt_corr_overall.png"), p_corr_overall, width = 28, height = 14, units = "cm", dpi = 300)
+ggsave(file.path(save_figs_path, "p_clustB_rtbenefit.png"), p_clustB_rtbenefit, width = 15, height = 10, units = "cm", dpi = 300)
+
+#ggsave(file.path(save_figs_path, "rt_corr_overall_b16.png"), p_corr_overall, width = 28, height = 14, units = "cm", dpi = 300)
 #for (s in score_vars) {
-#  ggsave(file.path(save_figs_path, paste0("rt_corr_", s, ".png")),
+#  ggsave(file.path(save_figs_path, paste0("rt_corr_", s, "_b16.png")),
 #         p_corr_type_list[[s]], width = 24, height = 8, units = "cm", dpi = 300)
 #}
 ```
@@ -1680,6 +2408,38 @@ stats_all_e123 %>% arrange(p_fdr) %>% head()
 #}
 ```
 
+## CC benefit and scores
+```{r}
+# ---- CC benefit (%) x self-report correlations ----
+
+# Subject-level CC benefit (%), whole Test phase; positive = faster on CC than baseline
+cc_benefit_subj <- search_merge.test %>%
+  filter(Phase == "Test", excl_trial == 0, Accuracy == 1,
+         trialType %in% c("baseline", "cc")) %>%
+  group_by(Subject, trialType) %>%
+  summarise(rt = mean(searchRT), .groups = "drop") %>%
+  pivot_wider(names_from = trialType, values_from = rt) %>%
+  transmute(Subject, mean_rt = (baseline - cc) / baseline)   # named mean_rt so the existing functions work as-is
+
+corr_cc_benefit <- to_long(cc_benefit_subj)
+
+# Per-group stats, FDR across all score x group tests
+stats_cc_benefit <- get_stats(corr_cc_benefit, score) %>%
+  mutate(p_fdr = p.adjust(p, method = "fdr"))
+
+stats_cc_benefit %>% select(score, Group, r, p, p_fdr) %>% arrange(p)
+
+# Plot
+p_corr_cc_benefit <- plot_corr(corr_cc_benefit, stats_cc_benefit,
+                               facet_wrap(~ score, scales = "free_x", nrow = 2)) +
+  scale_y_continuous(labels = scales::percent_format(),
+                     expand = expansion(mult = c(0.05, 0.3))) +
+  labs(y = "CC benefit (%)")
+
+p_corr_cc_benefit
+
+#ggsave(file.path(save_figs_path, "cc_benefit_corr.png"), p_corr_cc_benefit, width = 28, height = 14, units = "cm", dpi = 300)
+```
 
 # ---- MultTs proportion of S-R responses x self-report ----
 ```{r}
