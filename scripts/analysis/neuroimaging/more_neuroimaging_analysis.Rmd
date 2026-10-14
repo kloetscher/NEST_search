@@ -195,11 +195,11 @@ search_merge.test <- search_merge.test %>%
 ## Extract trial-level ROI amplitudes at stimulus onset
 ```{r}
 ## Extract previous same-type trial ROI amplitude (HRF-shifted)
-TR <- 1   # seconds per volume; set to your acquisition TR
+TR <- 1   
 
-# ---- load all subject trace files, reshape to long (one row per volume) ---- #
+# ---- load all subject PSC trace files, reshape to long (one row per volume) ---- #
 trace_files <- list.files(processed_neuroimaging_data_dir,
-                          pattern = "_meansub_filtered_func_native\\.csv$",
+                          pattern = "_psc_filtered_func_native\\.csv$",
                           full.names = TRUE)
 
 trace_long <- map_dfr(trace_files, read.csv) %>%
@@ -207,15 +207,20 @@ trace_long <- map_dfr(trace_files, read.csv) %>%
   pivot_longer(starts_with("vol_"),
                names_to = "vol", names_prefix = "vol_",
                names_transform = list(vol = as.integer),
-               values_to = "amplitude")
+               values_to = "psc")
 
-# ---- for each volume, mean amplitude 4 and 5 TRs later ---- #
+# ---- for each volume: 1) mean PSC at TRs 4-5, 2) AUC over TRs 0-7 ---- #
+lead_mat <- function(x, n) sapply(0:(n - 1), function(k) lead(x, k))   # cols = TRs 0..n-1 after each vol
+
 trace_hrf <- trace_long %>%
   group_by(subject, run, roi) %>%
   arrange(vol, .by_group = TRUE) %>%
-  mutate(amp_hrf = (lead(amplitude, 4) + lead(amplitude, 5)) / 2) %>%
+  mutate(
+    amp_45  = (lead(psc, 4) + lead(psc, 5)) / 2,                                          # 1) mean PSC, TRs 4-5
+    amp_auc = { L <- lead_mat(psc, 8); TR * (rowSums(L[, 2:7]) + (L[, 1] + L[, 8]) / 2) }  # 2) trapezoidal AUC, TRs 0-7
+  ) %>%
   ungroup() %>%
-  select(subject, run, roi, vol, amp_hrf)
+  select(subject, run, roi, vol, amp_45, amp_auc)
 
 # ---- for each trial, locate most recent previous trial of the same type (within run) ---- #
 trial_df <- search_merge.test %>%
@@ -374,17 +379,11 @@ rt_corrs_summary <- rt_corrs %>%
 
 # ---- figure ---- #
 roi_cols <- c("putamen" = "#AA4499", "caudate" = "#332288", "hippocampus" = "#6699CC")
+measure_labels <- c("amp_45" = "Mean PSC (TRs 4-5)", "amp_auc" = "AUC (TRs 0-7)")
 
-measure_labels <- c(amp_45  = "Mean PSC, TRs 4-5",
-                    amp_auc = "AUC, TRs 0-7")
-
-plot_group <- function(g, m) {
-  # shared y-limits across groups, within measure
-  m_df   <- rt_corrs_summary %>% filter(measure == m)
-  y_lims <- range(c(m_df$mean_r - m_df$sem, m_df$mean_r + m_df$sem, 0))
-
-  m_df %>%
-    filter(Group == g) %>%
+plot_group <- function(g, m, y_lims) {
+  rt_corrs_summary %>%
+    filter(Group == g, measure == m) %>%
     ggplot(aes(x = roi, y = mean_r, fill = roi)) +
     geom_col(width = 0.8) +
     geom_errorbar(aes(ymin = mean_r - sem, ymax = mean_r + sem),
@@ -407,13 +406,54 @@ plot_group <- function(g, m) {
           axis.text.x      = element_text(angle = 45, hjust = 1))
 }
 
-p_amp_45  <- (plot_group("TC", "amp_45")  | plot_group("PTSD", "amp_45"))  +
-  patchwork::plot_annotation(title = measure_labels[["amp_45"]])
-p_amp_auc <- (plot_group("TC", "amp_auc") | plot_group("PTSD", "amp_auc")) +
-  patchwork::plot_annotation(title = measure_labels[["amp_auc"]])
+# ---- one TC | PTSD figure per measure, shared y-limits across groups ---- #
+for (m in names(measure_labels)) {
+  d <- filter(rt_corrs_summary, measure == m)
+  y_lims <- range(c(d$mean_r - d$sem, d$mean_r + d$sem, 0), na.rm = TRUE)
 
-p_amp_45
-p_amp_auc
+  print(
+    (plot_group("TC", m, y_lims) | plot_group("PTSD", m, y_lims)) +
+      plot_annotation(title = measure_labels[[m]],
+                      theme = theme(plot.title = element_text(size = axes_labels_size, hjust = 0.5)))
+  )
+}
 ```
 
+```{r}
+# ---- Fisher z-transform subject-level r ---- #
+rt_z <- rt_corrs %>%
+  filter(!is.na(r)) %>%
+  mutate(z = atanh(pmin(pmax(r, -0.999), 0.999)),   # clamp to avoid Inf at |r| = 1
+         roi = factor(roi, levels = c("putamen", "caudate", "hippocampus")),
+         trialType = factor(trialType, levels = c("cc", "s-r"), labels = c("Context", "S-R")),
+         Group = factor(Group, levels = c("TC", "PTSD")))
 
+# ---- 1) does each cell differ from zero? (Bonferroni within measure) ---- #
+one_sample <- rt_z %>%
+  group_by(measure, Group, roi, trialType) %>%
+  summarise(n = n(), mean_r = tanh(mean(z)), tt = list(t.test(z, mu = 0)), .groups = "drop") %>%
+  mutate(t  = map_dbl(tt, ~ .x$statistic),
+         df = map_dbl(tt, ~ .x$parameter),
+         p  = map_dbl(tt, ~ .x$p.value)) %>%
+  select(-tt) %>%
+  group_by(measure) %>%
+  mutate(p_bonf = p.adjust(p, method = "bonferroni")) %>%
+  ungroup()
+
+one_sample
+
+# ---- 2) LMM per measure: Group x ROI x trial type ---- #
+rt_fits <- list()
+for (m in unique(rt_z$measure)) {
+  rt_fits[[m]] <- lmer(z ~ Group * roi * trialType + (1 | Subject),
+                       data = filter(rt_z, measure == m))
+  cat("\n==========", m, "==========\n")
+  print(anova(rt_fits[[m]]))
+
+  # group differences within each ROI x trial type
+  print(emmeans(rt_fits[[m]], pairwise ~ Group | roi * trialType, adjust = "bonferroni")$contrasts)
+
+  # Context vs S-R within each group x ROI
+  print(emmeans(rt_fits[[m]], pairwise ~ trialType | Group * roi, adjust = "bonferroni")$contrasts)
+}
+```

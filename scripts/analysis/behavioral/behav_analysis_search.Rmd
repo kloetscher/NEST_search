@@ -808,12 +808,14 @@ rt_percdiff_bar_last2epochs <- rt_percdiff_last2epochs_df %>%
         legend.position = "none") +
   labs(x = NULL, y = "RT benefit (%)")
 
-rt_percdiff_bar_last2epochs; #ggsave(file.path(save_figs_path,"rt_percdiff_bar_last2epochs.png"), rt_percdiff_bar_last2epochs, width = 10, height = 6, units = "cm", dpi = 300)
+rt_percdiff_bar_last2epochs; 
+ggsave(file.path(save_figs_path,"rt_percdiff_bar_last2epochs.png"), rt_percdiff_bar_last2epochs, width = 10, height = 6, units = "cm", dpi = 300)
 
 # Stats
 rt_percdiff_model_last2epochs <- lmerTest::lmer(percdiff ~ Group * diff + (1 | Subject),
                                                 data = rt_percdiff_last2epochs_df)
 anova(rt_percdiff_model_last2epochs)
+t.test(percdiff ~ Group, data = rt_percdiff_last2epochs_df %>% filter(diff == "cc_base"))
 
 rt_percdiff_emm <- emmeans(rt_percdiff_model_last2epochs, ~ Group | diff)
 test(rt_percdiff_emm)                                          # each group's benefit vs 0
@@ -1913,19 +1915,22 @@ p_recog_dir <- search_merge %>%
   mutate(trialType = if_else(trialType == "invalidcue", "s-r", trialType)) %>%
   filter(Phase == "Recog") %>%
   filter(Block == 26) %>%
-  ggplot(aes(x = Group, y = Accuracy, fill = trialType)) +
-  stat_summary(fun = mean, geom = "bar", position = position_dodge(0.9), width = 0.8) +
+  ggplot(aes(x = Group, y = Accuracy, fill = trialType, colour = trialType, alpha = Group)) +
+  stat_summary(fun = mean, geom = "bar", position = position_dodge(0.9), width = 0.8,
+               linewidth = 0.4) +
   stat_summary(fun.data = mean_se, geom = "errorbar",
-               position = position_dodge(0.9), width = 0.25) +
+               position = position_dodge(0.9), width = 0.25, alpha = 1, colour = "black") +
   scale_fill_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
+  scale_colour_manual(values = c(baseline = baseline_col, cc = cc_col, `s-r` = sr_col)) +
+  scale_alpha_manual(values = c(TC = 0, PTSD = 1), guide = "none") +
   geom_hline(yintercept = 0.5, linetype = "dashed", color = "grey60") +
   scale_y_continuous(labels = scales::percent) +
   theme_classic(base_size = axes_tick_size) +
-  theme(axis.title = element_text(size = axes_labels_size),
+  theme(axis.title = element_text(size = 7),
         axis.text  = element_text(size = axes_tick_size)) +
   labs(x = "Group", y = "Accuracy")
 
-p_recog_dir; #ggsave(file.path(save_figs_path,"recog_dir.png"), p_recog_dir, width = 12, height = 7, units = "cm", dpi = 300)
+p_recog_dir; ggsave(file.path(save_figs_path,"recog_dir.png"), p_recog_dir, width = 12, height = 7, units = "cm", dpi = 300)
 
 recog_stats_dir <- search_merge %>%
   filter(Phase == "Recog") %>%
