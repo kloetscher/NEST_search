@@ -42,8 +42,8 @@ save_figs_path <- file.path(proj_dir, 'figs/')
 search_merge <- read.csv(file.path(processed_behavioral_dir, "search_behavioral_data_processed.csv"))
 self_report_data <- read.csv(file.path(processed_selfreport_dir, "NEST_self_report_data_with_scanners_processed.csv"))
 #neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_standard_long.csv"))
-neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_native.csv"))
-
+#neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_native.csv"))
+neuroimaging_data <- read.csv(file.path(processed_neuroimaging_data_dir, "mean_betas_standard_long_afni.csv"))
 ```
 
 ## Setup: Set Subjects
@@ -180,7 +180,7 @@ search_merge.test <- merge(search_merge, search_merge_persubj, by = c("Subject",
 #table(search_merge.test$Subject, search_merge.test$excl_trial)
 ```
 
-## Add gorup columns
+## Add group columns
 ```{r}
 ## ---- Add Group to source data ----------------------------------------------
 search_merge.test <- search_merge.test %>%
@@ -217,7 +217,8 @@ pe_recode <- c(               # left = stem in 'pe', right = trialType in search
   s_r        = "s-r"
 )
 
-rois        <- c("caudate", "putamen", "hippocampus")
+#rois        <- c("caudate", "putamen", "hippocampus")
+rois        <- c("lingual_L","lingual_R")
 trial_types <- c("cc", "s-r", "baseline", "invalid", "incorrect")  # as they appear in search_merge.test$trialType
 runs        <- paste0("search_", 1:6)
 
