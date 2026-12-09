@@ -33,7 +33,7 @@ library(broom)
 proj_dir <- '~/Projects/NEST_search/'
 processed_behavioral_dir <- file.path(proj_dir, 'data/processed/behavioral/')
 processed_selfreport_dir <- file.path(proj_dir, 'data/processed/self_report/')
-processed_neuroimaging_data_dir <- '/Users/kbl26/Desktop/tmp_neuroimaging/search_test_response_8context_trace_masked_native'
+processed_neuroimaging_data_dir <- file.path(proj_dir, 'data/processed/neuroimaging/search_test_response_8context_trace_masked_native/')
 save_figs_path <- file.path(proj_dir, 'figs/')
 ```
 
